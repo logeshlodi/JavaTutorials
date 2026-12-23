@@ -1,70 +1,51 @@
 package javatutorials.lesson09_arrays;
 
-class Student
-{
-	int rollno;
-	String name;
-}
-public class ForLoopAndJaggedArrayDemo 
-{
-	public static void main(String[] args)
-	{
-		/*  ***1d Array***
-		 
-//		Student s1 = new Student();
-//		Student s2 = new Student();
-//		Student s3 = new Student();
-//		Student s4 = new Student();
-//		
-//		Student s[] = {s1,s2,s3,s4};
-		
-//		int nums[] = new int[4];
-		int nums[] = {8,12,76,54};
-		
-//		nums[0] = 8;
-//		nums[1] = 12;
-//		nums[2] = 76;
-//		nums[3] = 54;
-//		nums[4] = 77;
-//		nums[2] = 99;
-		
-		
-//		System.out.println(nums[2]);
-//		System.out.println(nums[4]);
-		
-		for(int i=0;i<4;i++)
-		{
-			System.out.println(nums[i]);
-		}
-		*/
-		
-		// 2D Array
-		
-		int a[] = {1,2,3,4};
-		int b[] = {2,4,6,8};
-		int c[] = {5,6,7,8};
-		
-		int d[][] = {
-						{1,2,3,4},    // Jagged Arrays
-						{2,4,8},
-						{5,6,7,8,9}
-					};
-		
-//		System.out.println(d[0][1]);
-		
-		System.out.println(a[0]);
-		System.out.println(b[0]);
-		System.out.println(c[0]);
-		
-		
-		for(int i=0;i<d.length;i++)
-		{
-			for(int j=0;j<d[i].length;j++)
-			{
-				System.out.print(" " + d[i][j]);
-			}
-			System.out.println();
-		}
-	}
+import java.util.Arrays;
 
+/**
+ * Lesson 9.2: one-dimensional, two-dimensional and jagged arrays.
+ *
+ * <p>An array has a fixed length, set when it is created; indexes run from 0 to {@code length - 1}, and going
+ * past the end throws {@link ArrayIndexOutOfBoundsException}. A 2D array is an array of arrays. Because each row
+ * is its own array, rows can have different lengths: that is a jagged array. Use {@code row.length}, never a
+ * hard-coded number, when looping.
+ */
+public class ForLoopAndJaggedArrayDemo {
+
+    public static void main(String[] args) {
+        int[] dailySteps = new int[3]; // elements start at 0
+        dailySteps[0] = 4200;
+        dailySteps[1] = 8100;
+        dailySteps[2] = 6300;
+        for (int i = 0; i < dailySteps.length; i++) {
+            System.out.println("day " + (i + 1) + ": " + dailySteps[i] + " steps");
+        }
+
+        int[][] seatsBooked = {
+            {1, 0, 1, 1},
+            {0, 0, 1, 0},
+            {1, 1, 1, 1},
+        };
+        System.out.println("row 2, seat 3 booked: " + (seatsBooked[1][2] == 1));
+
+        int[][] testsPerSprint = new int[3][]; // jagged: the row lengths come later
+        testsPerSprint[0] = new int[] {5, 8};
+        testsPerSprint[1] = new int[] {3, 4, 6, 2};
+        testsPerSprint[2] = new int[] {7};
+        for (int sprint = 0; sprint < testsPerSprint.length; sprint++) {
+            int total = 0;
+            for (int day = 0; day < testsPerSprint[sprint].length; day++) {
+                total += testsPerSprint[sprint][day];
+            }
+            System.out.println("sprint " + (sprint + 1) + " " + Arrays.toString(testsPerSprint[sprint])
+                    + " total " + total);
+        }
+        System.out.println(Arrays.deepToString(testsPerSprint));
+
+        try {
+            System.out.println(dailySteps[3]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("index 3 is past the end: " + e.getMessage());
+        }
+    }
 }

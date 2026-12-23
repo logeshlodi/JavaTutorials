@@ -1,45 +1,36 @@
 package javatutorials.lesson22_threads;
 
-class A implements Runnable
-{
-	public void run()
-	{
-		for(int i=1;i<=5;i++)
-		{
-			System.out.println("Hi");
-			Pause.briefly();
-		}
-	}
-}
-class B implements Runnable
-{
-	public void run()
-	{
-		for(int i=1;i<=5;i++)
-		{
-			System.out.println("Hello");
-			Pause.briefly();
-		}
-	}
-}
-public class RunnableDemo 
-{
-	public static void main(String[] args) throws InterruptedException
-	{
-		Runnable obj1 = new A();
-		Runnable obj2 = new B();
-		
-		Thread t1 = new Thread(obj1);
-		Thread t2 = new Thread(obj2);
-		
-		
-		t1.start();
-		Thread.sleep(10); // let the first thread start first
-		t2.start();
-		// join() makes main wait until both threads finish, so "Bye" always prints last.
-		t1.join();
-		t2.join();
-		System.out.println("Bye");
-		
-	}
+/**
+ * Lesson 22.2: implementing {@link Runnable} instead of extending Thread.
+ *
+ * <p>This is usually the better choice: your class stays free to extend something else, and the task (what to do)
+ * is separate from the thread (how it runs), so the same Runnable can later go to an executor (lesson 23).
+ */
+public class RunnableDemo {
+
+    static class Upload implements Runnable {
+        private final String file;
+
+        Upload(String file) {
+            this.file = file;
+        }
+
+        @Override
+        public void run() {
+            for (int part = 1; part <= 3; part++) {
+                System.out.println(Thread.currentThread().getName() + " uploading " + file + " part " + part);
+                Pause.briefly();
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread first = new Thread(new Upload("logs.zip"), "uploader-1");
+        Thread second = new Thread(new Upload("screenshots.zip"), "uploader-2");
+        first.start();
+        second.start();
+        first.join();
+        second.join();
+        System.out.println("uploads finished");
+    }
 }

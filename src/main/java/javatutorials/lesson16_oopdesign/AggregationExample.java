@@ -1,136 +1,49 @@
 package javatutorials.lesson16_oopdesign;
 
-//Java program to illustrate Concept of Aggregation
-//Importing required classes
+import java.util.ArrayList;
+import java.util.List;
 
-import java.util.*;
+/**
+ * Lesson 16.2: aggregation, a "has-a" where the parts can outlive the whole.
+ *
+ * <p>A team has members, but people are created outside the team and are only referred to by it. If the team is
+ * disbanded, the people still exist and can join another team. Compare with composition (next lesson).
+ */
+public class AggregationExample {
 
-//Class 1
-//Student class
-class Student {
+    record Person(String name) {
+    }
 
-	// Attributes of student
-	String name;
-	int id;
-	String dept;
+    static class Team {
+        private final String name;
+        private final List<Person> members = new ArrayList<>();
 
-	// Constructor of student class
-	Student(String name, int id, String dept)
-	{
+        Team(String name) {
+            this.name = name;
+        }
 
-		// This keyword refers to current instance itself
-		this.name = name;
-		this.id = id;
-		this.dept = dept;
-	}
-}
+        void add(Person person) {
+            members.add(person);
+        }
 
-//Class 2
-//Department class contains list of student objects
-//It is associated with student class through its Objects
-class Department {
-	// Attributes of Department class
-	String name;
-	private List<Student> students;
-	Department(String name, List<Student> students)
-	{
-		// this keyword refers to current instance itself
-		this.name = name;
-		this.students = students;
-	}
+        List<Person> members() {
+            return List.copyOf(members);
+        }
+    }
 
-	// Method of Department class
-	public List<Student> getStudents()
-	{
-		// Returning list of user defined type
-		// Student type
-		return students;
-	}
-}
+    public static void main(String[] args) {
+        Person asha = new Person("Asha");
+        Person ravi = new Person("Ravi");
 
-//Class 3
-//Institute class contains list of Department
-//Objects. It is associated with Department
-//class through its Objects
-class Institute {
+        Team payments = new Team("Payments");
+        payments.add(asha);
+        payments.add(ravi);
+        Team mobile = new Team("Mobile");
+        mobile.add(asha); // the same person can belong to two teams
 
-	// Attributes of Institute
-	String instituteName;
-	private List<Department> departments;
-
-	// Constructor of institute class
-	Institute(String instituteName,List<Department> departments)
-	{
-		// This keyword refers to current instance itself
-		this.instituteName = instituteName;
-		this.departments = departments;
-	}
-
-	// Method of Institute class
-	// Counting total students of all departments
-	// in a given institute
-	public int getTotalStudentsInInstitute()
-	{
-		int noOfStudents = 0;
-		List<Student> students;
-
-		for (Department dept : departments) {
-			students = dept.getStudents();
-
-			for (Student s : students) {
-				noOfStudents++;
-			}
-		}
-
-		return noOfStudents;
-	}
-}
-
-//Class 4
-//main class
-class AggregationExample {
-
-	// main driver method
-	public static void main(String[] args)
-	{
-		// Creating object of Student class inside main()
-		Student s1 = new Student("Mia", 1, "CSE");
-		Student s2 = new Student("Priya", 2, "CSE");
-		Student s3 = new Student("John", 1, "EE");
-		Student s4 = new Student("Rahul", 2, "EE");
-
-		// Creating a List of CSE Students
-		List<Student> cse_students = new ArrayList<Student>();
-
-		// Adding CSE students
-		cse_students.add(s1);
-		cse_students.add(s2);
-
-		// Creating a List of EE Students
-		List<Student> ee_students
-			= new ArrayList<Student>();
-
-		// Adding EE students
-		ee_students.add(s3);
-		ee_students.add(s4);
-
-		// Creating objects of EE and CSE class inside
-		// main()
-		Department CSE = new Department("CSE", cse_students);
-		Department EE = new Department("EE", ee_students);
-
-		List<Department> departments = new ArrayList<Department>();
-		departments.add(CSE);
-		departments.add(EE);
-
-		// Lastly creating an instance of Institute
-		Institute institute = new Institute("BITS", departments);
-
-		// Display message for better readibility
-		System.out.print("Total students in institute: ");
-
-		// Calling method to get total number of students
-		// in institute and printing on console
-		System.out.print(institute.getTotalStudentsInInstitute());
-	}
+        System.out.println(payments.name + " has " + payments.members().size() + " members");
+        System.out.println(mobile.name + " has " + mobile.members());
+        payments = null; // the team goes away...
+        System.out.println(asha.name() + " still exists and is in " + mobile.name); // ...the people do not
+    }
 }

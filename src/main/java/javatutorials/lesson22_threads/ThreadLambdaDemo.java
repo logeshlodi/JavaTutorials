@@ -1,33 +1,29 @@
 package javatutorials.lesson22_threads;
 
+/**
+ * Lesson 22.3: Runnable has one method, so a lambda can be the task.
+ *
+ * <p>{@code new Thread(() -> ...)} needs no extra class. Variables used inside the lambda must be effectively
+ * final (never reassigned).
+ */
+public class ThreadLambdaDemo {
 
-public class ThreadLambdaDemo 
-{
-	public static void main(String[] args) throws InterruptedException
-	{
-		Thread t1 = new Thread(() ->
-		{
-			for(int i=1;i<=5;i++)
-			{
-				System.out.println("Hi");
-				Pause.briefly();
-			}
-		});
-		Thread t2 = new Thread(() ->
-		{
-			for(int i=1;i<=5;i++)
-			{
-				System.out.println("Hello");
-				Pause.briefly();
-			}
-		 });
-		
-		
-		t1.start();
-		Thread.sleep(10); // let the first thread start first
-		t2.start();
-		t1.join();
-		t2.join();
-		System.out.println("Bye");
-	}
+    public static void main(String[] args) throws InterruptedException {
+        String[] browsers = {"chrome", "firefox"};
+        Thread[] runs = new Thread[browsers.length];
+        for (int i = 0; i < browsers.length; i++) {
+            String browser = browsers[i]; // effectively final copy for the lambda
+            runs[i] = new Thread(() -> {
+                for (int test = 1; test <= 3; test++) {
+                    System.out.println(browser + " ran test " + test);
+                    Pause.briefly();
+                }
+            });
+            runs[i].start();
+        }
+        for (Thread run : runs) {
+            run.join();
+        }
+        System.out.println("both browsers done");
+    }
 }

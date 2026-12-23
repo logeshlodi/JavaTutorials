@@ -1,36 +1,23 @@
 package javatutorials.lesson22_threads;
 
-public class JoinAndIsAliveDemo 
-{
-	public static void main(String[] args) throws Exception
-	{
-		Thread t1 = new Thread(() ->
-		{
-			for(int i=1;i<=5;i++)
-			{
-				System.out.println("Hi");
-				Pause.briefly();
-			}
-		});
-		Thread t2 = new Thread(() ->
-		{
-			for(int i=1;i<=5;i++)
-			{
-				System.out.println("Hello");
-				Pause.briefly();
-			}
-		 });
-		
-		
-		t1.start();
-		Thread.sleep(10); // let the first thread start first
-		t2.start();
-		
-		t1.join();
-		t2.join();		
-		
-		System.out.println(t1.isAlive());
-		
-		System.out.println("Bye");
-	}
+/**
+ * Lesson 22.4: {@code join()} waits for a thread, {@code isAlive()} tells you if it is still running.
+ *
+ * <p>Without {@code join}, main carries on and may print its summary before the workers finish.
+ */
+public class JoinAndIsAliveDemo {
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread backup = new Thread(() -> {
+            for (int step = 1; step <= 3; step++) {
+                System.out.println("backup step " + step);
+                Pause.briefly();
+            }
+        });
+        backup.start();
+        System.out.println("backup alive after start: " + backup.isAlive());
+        backup.join();
+        System.out.println("backup alive after join: " + backup.isAlive());
+        System.out.println("main continues only now");
+    }
 }

@@ -2,52 +2,35 @@ package javatutorials.lesson21_collections;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 
-class Stud implements Comparable<Stud>
-{
-	int rollno,marks;
-	String name;
-	
-	public Stud(int rollno, String name ,int marks)
-	{
-		super();
-		this.rollno = rollno;
-		this.marks = marks;
-		this.name = name;
-	}
-	@Override
-	public String toString() {
-		return "Stud [rollno=" + rollno + ", marks=" + marks + ", name=" + name + "]";
-	}
-	
-	public int compareTo(Stud s)
-	{
-		// A compareTo must return 0 for equal values. The old "a > b ? 1 : -1" never did, which breaks the
-		// Comparable contract and can make Collections.sort throw "Comparison method violates its general contract".
-		return Integer.compare(name.length(), s.name.length());
-	}
-	
-}
+/**
+ * Lesson 21.6: {@link Comparable}, the natural order of a class.
+ *
+ * <p>A class that implements {@code Comparable<T>} decides how it sorts by default: {@code compareTo} returns a
+ * negative number, zero or a positive number. Always return 0 for equal values, and use {@code Integer.compare}
+ * rather than subtraction, which can overflow. {@code Collections.sort}, {@code TreeSet} and {@code TreeMap} all use
+ * this order. For other orders, use a Comparator (next lesson).
+ */
+public class ComparableInterfaceDemo {
 
-public class ComparableInterfaceDemo 
-{
-	public static void main(String[] args)
-	{
+    record Release(String name, int major, int minor) implements Comparable<Release> {
+        @Override
+        public int compareTo(Release other) {
+            int byMajor = Integer.compare(major, other.major);
+            return byMajor != 0 ? byMajor : Integer.compare(minor, other.minor);
+        }
+    }
 
-		List<Stud> studs = new ArrayList<>();
-		studs.add(new Stud(23, "Mahesh",55));
-		studs.add(new Stud(24, "Sony",64));
-		studs.add(new Stud(25, "Larry",25));
-		studs.add(new Stud(26, "Joseph",36));
-		
-		studs.sort(Comparator.comparingInt((Stud s) -> s.marks)); // sort by marks, lowest first
-		
-		for(Stud s : studs)
-		{
-			System.out.println(s);
-		}
-		
-	}
+    public static void main(String[] args) {
+        List<Release> releases = new ArrayList<>(List.of(
+                new Release("Lime", 2, 10),
+                new Release("Apple", 1, 4),
+                new Release("Mango", 2, 3),
+                new Release("Kiwi", 1, 12)));
+        Collections.sort(releases);
+        for (Release release : releases) {
+            System.out.println(release.major() + "." + release.minor() + " " + release.name());
+        }
+    }
 }
