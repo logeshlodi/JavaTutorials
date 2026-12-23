@@ -32,7 +32,7 @@ public class ConstructorDemo
 	public static void main(String[] args)
 	{
 		Calc obj = new Calc(9.5,8); //Constructor
-		
+		Calc obj1 = new Calc(); //Constructor
 		System.out.println(obj.result);
 
 	}

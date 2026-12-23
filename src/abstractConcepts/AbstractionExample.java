@@ -40,7 +40,7 @@ class Circle extends Shape {
 
 	@Override
 	public String toString() {
-		return "Circle color is " + super.getColor() + "and area is : " + area();
+		return "Circle color is " + super.getColor() + " and area is : " + area();
 	}
 }
 
@@ -64,7 +64,7 @@ class Rectangle extends Shape {
 
 	@Override
 	public String toString() {
-		return "Rectangle color is " + super.getColor() + "and area is : " + area();
+		return "Rectangle color is " + super.getColor() + " and area is : " + area();
 	}
 }
 

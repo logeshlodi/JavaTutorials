@@ -1,0 +1,24 @@
+package allCompletePrograms;
+import java.util.Scanner;
+
+public class LowerToUpperWithoutLibrary
+{
+
+	public static void main(String[] args)
+	{
+		Scanner input=new Scanner(System.in);
+		System.out.println("Enter a string");
+		String x=input.nextLine();
+		int size=x.length();
+		char [] x1=x.toCharArray();
+		int i=0;
+		while(i!=size)
+		{
+			x1[i]=(char)(x1[i]+32);
+			i++;
+		}
+       System.out.println(x);
+       System.out.println(x1);
+	}
+
+}
