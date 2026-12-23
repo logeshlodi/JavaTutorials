@@ -145,6 +145,7 @@ PreparedStatement for SQL, secrets from the environment, and a test for every ex
 - [Enterprise perspective](docs/enterprise-perspective.md)
 - [Validation report](docs/validation-report.md)
 - [Index of the old All Programs.zip](docs/programs-index.md)
+- [Your laptop files](docs/laptop-files.md): where the `laptop-files` branch went, and more ways to solve each topic
 - [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
 
 ## Future enhancements

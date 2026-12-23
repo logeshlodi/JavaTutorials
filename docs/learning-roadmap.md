@@ -28,6 +28,10 @@ move on. Run any lesson from your IDE or with
 | 16 OOP design | tell association, aggregation and composition apart; write a thread-safe singleton |
 | 17 wrappers | explain autoboxing and the Integer cache |
 
+More ways: `ConstructorDemoClassic` (lesson 04) and `AbstractionExampleClassic` (lesson 14) solve the same
+topics as `ConstructorDemo` and `AbstractionExample` another way; compare them
+([your laptop files](laptop-files.md)).
+
 **Checkpoint:** model a library with books, members and loans, using an interface for "can be borrowed".
 
 ## Stage 3: the standard library
