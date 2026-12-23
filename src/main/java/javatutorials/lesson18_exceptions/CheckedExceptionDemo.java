@@ -1,0 +1,35 @@
+package javatutorials.lesson18_exceptions;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+/**
+ * Lesson 18.3: checked exceptions and the {@code finally} block.
+ *
+ * <p>{@code readLine()} throws {@link IOException}, a checked exception: the compiler makes you either catch it or
+ * declare it with {@code throws}. {@code finally} always runs, so it is where clean-up used to go. The old version
+ * closed the reader twice and threw a NullPointerException from {@code finally} when the reader was never created;
+ * the null check below fixes that. Lesson 18.4 shows the shorter try-with-resources way.
+ */
+public class CheckedExceptionDemo {
+
+    public static void main(String[] args) {
+        int n = 0;
+        System.out.println("Enter a number");
+        BufferedReader br = null;
+        try {
+            br = new BufferedReader(new InputStreamReader(System.in));
+            n = Integer.parseInt(br.readLine().trim()); // for example 45
+        } catch (IOException | NumberFormatException | NullPointerException e) {
+            System.out.println("Could not read a number: " + e);
+        } finally {
+            System.out.println("finally always runs");
+            // Not closing br here: closing it would also close System.in. With a file you would close it.
+            if (br == null) {
+                System.out.println("reader was never created");
+            }
+        }
+        System.out.println(n);
+    }
+}
