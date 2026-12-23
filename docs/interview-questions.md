@@ -1,0 +1,302 @@
+# Interview questions by topic
+
+Each topic has beginner, intermediate and advanced questions with short answers, then an enterprise scenario,
+common mistakes, best practices and trade-offs, and where to read more. The lesson that shows the answer in code
+is named in brackets. Try answering out loud before you read the answer.
+
+Official references used throughout: [Java 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/),
+[Java Language Specification](https://docs.oracle.com/javase/specs/), [dev.java learning paths](https://dev.java/learn/).
+
+---
+
+## 1. Basics and control flow (lessons 01, 02)
+
+**Beginner**
+- *What is the difference between the JDK, JRE and JVM?* The JVM runs bytecode. The JRE was the JVM plus the
+  standard library. The JDK adds the compiler and tools; since Java 11 you install the JDK only.
+- *What are the eight primitive types?* byte, short, int, long, float, double, char, boolean. [PrimitiveTypes]
+- *What does `17 / 5` give?* 3: dividing two ints drops the decimal part. [ArithmeticOperators]
+
+**Intermediate**
+- *Difference between `x++` and `++x`?* Postfix uses the old value then increments; prefix increments first.
+- *What happens when an int overflows?* It wraps around silently (`MAX_VALUE + 1 == MIN_VALUE`).
+  `Math.addExact` throws instead.
+- *Switch statement versus switch expression?* The expression (`case X ->`) gives a value, never falls through
+  and can be checked for exhaustiveness. [SwitchDemo]
+
+**Advanced**
+- *Why is `0.1 + 0.2 != 0.3`?* Binary floating point cannot represent 0.1 exactly. Use `BigDecimal` for money.
+- *What does `var` change?* Only the source code: the type is inferred at compile time and fixed.
+
+**Enterprise scenario:** a nightly job sums transaction amounts stored as `double` and is a few paise off. Store
+amounts as `long` paise or `BigDecimal`, and compare money with `compareTo`, not `equals` (which also compares
+the scale).
+
+**Common mistakes:** missing `break` in a classic switch; `if (a = b)` style typos (caught for non-booleans);
+loop conditions off by one.
+
+**Best practices and trade-offs:** prefer switch expressions; brace every if; use guard clauses instead of
+deep nesting. `var` shortens code but hides the type when the right side is not obvious.
+
+---
+
+## 2. Strings (lesson 10, 23)
+
+**Beginner**
+- *Why compare strings with `equals` and not `==`?* `==` compares references; `equals` compares text.
+  [DuplicateElements, TrickQuestions]
+- *Why are strings immutable?* Safe to share between threads, usable as map keys, and allows the string pool.
+
+**Intermediate**
+- *String versus StringBuilder versus StringBuffer?* String is immutable. StringBuilder is mutable and fast.
+  StringBuffer is the old synchronized version: rarely needed.
+- *What is the string pool and `intern()`?* Literals are stored once and shared; `intern()` returns the pooled
+  copy.
+
+**Advanced**
+- *Why is `s = s + c` in a loop slow?* Each step creates a new String: O(n²) copying. Use a StringBuilder.
+- *What do text blocks change?* Multi-line strings keep their layout; common indentation is stripped. [TextBlocksAndStringsDemo]
+
+**Enterprise scenario:** test data built with string concatenation in a loop slows a suite of 10,000 cases; a
+StringBuilder (or `String.join`) fixes it.
+
+**Common mistakes:** calling methods on a possibly null string (use `"x".equals(s)` or `Objects.equals`); using
+default-locale `toUpperCase()` for identifiers (use `Locale.ROOT`).
+
+**Trade-offs:** regex is concise but slower and harder to read than simple loops for single-character checks.
+
+---
+
+## 3. Arrays (lesson 09, 27)
+
+**Beginner**
+- *How do you find an array's length?* `array.length` (a field, not a method).
+- *What happens with index `length`?* `ArrayIndexOutOfBoundsException`.
+
+**Intermediate**
+- *What is a jagged array?* A 2D array whose rows have different lengths. [ForLoopAndJaggedArrayDemo]
+- *Array versus ArrayList?* Arrays have a fixed size and can hold primitives; ArrayList grows and holds objects.
+
+**Advanced**
+- *Find the missing number in 1..n.* Expected sum n(n+1)/2 minus the actual sum, in a `long`. [ArrayPrograms]
+- *Why `low + (high - low) / 2` in binary search?* `(low + high) / 2` can overflow for big arrays.
+
+**Enterprise scenario:** a data provider returns `String[][]` from Excel; returning a list of records instead
+gives named fields and fewer index bugs.
+
+**Common mistakes:** printing an array with `println(array)` (prints the reference; use `Arrays.toString`);
+assuming `Arrays.asList` returns a resizable list.
+
+---
+
+## 4. Object-oriented programming (lessons 03 to 08, 11 to 16)
+
+**Beginner**
+- *What are the four pillars of OOP?* Encapsulation, inheritance, polymorphism, abstraction.
+- *What is a constructor? Does it return anything?* It sets up a new object; it has no return type.
+- *What does `this` refer to?* The current object. [CallingVariables, CallingObjects]
+
+**Intermediate**
+- *Overloading versus overriding?* Overloading: same name, different parameters, chosen at compile time.
+  Overriding: a subclass replaces an inherited method, chosen at run time. [MethodOverloadingDemo, OverridingDemo]
+- *Abstract class versus interface?* An abstract class can hold state and constructors; a class extends one. An
+  interface has no instance state; a class implements many. Since Java 8 both can have method bodies.
+- *What do the access modifiers allow?* See the table in `lesson08_accessmodifiers.bank.Account`.
+- *What is `static`?* Belongs to the class, not to each object. [LearnStatic]
+
+**Advanced**
+- *How do you write a thread-safe singleton?* An enum, or the holder-class idiom. [SingletonExample]
+- *Composition versus inheritance?* Prefer composition: holding an object is looser than extending a class and
+  avoids fragile base classes. [CompositionExample]
+- *What is the diamond problem with default methods?* Two interfaces with the same default method force the
+  class to override it and choose. [MultipleInheritanceDemo]
+
+**Enterprise scenario:** a test framework's `BaseTest` grows to 2,000 lines because every helper was put into
+the base class. Move helpers into small classes the tests hold (page objects, API clients): composition.
+
+**Common mistakes:** public fields; calling overridable methods from a constructor; overriding `equals` without
+`hashCode`.
+
+**Best practices and trade-offs:** make classes final and fields private unless there is a reason not to.
+Records remove boilerplate but cannot extend other classes or have mutable fields.
+
+---
+
+## 5. Wrapper classes (lesson 17)
+
+**Beginner**
+- *What is autoboxing?* Automatic conversion between `int` and `Integer`.
+
+**Intermediate**
+- *Why is `Integer 127 == 127` true but `128 == 128` false?* Values from -128 to 127 are cached. Always use
+  `equals`. [WrapperDemo, TrickQuestions]
+
+**Advanced**
+- *Where can unboxing throw?* Unboxing `null` throws a NullPointerException, for example `int x = map.get(key)`.
+
+**Common mistakes:** `new Integer(5)` (deprecated for removal); `list.remove(1)` on a `List<Integer>` removes
+index 1, not the value 1.
+
+---
+
+## 6. Exceptions (lesson 18)
+
+**Beginner**
+- *Checked versus unchecked?* Checked exceptions (IOException) must be caught or declared; unchecked
+  (RuntimeException and subclasses) need not be.
+- *Does `finally` always run?* Yes, unless the JVM exits or the thread is killed.
+
+**Intermediate**
+- *What is try-with-resources?* Resources declared in `try (...)` are closed automatically, in reverse order.
+  [TryWithResourcesDemo]
+- *Can one catch handle several exceptions?* Yes: `catch (A | B e)`. [MultiCatchDemo]
+
+**Advanced**
+- *What happens if `finally` returns a value?* It replaces the try's return and swallows exceptions: never do
+  it. [TrickQuestions]
+- *How should a custom exception look?* Extend Exception or RuntimeException, pass message and cause to
+  `super`. [UserDefinedExceptionDemo]
+
+**Enterprise scenario:** a test helper catches `Exception` and prints it, so failing tests pass. Let the
+exception propagate, or rethrow it wrapped with context.
+
+**Common mistakes:** empty catch blocks; catching `Exception` too early; losing the cause when wrapping.
+
+**Trade-offs:** checked exceptions document failure but clutter lambdas and streams; many modern libraries use
+unchecked exceptions.
+
+---
+
+## 7. Files and input (lessons 19, 20)
+
+**Beginner**
+- *How do you read a whole file?* `Files.readString(path)` for small files, `Files.newBufferedReader` for big ones.
+
+**Intermediate**
+- *Why give a charset?* The default differs between machines; UTF-8 everywhere avoids broken characters.
+- *Why does `nextLine()` after `nextInt()` return an empty string?* `nextInt` leaves the line break behind.
+  [ScannerInputDemo]
+
+**Advanced**
+- *Why read config from the classpath?* It works the same from the IDE, Maven and a packaged jar. [ReadProperties]
+
+**Enterprise scenario:** a password committed in a properties file is found by a secret scanner. Remove it, rotate
+it, and read secrets from environment variables or a vault.
+
+**Common mistakes:** not closing streams; paths that only exist on one machine (`D:\...`); closing `System.in`.
+
+---
+
+## 8. Collections and generics (lesson 21)
+
+**Beginner**
+- *List versus Set versus Map?* List keeps order and duplicates; Set has no duplicates; Map holds key-value pairs.
+- *ArrayList versus LinkedList?* ArrayList: fast index access, use it by default. LinkedList: fast insert and
+  remove at the ends.
+
+**Intermediate**
+- *HashMap versus LinkedHashMap versus TreeMap?* No order, insertion order, sorted keys. [MapInterfaceDemo]
+- *Comparable versus Comparator?* Comparable is the class's own natural order; Comparator is any order defined
+  outside. [ComparableInterfaceDemo, ComparatorInterfaceDemo]
+- *What are generics for?* Type safety at compile time. [GenericsDemo]
+
+**Advanced**
+- *How does HashMap work?* Keys are hashed into buckets; collisions are chained and turn into trees when a
+  bucket gets large. Keys need consistent `equals` and `hashCode`.
+- *Why must `compare` return 0 for equal values?* Sorting relies on the contract; breaking it can throw
+  "Comparison method violates its general contract".
+- *What is `ConcurrentModificationException`?* Changing a collection while iterating it, except through the
+  iterator. [IteratorInterfaceDemo]
+- *What does PECS mean?* Producer `extends`, consumer `super`, for wildcards.
+
+**Enterprise scenario:** a shared `HashMap` cache updated by parallel tests loses entries. Use
+`ConcurrentHashMap` and `merge`/`computeIfAbsent`.
+
+**Common mistakes:** mutable map keys; `a - b` comparators (overflow); returning internal lists (use `List.copyOf`).
+
+---
+
+## 9. Threads and concurrency (lessons 22, 23)
+
+**Beginner**
+- *Two ways to create a thread?* Extend Thread or pass a Runnable; prefer Runnable. [RunnableDemo]
+- *`start()` versus `run()`?* `start` creates a new thread; `run` executes on the current one.
+
+**Intermediate**
+- *What is a race condition?* Threads interleave read-modify-write steps and lose updates. [SynchronizedDemo]
+- *`synchronized` versus `AtomicInteger`?* A lock versus a lock-free single-variable operation. [ThreadSafetyDemo]
+- *Why wait in a while loop?* Spurious wake-ups and changed conditions. [WaitNotifyDemo]
+
+**Advanced**
+- *What are virtual threads?* Lightweight threads managed by the JVM (Java 21,
+  [JEP 444](https://openjdk.org/jeps/444)), ideal for blocking I/O tasks. [VirtualThreadsDemo]
+- *What is a deadlock and how do you avoid it?* Threads wait on each other's locks; take locks in a fixed order
+  or use timeouts.
+- *What does `volatile` guarantee?* Visibility of the latest write across threads, not atomicity.
+
+**Enterprise scenario:** parallel UI tests share one WebDriver and fail randomly. Give each thread its own driver
+(ThreadLocal or one per test) and make shared helpers stateless.
+
+**Common mistakes:** swallowing `InterruptedException`; relying on thread priorities; `Thread.sleep` to "fix"
+timing problems.
+
+---
+
+## 10. Modern Java (lesson 23)
+
+**Beginner**
+- *What is a record?* A concise immutable data class with generated equals, hashCode, toString and accessors.
+  [RecordsDemo, [JEP 395](https://openjdk.org/jeps/395)]
+
+**Intermediate**
+- *What are sealed classes for?* Listing every allowed subtype so switches can be exhaustive.
+  [SealedAndPatternMatchingDemo, [JEP 409](https://openjdk.org/jeps/409)]
+- *When should you use Optional?* For return values that may be absent; not for fields or parameters. [OptionalDemo]
+- *Intermediate versus terminal stream operations?* Intermediate ones are lazy; nothing runs until a terminal
+  one. [StreamsDemo]
+
+**Advanced**
+- *What do record patterns add?* Deconstructing a record inside `instanceof` or `switch`
+  ([JEP 440](https://openjdk.org/jeps/440), [JEP 441](https://openjdk.org/jeps/441)).
+- *Why java.time over Date?* Immutable, thread-safe, clear types for dates, times, zones and durations. [DateTimeDemo]
+- *What are sequenced collections?* A shared first/last/reversed API (Java 21). [SequencedCollectionsDemo]
+
+**Trade-offs:** streams read well for filter-map-group but can be slower and harder to debug than loops for simple
+work; parallel streams rarely help in tests.
+
+---
+
+## 11. Logging, Excel and JDBC (lessons 24 to 26)
+
+**Beginner**
+- *Why log instead of `System.out.println`?* Levels, timestamps, files, and switching detail on and off without
+  code changes.
+
+**Intermediate**
+- *Why not Log4j 1.x?* End of life since 2015 with known vulnerabilities; Log4j 2.x up to 2.16 had Log4Shell
+  ([CVE-2021-44228](https://nvd.nist.gov/vuln/detail/CVE-2021-44228)). Keep Log4j current.
+  [Log4j 2](https://logging.apache.org/log4j/2.x/)
+- *Statement versus PreparedStatement?* PreparedStatement binds parameters, preventing SQL injection and allowing
+  reuse. [JdbcDemo]
+
+**Advanced**
+- *Why use an in-memory database in tests?* Fast, isolated and needs no server; check important queries against
+  the real database too. [H2](https://www.h2database.com/)
+- *How do you read Excel cells safely?* `DataFormatter` shows values as Excel would; handle missing rows and
+  cells. [ExcelReaderDemo, [Apache POI](https://poi.apache.org/)]
+
+**Enterprise scenario:** test data in Excel drifts from the database. Generate data in code (builders, records)
+or keep one source of truth with version control.
+
+---
+
+## 12. Coding problems and complexity (lesson 27)
+
+- *How do you check for a prime efficiently?* Trial division up to √n; the sieve for all primes up to n.
+- *First non-repeated character?* Count with a LinkedHashMap, then take the first count of 1: O(n).
+- *Anagram check: sorting versus counting?* Sorting is O(n log n); a 26-letter count array is O(n).
+- *Reverse a number without overflow?* `Math.multiplyExact` throws instead of wrapping. [NumberPrograms]
+- *Second largest in one pass?* Track the largest and second largest, skipping equal values. [ArrayPrograms]
+
+Practise explaining time and space complexity for every answer: interviewers care about the reasoning as much as
+the code.

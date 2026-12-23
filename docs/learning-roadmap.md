@@ -1,0 +1,73 @@
+# Learning roadmap
+
+Work through the lessons in number order. Each stage ends with a checkpoint: if you can do it without looking,
+move on. Run any lesson from your IDE or with
+`./mvnw -q compile exec:java -Dexec.mainClass=javatutorials.<package>.<Class>`.
+
+## Stage 1: the language basics
+
+| Lessons | You can... |
+|---|---|
+| 01 basics | declare variables of each primitive type, explain int division and overflow |
+| 02 control flow | choose with if/else and switch expressions, loop with for, while and do-while, use break and continue |
+| 09 arrays | create 1D, 2D and jagged arrays and loop over them safely |
+| 10 strings | use the common String methods and explain `==` versus `equals` |
+| 19 user input | read numbers and lines with Scanner and handle bad input |
+
+**Checkpoint:** write a program that reads five marks, prints the grade for each and the class average.
+
+## Stage 2: object-oriented programming
+
+| Lessons | You can... |
+|---|---|
+| 03 to 07 | write classes with constructors, use `this`, `static` and `final`, and inner classes |
+| 08 access modifiers | pick the right access level for each field and method |
+| 11 encapsulation | keep fields private and protect a class's rules |
+| 12 to 14 | use inheritance, overriding, dynamic dispatch and abstract classes |
+| 15 interfaces | define interfaces with default and static methods and use lambdas |
+| 16 OOP design | tell association, aggregation and composition apart; write a thread-safe singleton |
+| 17 wrappers | explain autoboxing and the Integer cache |
+
+**Checkpoint:** model a library with books, members and loans, using an interface for "can be borrowed".
+
+## Stage 3: the standard library
+
+| Lessons | You can... |
+|---|---|
+| 18 exceptions | handle checked and unchecked exceptions, use try-with-resources, write a custom exception |
+| 20 file I/O | read and write text files and properties without leaking resources |
+| 21 collections | choose between List, Set, Map and Queue implementations; use generics, Comparable and Comparator |
+| 23 modern Java | use records, sealed types, pattern matching, streams, Optional and java.time |
+
+**Checkpoint:** read a CSV of employees from a file, group them by team with streams and print the top earner per team.
+
+## Stage 4: concurrency and tooling
+
+| Lessons | You can... |
+|---|---|
+| 22 threads | start threads, wait with join, explain race conditions, use synchronized and atomics |
+| 23 modern Java | run many tasks with an executor and virtual threads |
+| 24 logging | configure Log4j 2 and choose log levels |
+| 25 Excel data | read test data with Apache POI for a data-driven test |
+| 26 JDBC | query a database safely with PreparedStatement |
+
+**Checkpoint:** fetch 50 fake records "in parallel" with virtual threads, store them with JDBC and log progress.
+
+## Stage 5: interview practice
+
+| Lessons | You can... |
+|---|---|
+| 27 programs | solve the classic number, string, array and pattern problems and explain their complexity |
+| 28 interview | answer the trick questions and explain why |
+| 29 mini project | put everything together in a small console program |
+
+Then read [interview-questions.md](interview-questions.md) topic by topic and answer each question out loud
+before reading the answer.
+
+## After this repository
+
+- **Testing:** JUnit 6 and AssertJ (used in `src/test/java` here), then TestNG.
+- **Build tools:** Maven in depth (lifecycle, profiles, plugins), then Gradle.
+- **Automation:** Selenium WebDriver or Playwright for Java, REST Assured for APIs.
+- **Backend:** Spring Boot.
+- **Design:** *Effective Java* by Joshua Bloch, and *Clean Code* by Robert C. Martin.

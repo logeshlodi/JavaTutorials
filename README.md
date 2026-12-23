@@ -2,20 +2,27 @@
 
 [![CI](https://github.com/logeshlodi/JavaTutorials/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/JavaTutorials/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
+![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-Core Java from the first variable to threads, collections, logging, Excel and JDBC. Every lesson is a small
-program with a `main` method, and every lesson is run by the test suite on Linux and Windows, so the examples stay
-correct.
+Core Java from the first variable to threads, collections, modern Java 25, logging, Excel and JDBC, plus about 100
+interview programs. Every lesson is a small program with a `main` method, and the test suite runs every one of
+them on Linux and Windows, so the examples stay correct.
 
-> Every topic of the Telusko Java crash course is covered, plus modern Java up to Java 25 and about 100 tested
-> interview programs. The full documentation (roadmap, interview questions per topic, validation report) follows in
-> the next pull request.
+## Learning objectives
+
+- Write and explain idiomatic Java 25: types, control flow, OOP, exceptions, collections, generics, streams.
+- Understand the modern features interviewers ask about: records, sealed types, pattern matching, virtual threads.
+- Solve the classic coding problems and explain their complexity.
+- See how the same ideas are used in real projects: logging, configuration without secrets, safe JDBC, test data.
 
 ## Quick start
 
-You need JDK 25. Maven is not needed: the Maven Wrapper downloads the right version.
+Prerequisites: [JDK 25](https://adoptium.net/) (`java -version` should print 25 or newer) and Git. Maven is not
+needed: the Maven Wrapper downloads Maven 3.10.3 on first use.
 
 ```bash
+git clone https://github.com/logeshlodi/JavaTutorials.git
+cd JavaTutorials
 ./mvnw verify                      # compile, then run every lesson and check its output
 ```
 
@@ -24,10 +31,18 @@ On Windows use `mvnw.cmd verify`.
 Run one lesson:
 
 ```bash
-./mvnw -q compile exec:java -Dexec.mainClass=javatutorials.lesson09_arrays.LearnArrays
+./mvnw -q compile exec:java -Dexec.mainClass=javatutorials.lesson02_controlflow.SwitchDemo
 ```
 
-In IntelliJ IDEA or Eclipse, import the folder as a Maven project and run any class with a `main` method.
+Run one test class, or the whole suite:
+
+```bash
+./mvnw test -Dtest=InterviewProgramsTest
+./mvnw test
+```
+
+Test reports are written to `target/surefire-reports`; files and logs written by the lessons go to
+`target/lesson-output` and `target/logs`.
 
 ## Learning path
 
@@ -65,18 +80,82 @@ Lessons live in `src/main/java/javatutorials/lessonNN_topic`. The numbers give a
 | 28 | `lesson28_interview` | Interview questions and trick questions, solved and explained |
 | 29 | `lesson29_miniproject` | A console loan calculator that uses everything above |
 
+
+New to Java? Follow the [learning roadmap](docs/learning-roadmap.md). Preparing for interviews? Use the
+[interview questions by topic](docs/interview-questions.md) and the programs in lesson 27.
+
+## Folder structure
+
+```
+src/main/java/javatutorials/lessonNN_topic/   one package per topic, one concept per class
+src/main/resources/                           config, test data, logging configurations
+src/test/java/javatutorials/                  tests: every lesson runs, answers are checked
+docs/                                         roadmap, interview questions, enterprise notes, reports
+.github/                                      CI, Dependabot, issue and pull request templates
+```
+
+## How the lessons are tested
+
+- `AllLessonsRunTest` finds every class with a `main` method, runs it with any keyboard input it needs, and fails
+  on an exception or empty output. A new lesson is picked up without changing the test.
+- `LessonOutputTest`, `CrashCourseTopicsTest` and `InterviewProgramsTest` check the actual answers, including edge
+  cases such as overflow and empty input.
+- GitHub Actions runs `./mvnw verify` on Ubuntu and Windows with Java 25 for every push and pull request.
+
 ## Tech stack
 
-Java 25 · Maven 3.10 (wrapper) · JUnit 6 · AssertJ · Log4j 2 · Apache POI · H2 · GitHub Actions
+Java 25 · Maven 3.10 (wrapper) · JUnit 6 · AssertJ · Log4j 2 · Apache POI · H2 · GitHub Actions · Dependabot
 
 ## Configuration and secrets
 
 Settings live in `src/main/resources/config/app.properties`. Passwords never go in the repository: lessons read
-them from environment variables (`APP_PASSWORD`, `DB_URL`, `DB_USER`, `DB_PASSWORD`).
+them from environment variables (`APP_PASSWORD`, `DB_URL`, `DB_USER`, `DB_PASSWORD`). The JDBC lesson uses an
+in-memory H2 database unless `DB_URL` points elsewhere.
 
-## Credits
+## IDE setup
 
-Several lessons started from the free
+- **IntelliJ IDEA:** File > Open, choose the folder, trust the Maven project. Set the project SDK to 25 under
+  File > Project Structure. Run any lesson with the green arrow next to `main`.
+- **Eclipse:** File > Import > Existing Maven Projects. Make sure a JDK 25 is installed under Preferences > Java >
+  Installed JREs.
+- **VS Code:** install the Extension Pack for Java, open the folder, and use Run above `main`.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| The build stops with `RequireJavaVersion failed` | The build needs JDK 25+. Point `JAVA_HOME` at it and check `java -version`. |
+| `./mvnw: Permission denied` | Run `chmod +x mvnw`, or `sh mvnw verify`. |
+| A lesson waits forever in the IDE | It is reading the keyboard: type the input in the Run console (end it with Ctrl+D, or Ctrl+Z then Enter on Windows). |
+| Old class names from Eclipse are missing | Classes were renamed to Java conventions; see the learning path above and [the zip index](docs/programs-index.md). |
+| Behind a company proxy, the wrapper cannot download Maven | Set the proxy in `~/.m2/settings.xml`, or use a local Maven 3.9+ with `mvn verify`. |
+
+## Best practices shown in the lessons
+
+Encapsulation by default, composition over inheritance, `equals` for objects, `Integer.compare` in comparators,
+try-with-resources, explicit UTF-8, no swallowed exceptions or interrupts, `java.time` instead of `Date`,
+PreparedStatement for SQL, secrets from the environment, and a test for every example. See the
+[enterprise perspective](docs/enterprise-perspective.md) for when each choice matters.
+
+## Documentation
+
+- [Learning roadmap](docs/learning-roadmap.md)
+- [Interview questions by topic](docs/interview-questions.md)
+- [Enterprise perspective](docs/enterprise-perspective.md)
+- [Validation report](docs/validation-report.md)
+- [Index of the old All Programs.zip](docs/programs-index.md)
+- [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
+
+## Future enhancements
+
+Coverage reports, an exercise per lesson, an HTTP client and JSON lesson, and a Gradle build. The full list is in
+the [validation report](docs/validation-report.md#future-improvements).
+
+## Credits and licence
+
+The topics and their order follow the free
 [Java Tutorial for Beginners crash course](https://github.com/navinreddy20/Java-Tutorial-for-Beginners-Crash-Course)
-by Navin Reddy (Telusko), whose topic order this repository follows, and from LetCode and HackerRank practice. The
-examples here are written in this repository's own words.
+by Navin Reddy (Telusko). Some exercises started from [LetCode](https://letcode.in) and HackerRank practice. The
+examples in this repository are written in its own words.
+
+Released under the [MIT Licence](LICENSE).

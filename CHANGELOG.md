@@ -1,0 +1,19 @@
+# Changelog
+
+## 2.0.0 (December 2026)
+
+Modernization in four pull requests.
+
+- **#1 Foundation:** Maven with wrapper, Java 25, numbered lesson packages, Log4j 2, H2 for JDBC, secrets removed,
+  14 broken examples fixed, every lesson run by the tests, CI on Ubuntu and Windows, Dependabot.
+- **#2 Crash course topics and modern Java:** lessons for basics, control flow, access modifiers, Scanner,
+  generics, maps; records, sealed types, pattern matching, streams, Optional, java.time, virtual threads,
+  sequenced collections; copied lessons rewritten.
+- **#3 Interview programs:** the 161 programs from `All Programs.zip` consolidated into tested classes;
+  wait/notify, PriorityQueue and trick question lessons.
+- **#4 Documentation:** README, learning roadmap, interview questions, enterprise perspective, validation
+  report, MIT licence, community files.
+
+## 1.0 (2019 to April 2024)
+
+Eclipse project of core Java examples.
