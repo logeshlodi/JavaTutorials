@@ -20,6 +20,11 @@ public class LearnArrays {
 		String[] guns = {"AKM","AUG", "AWM", "Groza", "M416", "scar-l", "dbs"};
 		System.out.println(guns);
 		System.out.println(Arrays.toString(guns));
+
+		// Copying: Arrays.copyOf makes a new array (longer copies are padded with 0 or null).
+		int[] copy = Arrays.copyOf(a, 6);
+		int[] part = Arrays.copyOfRange(a, 1, 3);
+		System.out.println("copyOf: " + Arrays.toString(copy) + ", copyOfRange: " + Arrays.toString(part));
 		
 		
 		//		System.out.println(guns[4]);

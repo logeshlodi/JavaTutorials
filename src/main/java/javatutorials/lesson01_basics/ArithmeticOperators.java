@@ -34,6 +34,8 @@ public class ArithmeticOperators {
         int prefix = ++x;  // x becomes 9, then prefix gets 9
         System.out.println("postfix " + postfix + ", prefix " + prefix + ", x " + x);
 
+        System.out.println("5 squared " + Math.pow(5, 2) + ", cubed " + Math.pow(5, 3) + ", square root of 81 "
+                + Math.sqrt(81));
         System.out.println("2 + 3 * 4 = " + (2 + 3 * 4) + ", (2 + 3) * 4 = " + ((2 + 3) * 4));
     }
 }
