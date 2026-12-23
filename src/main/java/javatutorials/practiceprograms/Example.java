@@ -1,0 +1,22 @@
+package javatutorials.practiceprograms;
+
+public class Example
+{
+  
+   public static void main(String[] args) 
+   {
+	String  s="Om praksh om";
+	String []word=s.split(" ");
+	String reverse="";
+	for(int i=0;i<word.length;i++)
+	{
+	  String revWord="";
+	  String Words=word[i];
+	  for(int j=Words.length()-1;j>=0;j--)
+	  {
+		  revWord=revWord+Words.charAt(j);
+	  }
+	reverse=reverse+revWord+" ";
+   }
+	System.out.println(reverse);
+   }}

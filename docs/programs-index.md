@@ -1,11 +1,40 @@
 # Index of the old `All Programs.zip`
 
-The repository used to hold a zip of 161 small programs written in 2019. Most read from the keyboard, many
-were near-duplicates (for example five prime checks and four string reversals), and none were run by the build.
-They are now tested methods in `src/main/java/javatutorials/lesson27_programs` or are covered by a lesson. This
-table shows where each old file went. `InterviewProgramsTest` checks the programs, including edge cases.
+The repository used to hold a zip of 161 small programs written in 2019. They are now kept, as written, in
+their own package, `src/main/java/javatutorials/practiceprograms`, and `PracticeProgramsRunTest` runs every one
+of them in CI. Each problem also has a tested, modern version in `lesson27_programs` or is covered by a lesson;
+the table shows where. `InterviewProgramsTest` checks those versions, including edge cases.
 
-| Old file | Now in | Method or topic |
+Run one of the originals with
+`./mvnw -q compile exec:java -Dexec.mainClass=javatutorials.practiceprograms.CheckPrimeOrNot`.
+
+## Fixes made to the originals
+
+Getting all 161 to build and run needed small fixes, each marked `Fixed in 2026` in the file:
+
+| File | Problem |
+|---|---|
+| `Details.java` | the file stopped in the middle of a loop (did not compile) |
+| `KeysSetExample.java` | a stray character before a line (did not compile) |
+| `LinkedHashSetExample.java` | `iterator<>()` (did not compile) |
+| `PrintPrimeNumbers.java` | a stray `/` after `break` (did not compile) |
+| `StarPattern3.java` | three extra closing braces (did not compile) |
+| `SumOfEvenAndOddNUmbersInString.java` | `== 1V` (did not compile); odd check now also counts negative numbers |
+| `ArraysOfArrays.java` | `int[][][] d = { b, c }` mixes an `int[]` with an `int[][]` (did not compile) |
+| `FindNonDuplicatesInString.java` | its helper class had the same name as one in `FindDuplicatesCharInString.java`; renamed |
+| `FindDuplicatesInArray.java` | the duplicate check sat outside the loop (did not compile) |
+| `CountCharOfWordsIndividual.java` | unfinished method and a misplaced brace; the class could not be started |
+| `CheckItIsPangramOrNot.java` | endless loop, and crashed on small letters |
+| `CountNoOfVowelsInString.java`, `ReversEachWordInString.java` | the loop counter never changed (endless loop) |
+| `ConvertLowercaseToUpperWithoutMethods.java` | looked for a C-style `'\0'` and ran past the end of the array; converted the wrong way |
+| `FindLargestNumberFormGivenArrray.java` | ran one past the end of the array; wrong second-largest logic |
+
+`ExceptionExample2` to `5` and `ExceptionHanfling` end with an uncaught exception on purpose ("what does this
+print?" questions); the test checks for that exception.
+
+## Where each problem lives now
+
+| Original in `practiceprograms` | Modern version in | Method or topic |
 |---|---|---|
 | `AddAllArrayElements.java` | `ArrayPrograms` | sum |
 | `AddDigitSum.java` | `NumberPrograms` | sumOfDigits |

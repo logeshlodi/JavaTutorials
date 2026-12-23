@@ -79,6 +79,7 @@ Lessons live in `src/main/java/javatutorials/lessonNN_topic`. The numbers give a
 | 27 | `lesson27_programs` | Interview programs: numbers, strings, arrays, patterns, regex ([index of the old zip](docs/programs-index.md)) |
 | 28 | `lesson28_interview` | Interview questions and trick questions, solved and explained |
 | 29 | `lesson29_miniproject` | A console loan calculator that uses everything above |
+| - | `practiceprograms` | The 161 original practice programs from 2019, kept as written and run by CI ([index](docs/programs-index.md)) |
 
 
 New to Java? Follow the [learning roadmap](docs/learning-roadmap.md). Preparing for interviews? Use the
