@@ -5,8 +5,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
+import javatutorials.lesson04_constructors.ConstructorDemoClassic;
 import javatutorials.lesson09_arrays.ArrayManipulation;
 import javatutorials.lesson10_strings.DuplicateElements;
+import javatutorials.lesson14_abstraction.AbstractionExampleClassic;
 import javatutorials.lesson18_exceptions.UserDefinedExceptionDemo;
 import javatutorials.lesson20_fileio.ReadFileWithBufferedReader;
 import javatutorials.lesson20_fileio.ReadProperties;
@@ -137,5 +139,20 @@ class LessonOutputTest {
     void loanMenuSurvivesBadInput() {
         String output = LessonRunner.run(UseLoan.class, "abc\n7\n");
         assertThat(output).contains("Invalid Loan Type", "No more input, exiting");
+    }
+
+    @Test
+    void classicCalcPicksTheConstructorByItsArguments() {
+        assertThat(LessonRunner.run(ConstructorDemoClassic.class).lines())
+                .containsExactly("in constructor", "17", "5 5 0", "3 3 0");
+    }
+
+    @Test
+    void classicAbstractionRunsTheAbstractConstructorFirst() {
+        assertThat(LessonRunner.run(AbstractionExampleClassic.class).lines()).containsExactly(
+                "Shape constructor called", "Circle constructor called",
+                "Shape constructor called", "Rectangle constructor called",
+                "Circle color is Red and area is : " + Math.PI * Math.pow(2.2, 2),
+                "Rectangle color is Yellow and area is : 8.0");
     }
 }
