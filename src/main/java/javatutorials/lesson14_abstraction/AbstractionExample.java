@@ -1,79 +1,66 @@
 package javatutorials.lesson14_abstraction;
 
-//Java program to illustrate the
-//concept of Abstraction
-abstract class Shape {
-	String color;
-
-	// these are abstract methods
-	abstract double area();
-
-	public abstract String toString();
-
-	// abstract class can have the constructor
-	public Shape(String color) {
-		System.out.println("Shape constructor called");
-		this.color = color;
-	}
-
-	// this is a concrete method
-	public String getColor() {
-		return color;
-	}
-}
-
-class Circle extends Shape {
-	double radius;
-
-	public Circle(String color, double radius) {
-
-		// calling Shape constructor
-		super(color);
-		System.out.println("Circle constructor called");
-		this.radius = radius;
-	}
-
-	@Override
-	double area() {
-		return Math.PI * Math.pow(radius, 2);
-	}
-
-	@Override
-	public String toString() {
-		return "Circle color is " + super.getColor() + "and area is : " + area();
-	}
-}
-
-class Rectangle extends Shape {
-
-	double length;
-	double width;
-
-	public Rectangle(String color, double length, double width) {
-		// calling Shape constructor
-		super(color);
-		System.out.println("Rectangle constructor called");
-		this.length = length;
-		this.width = width;
-	}
-
-	@Override
-	double area() {
-		return length * width;
-	}
-
-	@Override
-	public String toString() {
-		return "Rectangle color is " + super.getColor() + "and area is : " + area();
-	}
-}
-
+/**
+ * Lesson 14.4: abstraction, using something through what it does and hiding how.
+ *
+ * <p>The caller asks any {@code Shape} for its area and never needs the formula. The abstract class also shows
+ * that an abstract class can have a constructor (run through {@code super(...)}) and finished methods.
+ */
 public class AbstractionExample {
-	public static void main(String[] args) {
-		Shape s1 = new Circle("Red", 2.2);
-		Shape s2 = new Rectangle("Yellow", 2, 4);
 
-		System.out.println(s1.toString());
-		System.out.println(s2.toString());
-	}
+    abstract static class Shape {
+        private final String colour;
+
+        Shape(String colour) {
+            this.colour = colour;
+        }
+
+        abstract double area();
+
+        String colour() {
+            return colour;
+        }
+
+        @Override
+        public String toString() {
+            return String.format("%s %s with area %.2f", colour, getClass().getSimpleName(), area());
+        }
+    }
+
+    static class Circle extends Shape {
+        private final double radius;
+
+        Circle(String colour, double radius) {
+            super(colour);
+            this.radius = radius;
+        }
+
+        @Override
+        double area() {
+            return Math.PI * radius * radius;
+        }
+    }
+
+    static class Rectangle extends Shape {
+        private final double length;
+        private final double width;
+
+        Rectangle(String colour, double length, double width) {
+            super(colour);
+            this.length = length;
+            this.width = width;
+        }
+
+        @Override
+        double area() {
+            return length * width;
+        }
+    }
+
+    public static void main(String[] args) {
+        Shape[] shapes = {new Circle("red", 2.2), new Rectangle("yellow", 2, 4)};
+        for (Shape shape : shapes) {
+            System.out.println(shape);
+        }
+    }
 }

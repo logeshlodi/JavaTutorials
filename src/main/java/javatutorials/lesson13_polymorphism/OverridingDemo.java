@@ -1,34 +1,50 @@
 package javatutorials.lesson13_polymorphism;
 
-class Aa {
-	public void show() {
-		System.out.println("in A");
-	}
-}
+import java.util.List;
 
-class Bb extends Aa {
-	public void show() {
-		System.out.println("in B");
-	}
-
-	public void config() {
-		System.out.println("config");
-	}
-}
-
-class C extends Aa {
-	public void show() {
-		System.out.println("in C");
-	}
-}
-
+/**
+ * Lesson 13.3: dynamic method dispatch (run-time polymorphism).
+ *
+ * <p>The variable's type ({@code Notifier}) decides which methods you may call; the object's type decides which
+ * version runs. So one loop can send every kind of notification without an if/else per type, and a new kind can
+ * be added without touching the loop. Methods only on a subclass ({@code SmsNotifier.cost()}) are not reachable
+ * through the superclass type without a cast.
+ */
 public class OverridingDemo {
-	// compile time and runtime
-	public static void main(String[] args) {
-		Aa obj1 = new Bb(); // runtime polymorphism
-		obj1.show();
 
-		obj1 = new C();
-		obj1.show(); // Dynamic Method Dispatch
-	}
+    static class Notifier {
+        String send(String message) {
+            return "log: " + message;
+        }
+    }
+
+    static class EmailNotifier extends Notifier {
+        @Override
+        String send(String message) {
+            return "email: " + message;
+        }
+    }
+
+    static class SmsNotifier extends Notifier {
+        @Override
+        String send(String message) {
+            return "sms: " + message;
+        }
+
+        double cost() {
+            return 0.25;
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Notifier> notifiers = List.of(new Notifier(), new EmailNotifier(), new SmsNotifier());
+        for (Notifier notifier : notifiers) {
+            System.out.println(notifier.send("build passed"));
+        }
+
+        Notifier notifier = new SmsNotifier();
+        if (notifier instanceof SmsNotifier sms) {
+            System.out.println("sms cost: " + sms.cost());
+        }
+    }
 }

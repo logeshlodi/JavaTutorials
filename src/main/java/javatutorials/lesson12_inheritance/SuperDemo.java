@@ -1,29 +1,38 @@
 package javatutorials.lesson12_inheritance;
 
-class A {
-	public A() {
-		System.out.println("in A");
-	}
-
-	public A(int i) {
-		System.out.println("in A int");
-	}
-}
-
-class B extends A {
-	public B() {
-		super(5);
-		System.out.println("in B");
-	}
-
-	public B(int i) {
-		super();
-		System.out.println("in B int");
-	}
-}
-
+/**
+ * Lesson 12.2: {@code super()} and the order constructors run in.
+ *
+ * <p>Every constructor starts by calling a superclass constructor. If you don't write {@code super(...)}, Java
+ * inserts {@code super()} for you, so the superclass needs a no-argument constructor. The parent part of the
+ * object is always built before the child part.
+ */
 public class SuperDemo {
-	public static void main(String[] args) {
-		B obj1 = new B();
-	}
+
+    static class Building {
+        Building() {
+            System.out.println("Building: foundation laid");
+        }
+
+        Building(int floors) {
+            System.out.println("Building: foundation for " + floors + " floors");
+        }
+    }
+
+    static class OfficeBlock extends Building {
+        OfficeBlock() {
+            // super() is added here automatically
+            System.out.println("OfficeBlock: offices fitted");
+        }
+
+        OfficeBlock(int floors) {
+            super(floors);
+            System.out.println("OfficeBlock: " + floors + " floors of offices fitted");
+        }
+    }
+
+    public static void main(String[] args) {
+        new OfficeBlock();
+        new OfficeBlock(12);
+    }
 }

@@ -1,42 +1,45 @@
 package javatutorials.lesson21_collections;
 
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;;
+import java.util.List;
 
+/**
+ * Lesson 21.7: {@link Comparator}, any order you like, defined outside the class.
+ *
+ * <p>Use a Comparator when a class has no natural order, or you need several orders. Since Java 8 the helpers
+ * {@code comparing}, {@code thenComparing} and {@code reversed} build comparators without writing
+ * {@code compare} by hand. {@code List.sort} is stable: items that compare equal keep their order.
+ */
+public class ComparatorInterfaceDemo {
 
-public class ComparatorInterfaceDemo 
-{
-	public static void main(String[] args)
-	{
-		List<Integer> values = new ArrayList<>();  // Mutable
-		values.add(404);
-		values.add(908);
-		values.add(639);
-		values.add(265);
-		
-		Comparator<Integer> c = new Comparator<Integer>()
-		{
-			public int compare(Integer i , Integer j)
-			{
-				// Compare by last digit. Integer.compare returns a negative number, 0 or a positive number,
-				// and 0 for equal values, which "i%10 > j%10 ? 1 : -1" never did.
-				return Integer.compare(i % 10, j % 10);
-			}
-		};
-		
-		// The same comparator as a lambda, and then with the Comparator helper methods (Java 8+).
-		values.sort(c);
-		values.sort((i, j) -> Integer.compare(i % 10, j % 10));
-		values.sort(Comparator.comparingInt(i -> i % 10));
-		
-		for(Integer o : values)
-		{
-			System.out.println(o);
+    record Bug(String title, int severity, int ageDays) {
+    }
 
-		}
-	}
+    public static void main(String[] args) {
+        List<Bug> bugs = new ArrayList<>(List.of(
+                new Bug("Login button hidden", 2, 5),
+                new Bug("Payment fails", 1, 1),
+                new Bug("Typo on footer", 3, 30),
+                new Bug("Search slow", 2, 12)));
+
+        Comparator<Bug> bySeverity = new Comparator<>() {
+            @Override
+            public int compare(Bug a, Bug b) {
+                return Integer.compare(a.severity(), b.severity());
+            }
+        };
+        bugs.sort(bySeverity);
+        System.out.println("by severity: " + titles(bugs));
+
+        bugs.sort(Comparator.comparingInt(Bug::severity).thenComparing(Bug::ageDays, Comparator.reverseOrder()));
+        System.out.println("by severity, oldest first: " + titles(bugs));
+
+        bugs.sort(Comparator.comparing(Bug::title));
+        System.out.println("by title: " + titles(bugs));
+    }
+
+    private static List<String> titles(List<Bug> bugs) {
+        return bugs.stream().map(Bug::title).toList();
+    }
 }

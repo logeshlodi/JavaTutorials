@@ -1,37 +1,33 @@
 package javatutorials.lesson09_arrays;
 
+/**
+ * Lesson 9.3: the enhanced for loop ("for-each").
+ *
+ * <p>{@code for (String city : cities)} visits every element without an index, so there is no off-by-one risk. Use
+ * the classic for loop when you need the index, want to skip elements, or want to change the array: assigning to
+ * the loop variable does not change the array.
+ */
 public class EnhancedForLoopDemo {
-	public static void main(String[] args) {
-		// int a[] = {1,2,3,4};
 
-		// for(int i=0;i<4;i++)
-		// {
-		// System.out.println(a[i]);
-		// }
-		//
-		// for(int k : a)
-		// {
-		// System.out.println(k);
-		// }
+    public static void main(String[] args) {
+        String[] cities = {"Chennai", "Mumbai", "Kolkata"};
+        for (String city : cities) {
+            System.out.println("visiting " + city);
+        }
 
-		// int a[] = { 1, 2, 3, 4 };
-		// int b[] = { 2, 4, 6, 8 };
-		// int c[] = { 5, 6, 7, 8 };
+        double[][] temperatures = {{31.5, 32.0}, {29.0, 30.5, 28.0}};
+        for (double[] week : temperatures) {
+            double max = Double.NEGATIVE_INFINITY;
+            for (double t : week) {
+                max = Math.max(max, t);
+            }
+            System.out.println("hottest day of the week: " + max);
+        }
 
-		int d[][] = { { 1, 2, 3, 4 }, // Jagged Arrays
-				{ 2, 4, 8 }, { 5, 6, 7, 8, 9 } };
-
-		for (int i = 0; i < d.length; i++) {
-			for (int j = 0; j < d[i].length; j++) {
-				System.out.print(" " + d[i][j]);
-			}
-			System.out.println();
-		}
-		for (int k[] : d) {
-			for (int l : k) {
-				System.out.print(" " + l);
-			}
-			System.out.println();
-		}
-	}
+        int[] values = {1, 2, 3};
+        for (int v : values) {
+            v = v * 10; // changes only the copy in v
+        }
+        System.out.println("array unchanged by for-each: " + values[0] + ", " + values[1] + ", " + values[2]);
+    }
 }

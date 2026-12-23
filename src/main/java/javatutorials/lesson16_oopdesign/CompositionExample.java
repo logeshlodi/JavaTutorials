@@ -1,86 +1,43 @@
 package javatutorials.lesson16_oopdesign;
 
-//Java program to illustrate
-//the concept of Composition
+import java.util.ArrayList;
+import java.util.List;
 
-//Importing required classes
+/**
+ * Lesson 16.3: composition, a "has-a" where the parts live and die with the whole.
+ *
+ * <p>An order creates its own order lines and nobody else holds them; when the order is gone, so are its lines.
+ * "Favour composition over inheritance" means: build behaviour by holding objects (an order has lines) rather than
+ * by extending classes, because composed parts are easier to change and test.
+ */
+public class CompositionExample {
 
-import java.util.*;
+    static final class Order {
+        private record Line(String item, int quantity, double unitPrice) {
+            double total() {
+                return quantity * unitPrice;
+            }
+        }
 
-//Class 1
-//Book
-class Book {
+        private final List<Line> lines = new ArrayList<>();
 
-	// Attributes of book
-	public String title;
-	public String author;
+        void add(String item, int quantity, double unitPrice) {
+            lines.add(new Line(item, quantity, unitPrice)); // the order creates and owns its lines
+        }
 
-	// Constructor of Book class
-	Book(String title, String author) {
+        double total() {
+            return lines.stream().mapToDouble(Line::total).sum();
+        }
 
-		// This keyword refers to current instance itself
-		this.title = title;
-		this.author = author;
-	}
-}
+        int lineCount() {
+            return lines.size();
+        }
+    }
 
-//Class 2
-class Library {
-
-	// Reference to refer to list of books
-	private final List<Book> books;
-
-	// Library class contains list of books
-	Library(List<Book> books) {
-
-		// Refering to same book as
-		// this keyword refers to same instance itself
-		this.books = books;
-	}
-
-	// Method
-	// To get total number of books in library
-	public List<Book> getTotalBooksInLibrary() {
-
-		return books;
-	}
-}
-
-//Class 3
-//Main class
-class CompositionExample {
-
-	// Main driver method
-	public static void main(String[] args) {
-
-		// Creating objects of Book class inside main()
-		// method Custom inputs
-		Book b1 = new Book("EffectiveJ Java", "Joshua Bloch");
-		Book b2 = new Book("Thinking in Java", "Bruce Eckel");
-		Book b3 = new Book("Java: The Complete Reference", "Herbert Schildt");
-
-		// Creating the list which contains number of books
-		List<Book> books = new ArrayList<Book>();
-
-		// Adding books
-		// using add() method
-		books.add(b1);
-		books.add(b2);
-		books.add(b3);
-
-		Library library = new Library(books);
-
-		// Calling method to get total books in library
-		// and storing it in list of user0defined type -
-		// Books
-		List<Book> bks = library.getTotalBooksInLibrary();
-
-		// Iterating over books using for each loop
-		for (Book bk : bks) {
-
-			// Printing the title and author name of book on
-			// console
-			System.out.println("Title : " + bk.title + " and " + " Author : " + bk.author);
-		}
-	}
+    public static void main(String[] args) {
+        Order order = new Order();
+        order.add("Keyboard", 1, 1500);
+        order.add("Mouse", 2, 450);
+        System.out.println(order.lineCount() + " lines, total " + order.total());
+    }
 }

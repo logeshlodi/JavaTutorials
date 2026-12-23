@@ -63,11 +63,12 @@ class LessonOutputTest {
 
     @Test
     void comparatorsSortConsistently() {
-        assertThat(LessonRunner.run(ComparatorInterfaceDemo.class).lines())
-                .containsExactly("404", "265", "908", "639"); // sorted by last digit, ties keep their order
         assertThat(LessonRunner.run(ComparableInterfaceDemo.class).lines())
-                .extracting(line -> line.replaceAll(".*name=(\\w+).*", "$1"))
-                .containsExactly("Larry", "Joseph", "Mahesh", "Sony"); // by marks 25, 36, 55, 64
+                .containsExactly("1.4 Apple", "1.12 Kiwi", "2.3 Mango", "2.10 Lime");
+        assertThat(LessonRunner.run(ComparatorInterfaceDemo.class).lines()).containsExactly(
+                "by severity: [Payment fails, Login button hidden, Search slow, Typo on footer]",
+                "by severity, oldest first: [Payment fails, Search slow, Login button hidden, Typo on footer]",
+                "by title: [Login button hidden, Payment fails, Search slow, Typo on footer]");
     }
 
     @Test
@@ -79,8 +80,9 @@ class LessonOutputTest {
 
     @Test
     void synchronizedAndAtomicCountersNeverLoseUpdates() {
-        assertThat(LessonRunner.run(SynchronizedDemo.class)).contains("Count 2000");
-        assertThat(LessonRunner.run(ThreadSafetyDemo.class).strip()).isEqualTo("2000");
+        assertThat(LessonRunner.run(SynchronizedDemo.class)).contains("safe count 20000");
+        assertThat(LessonRunner.run(ThreadSafetyDemo.class).lines()).containsExactly("requests 2000",
+                "home 1000, cart 1000");
     }
 
     @Test

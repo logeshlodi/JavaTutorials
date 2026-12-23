@@ -1,41 +1,40 @@
 package javatutorials.lesson12_inheritance;
 
-//IS-A, HAS-A
-
-class Calculator // Super
-{
-	public int add(int i, int j) {
-		return i + j;
-	}
-}
-
-class CalcAdv extends Calculator // Sub
-{
-	// public int add(int i,int j)
-	// {
-	// return i+j;
-	// }
-	public int sub(int i, int j) {
-		return i - j;
-	}
-}
-
-class CalcVeryAdv extends CalcAdv {
-	public int multi(int i, int j) {
-		return i * j;
-	}
-}
-
+/**
+ * Lesson 12.1: inheritance ("is-a") with {@code extends}.
+ *
+ * <p>A subclass gets the fields and methods of its superclass and adds its own. Java has single inheritance for
+ * classes (one {@code extends}), but the chain can be several levels deep. Use inheritance only for a true "is-a"
+ * relationship; for "has-a", hold the other object in a field instead (composition, lesson 16).
+ */
 public class InheritanceDemo {
-	public static void main(String[] args)
-	{	
-		CalcVeryAdv c1 = new CalcVeryAdv();
-		int result1 = c1.add(5, 4);
-		int result2 = c1.sub(6, 3);
-		int result3 = c1.multi(2, 3);
 
-		System.out.println(result1);
-		System.out.println(result2);
-		System.out.println(result3);
-	}
+    static class Device {
+        boolean on;
+
+        void powerOn() {
+            on = true;
+        }
+    }
+
+    static class Phone extends Device {
+        String call(String number) {
+            return on ? "calling " + number : "phone is off";
+        }
+    }
+
+    static class SmartPhone extends Phone {
+        String browse(String site) {
+            return on ? "opening " + site : "phone is off";
+        }
+    }
+
+    public static void main(String[] args) {
+        SmartPhone phone = new SmartPhone();
+        System.out.println(phone.call("100"));
+        phone.powerOn();                         // inherited from Device
+        System.out.println(phone.call("100"));   // inherited from Phone
+        System.out.println(phone.browse("example.com"));
+        System.out.println("a SmartPhone is a Device: " + (phone instanceof Device));
+    }
 }

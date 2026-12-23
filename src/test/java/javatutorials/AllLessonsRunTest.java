@@ -28,6 +28,8 @@ class AllLessonsRunTest {
             "javatutorials.lesson09_arrays.ArrayManipulation", "5 3\n1 2 100\n2 5 100\n3 4 100\n",
             "javatutorials.lesson18_exceptions.CheckedExceptionDemo", "45\n",
             "javatutorials.lesson18_exceptions.LearnExceptionHandling", "7\n",
+            "javatutorials.lesson19_userinput.ScannerInputDemo", "Asha Kumar\nabc\n21\nChennai\n",
+            "javatutorials.lesson19_userinput.SumOfNumbers", "4 5 x 6\n",
             "javatutorials.lesson20_fileio.ReadConsoleInput", "hello\nstop\n",
             "javatutorials.lesson27_programs.PrimeNumber", "20\n",
             "javatutorials.lesson29_miniproject.UseLoan", "1\nAsha\n100000\n5\n8\n0\n");

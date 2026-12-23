@@ -1,48 +1,32 @@
 package javatutorials.lesson22_threads;
 
-public class ThreadPriorityDemo 
-{
-	public static void main(String[] args) throws Exception
-	{
-		Thread t1 = new Thread(() ->
-		{
-			for(int i=1;i<=5;i++)
-			{
-				System.out.println("Hi" + " " + Thread.currentThread().getPriority());
-				Pause.briefly();
-			}
-		},"Hi Thread");
-		Thread t2 = new Thread(() ->
-		{
-			for(int i=1;i<=5;i++)
-			{
-				System.out.println("Hello");
-				Pause.briefly();
-			}
-		 },"Hello Thread");
-		
-//		t1.setName("Hi Thread");
-//		t2.setName("Hello Thread");
-		
-//		System.out.println(t1.getName());
-//		System.out.println(t2.getName());
-		
-		t1.setPriority(Thread.MIN_PRIORITY);
-		t2.setPriority(Thread.MAX_PRIORITY);
-		
-		System.out.println(t1.getPriority());
-		System.out.println(t2.getPriority());
-		
-		t1.start();
-		Thread.sleep(10); // let the first thread start first
-		t2.start();
-		
-		t1.join();
-		t2.join();
-		
-		
-		System.out.println(t1.isAlive());
-		
-		System.out.println("Bye");
-	}
+/**
+ * Lesson 22.5: thread names and priorities.
+ *
+ * <p>A priority from 1 ({@code MIN_PRIORITY}) to 10 ({@code MAX_PRIORITY}) is only a hint to the scheduler; most
+ * operating systems ignore it, so never rely on it for correctness. Naming threads, on the other hand, really
+ * helps when reading logs and thread dumps.
+ */
+public class ThreadPriorityDemo {
+
+    public static void main(String[] args) throws InterruptedException {
+        Runnable work = () -> {
+            Thread me = Thread.currentThread();
+            for (int i = 1; i <= 2; i++) {
+                System.out.println(me.getName() + " (priority " + me.getPriority() + ") round " + i);
+                Pause.briefly();
+            }
+        };
+        Thread cleanup = new Thread(work, "cleanup");
+        Thread checkout = new Thread(work, "checkout");
+        cleanup.setPriority(Thread.MIN_PRIORITY);
+        checkout.setPriority(Thread.MAX_PRIORITY);
+        System.out.println(cleanup.getName() + " " + cleanup.getPriority() + ", "
+                + checkout.getName() + " " + checkout.getPriority());
+        cleanup.start();
+        checkout.start();
+        cleanup.join();
+        checkout.join();
+        System.out.println("main thread priority: " + Thread.currentThread().getPriority());
+    }
 }
