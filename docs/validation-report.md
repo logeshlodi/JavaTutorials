@@ -18,9 +18,10 @@ modern Java, #3 interview programs, #4 documentation). Baseline: `main` at commi
 Scores are a judgement against the goals in the modernization brief, not a tool's output.
 
 **How it was validated:** `./mvnw clean verify` on JDK 25 locally and in GitHub Actions on Ubuntu and Windows.
-218 tests: `AllLessonsRunTest` runs the `main` of all 142 lessons with captured output and supplied keyboard input
-and fails on any exception or empty output; `LessonOutputTest`, `CrashCourseTopicsTest` and
-`InterviewProgramsTest` check the actual answers (76 checks).
+379 tests: `AllLessonsRunTest` runs the `main` of all 142 lessons with captured output and supplied keyboard input
+and fails on any exception or empty output; `PracticeProgramsRunTest` runs each of the 161 original 2019 programs
+in its own JVM; `LessonOutputTest`, `CrashCourseTopicsTest` and `InterviewProgramsTest` check the actual answers
+(76 checks).
 
 **What could not be validated automatically:** the timing-dependent output of the thread lessons (the order of
 "Hi"/"Hello"-style lines changes between runs; only their totals are asserted), and `GarbageCollectionExample`,
@@ -51,7 +52,7 @@ Grouped by kind of change; every file in the old tree is accounted for.
 | `tasks/loan/*` | mini project | exit printed "Invalid Loan Type", crash at end of input, static Scanner, Malay method names | injected Scanner, `calculate`/`display`, fixed flow | testable |
 | `interviewQuestions/Gainsight_InterviewQuestion.java` | interview question | company name in the file name, hand-parsed times | `TimeAgoFormatter` with `LocalTime.parse` | |
 | ~40 lessons copied from the Telusko crash course, GeeksforGeeks, Studytonight and JournalDev | various | third-party text without a licence | rewritten with this repository's own examples; sources credited in the README | clear licensing under MIT |
-| `All Programs.zip` (161 programs) | coding practice | never built or run; ~90 needed typing; many duplicates; some copied | consolidated into tested `lesson27_programs` classes; mapping in `docs/programs-index.md` | **Breaking:** the zip is gone; every program has a new home |
+| `All Programs.zip` (161 programs) | coding practice | never built or run; ~90 needed typing; many duplicates; some copied | kept as written in the `practiceprograms` package, 16 fixed so they build and run, all run by CI; tested modern versions in `lesson27_programs`; mapping in `docs/programs-index.md` | the zip file is replaced by real source files |
 
 New in this modernization: lessons 01 (basics), 02 (control flow), 08 (access modifiers), 19 (Scanner input),
 23 (modern Java), generics, Map, immutable collections, PriorityQueue, wait/notify, trick questions, and the
@@ -79,8 +80,8 @@ docs and GitHub files listed below.
 
 ## Code quality report
 
-- **Duplicate code:** the 161 zip programs collapsed to about 100 methods; `AggComExample` merged into
-  `CompositionExample`.
+- **Duplicate code:** the 161 zip programs are kept for reference, and their problems are also solved once each in
+  about 100 tested methods; `AggComExample` merged into `CompositionExample`.
 - **Complexity:** each lesson is one concept in one short file; algorithm complexity is noted where it matters
   (sieve, binary search, bubble sort, recursive Fibonacci).
 - **Naming:** packages `lessonNN_topic`, classes in PascalCase, methods and variables in camelCase, constants in
@@ -89,7 +90,7 @@ docs and GitHub files listed below.
   including edge cases (overflow, empty input, negatives, ties).
 - **Coverage observations:** all lesson `main` methods execute; branch coverage is not measured. JaCoCo is a
   future improvement.
-- **Compiler:** `-Xlint:all` with zero warnings.
+- **Compiler:** `-Xlint:all` with zero warnings in the lessons; the kept 2019 programs give 18 lint warnings (raw types and similar), left as written.
 
 ## Compatibility report
 
