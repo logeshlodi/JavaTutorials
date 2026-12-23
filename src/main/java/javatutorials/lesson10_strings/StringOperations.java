@@ -72,6 +72,12 @@ public class StringOperations {
 		System.out.println( str3.startsWith("Log") );
 		System.out.println( str3.startsWith("Lodi", 7) );
 
+		//Split into an array, join back, and look at single characters
+		String[] parts = "red,green,blue".split(",");
+		System.out.println(parts.length + " parts, joined: " + String.join(" | ", parts));
+		char[] letters = "java".toCharArray();
+		System.out.println("toCharArray: " + Arrays.toString(letters) + ", length " + "java".length());
+
 	}
 
 }

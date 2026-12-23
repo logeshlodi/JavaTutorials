@@ -7,9 +7,9 @@ Core Java from the first variable to threads, collections, logging, Excel and JD
 program with a `main` method, and every lesson is run by the test suite on Linux and Windows, so the examples stay
 correct.
 
-> Every topic of the Telusko Java crash course is covered, plus modern Java up to Java 25. The interview programs
-> and the full documentation (roadmap, interview questions per topic, validation report) follow in the next pull
-> requests.
+> Every topic of the Telusko Java crash course is covered, plus modern Java up to Java 25 and about 100 tested
+> interview programs. The full documentation (roadmap, interview questions per topic, validation report) follows in
+> the next pull request.
 
 ## Quick start
 
@@ -61,9 +61,10 @@ Lessons live in `src/main/java/javatutorials/lessonNN_topic`. The numbers give a
 | 24 | `lesson24_logging` | Log4j 2 configured in code, XML and properties |
 | 25 | `lesson25_exceldata` | Reading Excel test data with Apache POI |
 | 26 | `lesson26_jdbc` | JDBC with an in-memory H2 database |
-| 27 | `lesson27_programs` | Classic coding programs (patterns, primes, swaps) |
-| 28 | `lesson28_interview` | Interview questions solved and explained |
+| 27 | `lesson27_programs` | Interview programs: numbers, strings, arrays, patterns, regex ([index of the old zip](docs/programs-index.md)) |
+| 28 | `lesson28_interview` | Interview questions and trick questions, solved and explained |
 | 29 | `lesson29_miniproject` | A console loan calculator that uses everything above |
+| - | `practiceprograms` | The 161 original practice programs from 2019, kept as written and run by CI ([index](docs/programs-index.md)) |
 
 ## Tech stack
 
