@@ -7,6 +7,8 @@
   it too (`ArraysOfArrays`, `FindNonDuplicatesInString`, `SumOfEvenAndOddNUmbersInString`,
   `FindDuplicatesInArray`, `Details`). New second-way lessons `ConstructorDemoClassic` and
   `AbstractionExampleClassic`, checked by `LessonOutputTest`. See `docs/laptop-files.md`.
+- `PracticeProgramsRunTest` prints `Practice program OK: <name>` for each program it runs, and the new
+  `everyLaptopProgramRunsHere` checks that all 161 laptop file names (`laptop-allCompletePrograms.txt`) are run.
 
 ## 2.0.0 (December 2026)
 

@@ -15,6 +15,7 @@ import java.util.Set;
 import java.util.stream.Stream;
 import javatutorials.support.LessonRunner;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 
 /**
@@ -44,12 +45,36 @@ class PracticeProgramsRunTest {
                 () -> {
                     Result result = assertTimeoutPreemptively(Duration.ofSeconds(30),
                             () -> runInOwnJvm(name, INPUT.getOrDefault(name, DEFAULT_INPUT)));
-                    if (ENDS_WITH_EXCEPTION.contains(name.substring(name.lastIndexOf('.') + 1))) {
+                    String simpleName = name.substring(name.lastIndexOf('.') + 1);
+                    if (ENDS_WITH_EXCEPTION.contains(simpleName)) {
                         assertThat(result.output()).contains("java.lang.ArithmeticException: / by zero");
+                        System.out.println("Practice program OK: " + simpleName + " (ends with its ArithmeticException)");
                     } else {
                         assertThat(result.exitCode()).as(name + " output:%n%s", result.output()).isZero();
+                        System.out.println("Practice program OK: " + simpleName + " (exit 0)");
                     }
                 }));
+    }
+
+    /**
+     * The 161 programs from the laptop's {@code src/allCompletePrograms} folder are the classes of the same
+     * name here. This fails if one of them is removed or loses its {@code main}, so none can go missing.
+     */
+    @Test
+    void everyLaptopProgramRunsHere() throws IOException, URISyntaxException {
+        List<String> laptopPrograms;
+        try (var in = PracticeProgramsRunTest.class.getResourceAsStream("/laptop-allCompletePrograms.txt")) {
+            assertThat(in).as("laptop-allCompletePrograms.txt on the test classpath").isNotNull();
+            laptopPrograms = new String(in.readAllBytes(), StandardCharsets.UTF_8).lines()
+                    .map(String::strip)
+                    .filter(line -> !line.isEmpty() && !line.startsWith("#"))
+                    .map(n -> "javatutorials.practiceprograms." + n)
+                    .toList();
+        }
+
+        assertThat(laptopPrograms).hasSize(161);
+        assertThat(programs()).containsAll(laptopPrograms);
+        System.out.println("All " + laptopPrograms.size() + " laptop programs (src/allCompletePrograms) run above");
     }
 
     record Result(int exitCode, String output) {
