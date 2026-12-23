@@ -18,6 +18,9 @@ public class ArraysOfArrays
        System.out.println(Arrays.deepToString(c));	
       int [] [] [] d= { {b} ,c}; // Fixed in 2026: was { b, c }, but each element of an int[][][] must be an int[][]
       System.out.println(Arrays.deepToString(d));
+      // Second way (your laptop fix, December 2026): leave b out, so the int[][][] holds only the int[][] c.
+      int [] [] [] e= { c};
+      System.out.println(Arrays.deepToString(e));
        
        
        
