@@ -21,13 +21,16 @@ Getting all 161 to build and run needed small fixes, each marked `Fixed in 2026`
 | `StarPattern3.java` | three extra closing braces (did not compile) |
 | `SumOfEvenAndOddNUmbersInString.java` | `== 1V` (did not compile); odd check now also counts negative numbers |
 | `ArraysOfArrays.java` | `int[][][] d = { b, c }` mixes an `int[]` with an `int[][]` (did not compile) |
-| `FindNonDuplicatesInString.java` | its helper class had the same name as one in `FindDuplicatesCharInString.java`; renamed |
+| `FindNonDuplicatesInString.java` | its helper class had the same name as one in `FindDuplicatesCharInString.java`; renamed to `FindNonDuplicats`, the name chosen on the laptop |
 | `FindDuplicatesInArray.java` | the duplicate check sat outside the loop (did not compile) |
 | `CountCharOfWordsIndividual.java` | unfinished method and a misplaced brace; the class could not be started |
 | `CheckItIsPangramOrNot.java` | endless loop, and crashed on small letters |
 | `CountNoOfVowelsInString.java`, `ReversEachWordInString.java` | the loop counter never changed (endless loop) |
 | `ConvertLowercaseToUpperWithoutMethods.java` | looked for a C-style `'\0'` and ran past the end of the array; converted the wrong way |
 | `FindLargestNumberFormGivenArrray.java` | ran one past the end of the array; wrong second-largest logic |
+
+Several of these were also fixed on the laptop (`laptop-files` branch); where that fix took another route, the file
+shows it as a second way. See [laptop-files.md](laptop-files.md).
 
 `ExceptionExample2` to `5` and `ExceptionHanfling` end with an uncaught exception on purpose ("what does this
 print?" questions); the test checks for that exception.

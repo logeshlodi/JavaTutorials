@@ -33,6 +33,8 @@ public class FindDuplicatesInArray
 			}
 			// Fixed in 2026: this check was outside the loop (it did not compile, and arr[i] would have been past
 			// the end). Printing an element only when it does not appear again keeps one copy of each value.
+			// Your laptop fix (December 2026) set count = 0 and kept the check after the loop: that builds, but
+			// after the loop i equals size, so arr[i] reads past the end. Inside the loop it checks every element.
 			if(count==0) {
 				System.out.print(arr[i]+" ");
 			}

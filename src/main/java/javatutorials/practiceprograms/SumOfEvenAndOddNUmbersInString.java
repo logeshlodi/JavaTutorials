@@ -32,6 +32,8 @@ public class SumOfEvenAndOddNUmbersInString {
 	private static int SumOfOddNumber(int[] arry, int len) {
 		int s_num = 0;
 		for (int i = 0; i < len; i++) {
+			// Your laptop fix (December 2026) was "% 2 == 1": it builds and is right for positive numbers, but in Java
+			// -3 % 2 is -1, so a negative odd number would be missed. "!= 0" covers both.
 			if (arry[i] % 2 != 0) { // Fixed in 2026: was "== 1V" (did not compile); != 0 also counts negative odd numbers
 				s_num += arry[i];
 			}

@@ -43,5 +43,6 @@ public class Details
           System.out.println(mentry2.getValue());
       }
       // Fixed in 2026: the file in the zip stopped in the middle of this loop and did not compile.
+      // Your laptop fix (December 2026) closed the loop after reading each entry; this version also prints it.
    }
 }

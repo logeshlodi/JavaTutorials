@@ -6,7 +6,8 @@ import java.util.Scanner;
 import java.util.Set;
 
 // Renamed in 2026 from FindDuplicats: FindDuplicatesCharInString.java has a class with the same name.
-class NonDuplicateFinder
+// The new name FindNonDuplicats is the one you chose on your laptop (December 2026).
+class FindNonDuplicats
 {
 	public static void dupChar(String s)
 	{
@@ -41,7 +42,7 @@ public class FindNonDuplicatesInString
 		Scanner sc=new Scanner(System.in);
 		System.out.println("Enter any String Here ");
 		String str=sc.nextLine();
-		NonDuplicateFinder fd=new NonDuplicateFinder();
+		FindNonDuplicats fd=new FindNonDuplicats();
 		fd.dupChar(str);
 
      }
