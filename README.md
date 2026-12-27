@@ -1,6 +1,6 @@
 # Learn Java Core (Java Tutorials)
 
-[![CI](https://github.com/logeshlodi/JavaTutorials/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/JavaTutorials/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/learn-java-core/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/learn-java-core/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
@@ -21,8 +21,8 @@ Prerequisites: [JDK 25](https://adoptium.net/) (`java -version` should print 25 
 needed: the Maven Wrapper downloads Maven 3.10.3 on first use.
 
 ```bash
-git clone https://github.com/logeshlodi/JavaTutorials.git
-cd JavaTutorials
+git clone https://github.com/logeshlodi/learn-java-core.git
+cd learn-java-core
 ./mvnw verify                      # compile, then run every lesson and check its output
 ```
 
