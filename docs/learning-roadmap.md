@@ -2,7 +2,7 @@
 
 Work through the lessons in number order. Each stage ends with a checkpoint: if you can do it without looking,
 move on. Run any lesson from your IDE or with
-`./mvnw -q compile exec:java -Dexec.mainClass=javatutorials.<package>.<Class>`.
+`./mvnw -q compile exec:java -Dexec.mainClass=io.github.logeshlodi.javacore.<package>.<Class>`.
 
 ## Stage 1: the language basics
 
@@ -28,8 +28,8 @@ move on. Run any lesson from your IDE or with
 | 16 OOP design | tell association, aggregation and composition apart; write a thread-safe singleton |
 | 17 wrappers | explain autoboxing and the Integer cache |
 
-More ways: `ConstructorDemoClassic` (lesson 04) and `AbstractionExampleClassic` (lesson 14) solve the same
-topics as `ConstructorDemo` and `AbstractionExample` another way; compare them
+More ways: `ConstructorClassicExample` (lesson 04) and `AbstractionClassicExample` (lesson 14) solve the same
+topics as `ConstructorExample` and `AbstractionExample` another way; compare them
 ([your laptop files](laptop-files.md)).
 
 **Checkpoint:** model a library with books, members and loans, using an interface for "can be borrowed".
@@ -65,7 +65,7 @@ topics as `ConstructorDemo` and `AbstractionExample` another way; compare them
 | 28 interview | answer the trick questions and explain why |
 | 29 mini project | put everything together in a small console program |
 
-Then read [interview-questions.md](interview-questions.md) topic by topic and answer each question out loud
+Then read [interview-prep.md](interview-prep.md) topic by topic and answer each question out loud
 before reading the answer.
 
 ## After this repository

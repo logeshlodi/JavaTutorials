@@ -1,6 +1,6 @@
-# Java Tutorials
+# Learn Java Core (Java Tutorials)
 
-[![CI](https://github.com/logeshlodi/JavaTutorials/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/JavaTutorials/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/learn-java-core/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/learn-java-core/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
@@ -21,8 +21,8 @@ Prerequisites: [JDK 25](https://adoptium.net/) (`java -version` should print 25 
 needed: the Maven Wrapper downloads Maven 3.10.3 on first use.
 
 ```bash
-git clone https://github.com/logeshlodi/JavaTutorials.git
-cd JavaTutorials
+git clone https://github.com/logeshlodi/learn-java-core.git
+cd learn-java-core
 ./mvnw verify                      # compile, then run every lesson and check its output
 ```
 
@@ -31,7 +31,7 @@ On Windows use `mvnw.cmd verify`.
 Run one lesson:
 
 ```bash
-./mvnw -q compile exec:java -Dexec.mainClass=javatutorials.lesson02_controlflow.SwitchDemo
+./mvnw -q compile exec:java -Dexec.mainClass=io.github.logeshlodi.javacore.lesson02_controlflow.SwitchExample
 ```
 
 Run one test class, or the whole suite:
@@ -46,7 +46,7 @@ Test reports are written to `target/surefire-reports`; files and logs written by
 
 ## Learning path
 
-Lessons live in `src/main/java/javatutorials/lessonNN_topic`. The numbers give a suggested order.
+Lessons live in `src/main/java/io/github/logeshlodi/javacore/lessonNN_topic`. The numbers give a suggested order.
 
 | # | Package | Topic |
 |---|---------|-------|
@@ -79,21 +79,29 @@ Lessons live in `src/main/java/javatutorials/lessonNN_topic`. The numbers give a
 | 27 | `lesson27_programs` | Interview programs: numbers, strings, arrays, patterns, regex ([index of the old zip](docs/programs-index.md)) |
 | 28 | `lesson28_interview` | Interview questions and trick questions, solved and explained |
 | 29 | `lesson29_miniproject` | A console loan calculator that uses everything above |
-| - | `practiceprograms` | The 161 original practice programs from 2019, kept as written and run by CI ([index](docs/programs-index.md)) |
+| - | `practice` | The 161 original practice programs from 2019, grouped by topic and run by CI ([index](docs/programs-index.md)) |
 
 
 New to Java? Follow the [learning roadmap](docs/learning-roadmap.md). Preparing for interviews? Use the
-[interview questions by topic](docs/interview-questions.md) and the programs in lesson 27.
+[interview questions by topic](docs/interview-prep.md) and the programs in lesson 27.
 
 ## Folder structure
 
 ```
-src/main/java/javatutorials/lessonNN_topic/   one package per topic, one concept per class
-src/main/resources/                           config, test data, logging configurations
-src/test/java/javatutorials/                  tests: every lesson runs, answers are checked
-docs/                                         roadmap, interview questions, enterprise notes, reports
-.github/                                      CI, Dependabot, issue and pull request templates
+src/main/java/io/github/logeshlodi/javacore/
+  lessonNN_topic/          one package per topic, one concept per class (HelloWorldExample, LoopsExample, ...)
+  practice/<topic>/        the 161 programs from 2019, by topic: arrays, basics, collections, exceptions,
+                           fileio, numbers, patterns, regex, strings, threads
+src/main/resources/        config, test data, logging configurations
+src/test/java/io/github/logeshlodi/javacore/
+                           tests: every lesson runs, answers are checked
+docs/                      roadmap, interview prep, enterprise notes, reports (file names in kebab-case)
+.github/                   CI, Dependabot, issue and pull request templates
 ```
+
+Naming follows the convention shared by all the learning repositories: base package `io.github.logeshlodi.javacore`,
+lesson packages `lessonNN_topic`, classes in PascalCase ending in their role (`...Example` for a program you run
+with `main`, `...Test` for a test, `...Utils` for a helper), and variables named for what they hold.
 
 ## How the lessons are tested
 
@@ -128,7 +136,7 @@ in-memory H2 database unless `DB_URL` points elsewhere.
 | The build stops with `RequireJavaVersion failed` | The build needs JDK 25+. Point `JAVA_HOME` at it and check `java -version`. |
 | `./mvnw: Permission denied` | Run `chmod +x mvnw`, or `sh mvnw verify`. |
 | A lesson waits forever in the IDE | It is reading the keyboard: type the input in the Run console (end it with Ctrl+D, or Ctrl+Z then Enter on Windows). |
-| Old class names from Eclipse are missing | Classes were renamed to Java conventions; see the learning path above and [the zip index](docs/programs-index.md). |
+| Old class names are missing | Classes were renamed to Java conventions (2026: `...Demo` became `...Example`, packages moved under `io.github.logeshlodi.javacore`); see the learning path above and [the zip index](docs/programs-index.md), which lists every 2019 name. |
 | Behind a company proxy, the wrapper cannot download Maven | Set the proxy in `~/.m2/settings.xml`, or use a local Maven 3.9+ with `mvn verify`. |
 
 ## Best practices shown in the lessons
@@ -136,13 +144,13 @@ in-memory H2 database unless `DB_URL` points elsewhere.
 Encapsulation by default, composition over inheritance, `equals` for objects, `Integer.compare` in comparators,
 try-with-resources, explicit UTF-8, no swallowed exceptions or interrupts, `java.time` instead of `Date`,
 PreparedStatement for SQL, secrets from the environment, and a test for every example. See the
-[enterprise perspective](docs/enterprise-perspective.md) for when each choice matters.
+[enterprise notes](docs/enterprise-notes.md) for when each choice matters.
 
 ## Documentation
 
 - [Learning roadmap](docs/learning-roadmap.md)
-- [Interview questions by topic](docs/interview-questions.md)
-- [Enterprise perspective](docs/enterprise-perspective.md)
+- [Interview prep: questions by topic](docs/interview-prep.md)
+- [Enterprise notes](docs/enterprise-notes.md)
 - [Validation report](docs/validation-report.md)
 - [Index of the old All Programs.zip](docs/programs-index.md)
 - [Your laptop files](docs/laptop-files.md): where the `laptop-files` branch went, and more ways to solve each topic

@@ -8,26 +8,26 @@ Maven layout today. The `laptop-files` branch itself is kept unchanged.
 
 | Laptop path | Files | Where it is now |
 |---|---|---|
-| `src/allCompletePrograms/*.java` | 161 added | Already in `src/main/java/javatutorials/practiceprograms` (see below) |
-| `src/constructorConcepts/ConstructorDemo.java` | 1 changed | Kept as a second way: `lesson04_constructors.ConstructorDemoClassic` |
-| `src/abstractConcepts/AbstractionExample.java` | 1 changed | Kept as a second way: `lesson14_abstraction.AbstractionExampleClassic` |
+| `src/allCompletePrograms/*.java` | 161 added | Already in `src/main/java/io/github/logeshlodi/javacore/practice` (see below) |
+| `src/constructorConcepts/ConstructorDemo.java` | 1 changed | Kept as a second way: `lesson04_constructors.ConstructorClassicExample` |
+| `src/abstractConcepts/AbstractionExample.java` | 1 changed | Kept as a second way: `lesson14_abstraction.AbstractionClassicExample` |
 | `.classpath`, `.project`, `.settings/org.eclipse.jdt.core.prefs` | 3 | Not committed: Eclipse settings for your own IDE (already in `.gitignore`) |
 | `bin/**/*.class` | 199 removed | Nothing to do: compiled output, no longer in the repository (`bin/` is in `.gitignore`) |
 
 ## The 161 programs in `src/allCompletePrograms`
 
 These are the programs from the old `All Programs.zip`, unzipped on your laptop. The same 161 files have been in
-the `practiceprograms` package since the modernization, so none of them is lost and none is copied twice:
+the `practice` package since the modernization, so none of them is lost and none is copied twice:
 
 - 149 you did not change apart from adding `package allCompletePrograms;`: they are the zip originals, and the
-  `practiceprograms` file is the same program. In 6 of them `practiceprograms` also has the 2026 fixes that let
-  them finish (`CheckItIsPangramOrNot`, `ConvertLowercaseToUpperWithoutMethods`, `CountCharOfWordsIndividual`,
-  `CountNoOfVowelsInString`, `FindLargestNumberFormGivenArrray`, `ReversEachWordInString`: endless loops or
+  `practice` file is the same program. In 6 of them `practice` also has the 2026 fixes that let
+  them finish (`CheckPangramOrNotExample`, `ConvertLowerCaseToUpperWithoutMethodsExample`, `CountCharactersOfEachWordExample`,
+  `CountVowelsInStringExample`, `FindLargestNumberFromGivenArrayExample`, `ReverseEachWordInStringExample`: endless loops or
   reading past the end of an array), and 5 have a "what does this print?" comment.
 - 12 you had edited on the laptop so they would build. For 7 of them your fix and the 2026 fix are the same.
-  Where your fix took another route, the `practiceprograms` file now shows yours too:
+  Where your fix took another route, the `practice` file now shows yours too:
 
-| File | Your laptop fix | In `practiceprograms` now |
+| File | Your laptop fix | In `practice` now |
 |---|---|---|
 | `ArraysOfArrays.java` | `int[][][] d = { c }` (leave `b` out) | Both: `{ {b}, c }` and your `{ c }`, printed one after the other |
 | `FindNonDuplicatesInString.java` | renamed the clashing helper class to `FindNonDuplicats` | Your name is used (the 2026 name `NonDuplicateFinder` is gone) |
@@ -40,174 +40,175 @@ the `practiceprograms` package since the modernization, so none of them is lost 
 
 ### All 161, one by one
 
-Each laptop file is the class of the same name in `javatutorials.practiceprograms`. In CI,
+Each laptop file is now a class in `io.github.logeshlodi.javacore.practice`, in a subpackage for its topic and
+renamed in 2026 to the shared naming convention (the table gives the new name). In CI,
 `PracticeProgramsRunTest.everyPracticeProgramRuns` runs each one in its own JVM and prints
 `Practice program OK: <name>` when it passes, and `everyLaptopProgramRunsHere` fails if any name in
-`src/test/resources/laptop-allCompletePrograms.txt` (the 161 laptop file names) stops being run.
+`src/test/resources/laptop-all-complete-programs.txt` (each laptop file name and its class now) stops being run.
 
-| # | Laptop file (`src/allCompletePrograms/`) | Class run in CI (`javatutorials.practiceprograms.`) | Laptop copy vs. this class |
+| # | Laptop file (`src/allCompletePrograms/`) | Class run in CI (`io.github.logeshlodi.javacore.practice.`) | Laptop copy vs. this class |
 |---|---|---|---|
-| 1 | `AddAllArrayElements.java` | `AddAllArrayElements` | Same code (only the package line differs) |
-| 2 | `AddDigitSum.java` | `AddDigitSum` | Same code (only the package line differs) |
-| 3 | `AddElementsInArray.java` | `AddElementsInArray` | Same code (only the package line differs) |
-| 4 | `AddNNumbers.java` | `AddNNumbers` | Same code (only the package line differs) |
-| 5 | `AddingTwoBinaryNumbers.java` | `AddingTwoBinaryNumbers` | Same code (only the package line differs) |
-| 6 | `AllCharactersToLowerCasr.java` | `AllCharactersToLowerCasr` | Same code (only the package line differs) |
-| 7 | `ArrayElementPositionUsingBinarySearch.java` | `ArrayElementPositionUsingBinarySearch` | Same code (only the package line differs) |
-| 8 | `ArrayListExample.java` | `ArrayListExample` | Same code (only the package line differs) |
-| 9 | `ArrayOperationsUsingBubbleSort.java` | `ArrayOperationsUsingBubbleSort` | Same code (only the package line differs) |
-| 10 | `ArraysExample.java` | `ArraysExample` | Same code (only the package line differs) |
-| 11 | `ArraysOfArrays.java` | `ArraysOfArrays` | Your laptop fix is shown in the file (see the table above) |
-| 12 | `BankWithDrawExample.java` | `BankWithDrawExample` | Same code (only the package line differs) |
-| 13 | `ByteToString.java` | `ByteToString` | Same code (only the package line differs) |
-| 14 | `CalculateAverageAndPercentage.java` | `CalculateAverageAndPercentage` | Same code (only the package line differs) |
-| 15 | `CharacterClasses.java` | `CharacterClasses` | Same code (only the package line differs) |
-| 16 | `CheckAlphabetOrNot.java` | `CheckAlphabetOrNot` | Same code (only the package line differs) |
-| 17 | `CheckAnagaramsOrNot.java` | `CheckAnagaramsOrNot` | Same code (only the package line differs) |
-| 18 | `CheckAnagramOrNot.java` | `CheckAnagramOrNot` | Same code (only the package line differs) |
-| 19 | `CheckEvenOrNot.java` | `CheckEvenOrNot` | Same code (only the package line differs) |
-| 20 | `CheckEvenOrOdd.java` | `CheckEvenOrOdd` | Same code (only the package line differs) |
-| 21 | `CheckEvenOrOddNumber.java` | `CheckEvenOrOddNumber` | Same code (only the package line differs) |
-| 22 | `CheckIfaStringHasAllUniqueCharacters.java` | `CheckIfaStringHasAllUniqueCharacters` | Same code (only the package line differs) |
-| 23 | `CheckItIsPangramOrNot.java` | `CheckItIsPangramOrNot` | Same program, plus the 2026 fix that lets it finish |
-| 24 | `CheckLeapYearOrNot.java` | `CheckLeapYearOrNot` | Same code (only the package line differs) |
-| 25 | `CheckNumberPrimeOrNot.java` | `CheckNumberPrimeOrNot` | Same code (only the package line differs) |
-| 26 | `CheckPalindromeOrNot.java` | `CheckPalindromeOrNot` | Same code (only the package line differs) |
-| 27 | `CheckPimeOrNot.java` | `CheckPimeOrNot` | Same code (only the package line differs) |
-| 28 | `CheckPrimeOrNot.java` | `CheckPrimeOrNot` | Same code (only the package line differs) |
-| 29 | `CheckReversalEqual.java` | `CheckReversalEqual` | Same code (only the package line differs) |
-| 30 | `CheckStringIsPalindromeOrNot.java` | `CheckStringIsPalindromeOrNot` | Same code (only the package line differs) |
-| 31 | `CheckeWetheAmArrayContainsDuplicatsOrNot.java` | `CheckeWetheAmArrayContainsDuplicatsOrNot` | Same code (only the package line differs) |
-| 32 | `CommonElementsInArray.java` | `CommonElementsInArray` | Same code (only the package line differs) |
-| 33 | `CommonStringsInArray.java` | `CommonStringsInArray` | Same code (only the package line differs) |
-| 34 | `ComputingLengthOfString.java` | `ComputingLengthOfString` | Same code (only the package line differs) |
-| 35 | `ConvertDecimalToBInary.java` | `ConvertDecimalToBInary` | Same code (only the package line differs) |
-| 36 | `ConvertEveryFirstLetterWordCaptial.java` | `ConvertEveryFirstLetterWordCaptial` | Same code (only the package line differs) |
-| 37 | `ConvertLowerCaseToUpperWithOutApi.java` | `ConvertLowerCaseToUpperWithOutApi` | Same code (only the package line differs) |
-| 38 | `ConvertLowercaseToUpperWithoutMethods.java` | `ConvertLowercaseToUpperWithoutMethods` | Same program, plus the 2026 fix that lets it finish |
-| 39 | `ConvertUpperCaseToLowerCaseWithOutApi.java` | `ConvertUpperCaseToLowerCaseWithOutApi` | Same code (only the package line differs) |
-| 40 | `CopyOfArrays.java` | `CopyOfArrays` | Same code (only the package line differs) |
-| 41 | `CopyOneStringToAnother.java` | `CopyOneStringToAnother` | Same code (only the package line differs) |
-| 42 | `CountCharOfWordsIndividual.java` | `CountCharOfWordsIndividual` | Same program, plus the 2026 fix that lets it finish |
-| 43 | `CountNoOfVowelsAndConsonentsInString.java` | `CountNoOfVowelsAndConsonentsInString` | Same code (only the package line differs) |
-| 44 | `CountNoOfVowelsInString.java` | `CountNoOfVowelsInString` | Same program, plus the 2026 fix that lets it finish |
-| 45 | `CountNumberOfVowles.java` | `CountNumberOfVowles` | Same code (only the package line differs) |
-| 46 | `CountNumberOfWordsInString.java` | `CountNumberOfWordsInString` | Same code (only the package line differs) |
-| 47 | `CountVowConstSymbolsInString.java` | `CountVowConstSymbolsInString` | Same code (only the package line differs) |
-| 48 | `CountWordsWithoutUsingMethods.java` | `CountWordsWithoutUsingMethods` | Same code (only the package line differs) |
-| 49 | `CountWordsWithoutUsingMethods1.java` | `CountWordsWithoutUsingMethods1` | Same code (only the package line differs) |
-| 50 | `CreateFile.java` | `CreateFile` | Same code (only the package line differs) |
-| 51 | `CreateFileWriteContents.java` | `CreateFileWriteContents` | Same code (only the package line differs) |
-| 52 | `DeleteAllOccurenceOfGivenCharacter.java` | `DeleteAllOccurenceOfGivenCharacter` | Same code (only the package line differs) |
-| 53 | `Details.java` | `Details` | Your laptop fix is shown in the file (see the table above) |
-| 54 | `DigitSum.java` | `DigitSum` | Same code (only the package line differs) |
-| 55 | `Digit_sum.java` | `Digit_sum` | Same code (only the package line differs) |
-| 56 | `DuplicateCharFinder.java` | `DuplicateCharFinder` | Same code (only the package line differs) |
-| 57 | `Example.java` | `Example` | Same code (only the package line differs) |
-| 58 | `ExceptionExample2.java` | `ExceptionExample2` | Same code, plus a "what does this print?" note (ends with its ArithmeticException on purpose; the test checks that) |
-| 59 | `ExceptionExample3.java` | `ExceptionExample3` | Same code, plus a "what does this print?" note (ends with its ArithmeticException on purpose; the test checks that) |
-| 60 | `ExceptionExample4.java` | `ExceptionExample4` | Same code, plus a "what does this print?" note (ends with its ArithmeticException on purpose; the test checks that) |
-| 61 | `ExceptionExample5.java` | `ExceptionExample5` | Same code, plus a "what does this print?" note (ends with its ArithmeticException on purpose; the test checks that) |
-| 62 | `ExceptionHanfling.java` | `ExceptionHanfling` | Same code, plus a "what does this print?" note (ends with its ArithmeticException on purpose; the test checks that) |
-| 63 | `ExceptionsExample.java` | `ExceptionsExample` | Same code (only the package line differs) |
-| 64 | `ExceptionsExample1.java` | `ExceptionsExample1` | Same code (only the package line differs) |
-| 65 | `Factorail.java` | `Factorail` | Same code (only the package line differs) |
-| 66 | `FibanocciSeries.java` | `FibanocciSeries` | Same code (only the package line differs) |
-| 67 | `FibonaciiSeries.java` | `FibonaciiSeries` | Same code (only the package line differs) |
-| 68 | `FibonaciiSeriesWithRecursion.java` | `FibonaciiSeriesWithRecursion` | Same code (only the package line differs) |
-| 69 | `FindDuplicateWordsInString.java` | `FindDuplicateWordsInString` | Same code (only the package line differs) |
-| 70 | `FindDuplicatesCharInString.java` | `FindDuplicatesCharInString` | Same code (only the package line differs) |
-| 71 | `FindDuplicatesElementsFromAnArray.java` | `FindDuplicatesElementsFromAnArray` | Same code (only the package line differs) |
-| 72 | `FindDuplicatesInArray.java` | `FindDuplicatesInArray` | Your laptop fix is shown in the file (see the table above) |
-| 73 | `FindFactorial.java` | `FindFactorial` | Same code (only the package line differs) |
-| 74 | `FindLargestAndSmallestNumberInArray.java` | `FindLargestAndSmallestNumberInArray` | Same code (only the package line differs) |
-| 75 | `FindLargestNumberFormGivenArrray.java` | `FindLargestNumberFormGivenArrray` | Same program, plus the 2026 fix that lets it finish |
-| 76 | `FindLargestSmallestNumber.java` | `FindLargestSmallestNumber` | Same code (only the package line differs) |
-| 77 | `FindMaximumOccuringCharacter.java` | `FindMaximumOccuringCharacter` | Same code (only the package line differs) |
-| 78 | `FindMissingNumberInArray.java` | `FindMissingNumberInArray` | Same code (only the package line differs) |
-| 79 | `FindNonDuplicatesInString.java` | `FindNonDuplicatesInString` | Your laptop fix is shown in the file (see the table above) |
-| 80 | `FindSqaureCubeSqrt.java` | `FindSqaureCubeSqrt` | Same code (only the package line differs) |
-| 81 | `FindSumAndInteger.java` | `FindSumAndInteger` | Same code (only the package line differs) |
-| 82 | `GenerateNumbersUpto100WithoutUsingLoop.java` | `GenerateNumbersUpto100WithoutUsingLoop` | Same code (only the package line differs) |
-| 83 | `GeneratePrimeNumbers.java` | `GeneratePrimeNumbers` | Same code (only the package line differs) |
-| 84 | `HashMapExample.java` | `HashMapExample` | Same code (only the package line differs) |
-| 85 | `HashMapExampleNine.java` | `HashMapExampleNine` | Same code (only the package line differs) |
-| 86 | `HashSetExample.java` | `HashSetExample` | Same code (only the package line differs) |
-| 87 | `HelloWorld.java` | `HelloWorld` | Same code (only the package line differs) |
-| 88 | `IncrementDecrementExample1.java` | `IncrementDecrementExample1` | Same code (only the package line differs) |
-| 89 | `IncrementDecrementExample2.java` | `IncrementDecrementExample2` | Same code (only the package line differs) |
-| 90 | `KeysSetExample.java` | `KeysSetExample` | Same build fix as yours, with a 2026 note |
-| 91 | `LinkedHashSetExample.java` | `LinkedHashSetExample` | Same build fix as yours, with a 2026 note |
-| 92 | `LinkedListExample.java` | `LinkedListExample` | Same code (only the package line differs) |
-| 93 | `LowerToUpperWithoutLibrary.java` | `LowerToUpperWithoutLibrary` | Same code (only the package line differs) |
-| 94 | `MapExample.java` | `MapExample` | Same code (only the package line differs) |
-| 95 | `MultiThreadinAllMethods.java` | `MultiThreadinAllMethods` | Same code (only the package line differs) |
-| 96 | `MultitThreadingSimpleExample.java` | `MultitThreadingSimpleExample` | Same code (only the package line differs) |
-| 97 | `NumberToWordConverter.java` | `NumberToWordConverter` | Same code (only the package line differs) |
-| 98 | `PerfectNumberOrNot.java` | `PerfectNumberOrNot` | Same code (only the package line differs) |
-| 99 | `PreDefinedCharacterClasses.java` | `PreDefinedCharacterClasses` | Same code (only the package line differs) |
-| 100 | `PrintAllNonRepeatedCharatersSting.java` | `PrintAllNonRepeatedCharatersSting` | Same code (only the package line differs) |
-| 101 | `PrintAlphabets.java` | `PrintAlphabets` | Same code (only the package line differs) |
-| 102 | `PrintArrays.java` | `PrintArrays` | Same code (only the package line differs) |
-| 103 | `PrintContentOfArray.java` | `PrintContentOfArray` | Same code (only the package line differs) |
-| 104 | `PrintCountOfPositiveNegetiveZero.java` | `PrintCountOfPositiveNegetiveZero` | Same code (only the package line differs) |
-| 105 | `PrintDiamondShapOfStars.java` | `PrintDiamondShapOfStars` | Same code (only the package line differs) |
-| 106 | `PrintDifferntTypesOfValues.java` | `PrintDifferntTypesOfValues` | Same code (only the package line differs) |
-| 107 | `PrintMultiplicationTable.java` | `PrintMultiplicationTable` | Same code (only the package line differs) |
-| 108 | `PrintPatternAlphabet.java` | `PrintPatternAlphabet` | Same code (only the package line differs) |
-| 109 | `PrintPrimeNumbers.java` | `PrintPrimeNumbers` | Same build fix as yours, with a 2026 note |
-| 110 | `Prrint2DArray.java` | `Prrint2DArray` | Same code (only the package line differs) |
-| 111 | `ReadAndPrintIntegerString.java` | `ReadAndPrintIntegerString` | Same code (only the package line differs) |
-| 112 | `RegExDemo.java` | `RegExDemo` | Same code (only the package line differs) |
-| 113 | `RemoveDuplicateElementFromArray.java` | `RemoveDuplicateElementFromArray` | Same code (only the package line differs) |
-| 114 | `ReversEachWordInString.java` | `ReversEachWordInString` | Same program, plus the 2026 fix that lets it finish |
-| 115 | `ReverseAnArray.java` | `ReverseAnArray` | Same code (only the package line differs) |
-| 116 | `ReverseAnumber.java` | `ReverseAnumber` | Same code (only the package line differs) |
-| 117 | `ReverseArray.java` | `ReverseArray` | Same code (only the package line differs) |
-| 118 | `ReverseArrayElements.java` | `ReverseArrayElements` | Same code (only the package line differs) |
-| 119 | `ReverseString.java` | `ReverseString` | Same code (only the package line differs) |
-| 120 | `ReverseStringUsingApi.java` | `ReverseStringUsingApi` | Same code (only the package line differs) |
-| 121 | `ReverseStringUsingSet.java` | `ReverseStringUsingSet` | Same code (only the package line differs) |
-| 122 | `ReverseStringWithOutApi.java` | `ReverseStringWithOutApi` | Same code (only the package line differs) |
-| 123 | `SetEntryExample.java` | `SetEntryExample` | Same code (only the package line differs) |
-| 124 | `SortArrayDesendingOrder.java` | `SortArrayDesendingOrder` | Same code (only the package line differs) |
-| 125 | `SortArrayInAscendingOrder.java` | `SortArrayInAscendingOrder` | Same code (only the package line differs) |
-| 126 | `SortMapByValue.java` | `SortMapByValue` | Same code (only the package line differs) |
-| 127 | `StarPattern.java` | `StarPattern` | Same code (only the package line differs) |
-| 128 | `StarPattern1.java` | `StarPattern1` | Same code (only the package line differs) |
-| 129 | `StarPattern2.java` | `StarPattern2` | Same code (only the package line differs) |
-| 130 | `StarPattern3.java` | `StarPattern3` | Same build fix as yours, with a 2026 note |
-| 131 | `StarPatternPyramid1.java` | `StarPatternPyramid1` | Same code (only the package line differs) |
-| 132 | `StarPatternPyramid2.java` | `StarPatternPyramid2` | Same code (only the package line differs) |
-| 133 | `StarPatternRambus.java` | `StarPatternRambus` | Same code (only the package line differs) |
-| 134 | `StingIntoStringArray.java` | `StingIntoStringArray` | Same code (only the package line differs) |
-| 135 | `StringArrayToString.java` | `StringArrayToString` | Same code (only the package line differs) |
-| 136 | `StringEachLetterCount.java` | `StringEachLetterCount` | Same code (only the package line differs) |
-| 137 | `StringEachWordCount.java` | `StringEachWordCount` | Same code (only the package line differs) |
-| 138 | `StringEachWordReverse.java` | `StringEachWordReverse` | Same code (only the package line differs) |
-| 139 | `StringRemoveDuplicates.java` | `StringRemoveDuplicates` | Same code (only the package line differs) |
-| 140 | `StringToByte.java` | `StringToByte` | Same code (only the package line differs) |
-| 141 | `SumOfAllDigits.java` | `SumOfAllDigits` | Same code (only the package line differs) |
-| 142 | `SumOfEvenAndOddNUmbersInString.java` | `SumOfEvenAndOddNUmbersInString` | Your laptop fix is shown in the file (see the table above) |
-| 143 | `SumOfFactorsGivenNumber.java` | `SumOfFactorsGivenNumber` | Same code (only the package line differs) |
-| 144 | `SwapTwoNumber.java` | `SwapTwoNumber` | Same code (only the package line differs) |
-| 145 | `SwapTwoNumberWithOutTemp.java` | `SwapTwoNumberWithOutTemp` | Same code (only the package line differs) |
-| 146 | `SwapTwoNumbers.java` | `SwapTwoNumbers` | Same code (only the package line differs) |
-| 147 | `SwapTwoNumbersWithOutAddSub.java` | `SwapTwoNumbersWithOutAddSub` | Same code (only the package line differs) |
-| 148 | `SwapTwoNumbersWithOutThirdVariable.java` | `SwapTwoNumbersWithOutThirdVariable` | Same code (only the package line differs) |
-| 149 | `SwapTwoStrings.java` | `SwapTwoStrings` | Same code (only the package line differs) |
-| 150 | `Testing.java` | `Testing` | Same code (only the package line differs) |
-| 151 | `Testing1.java` | `Testing1` | Same code (only the package line differs) |
-| 152 | `TraditionLoopInJava.java` | `TraditionLoopInJava` | Same code (only the package line differs) |
-| 153 | `TreeSetExample.java` | `TreeSetExample` | Same code (only the package line differs) |
-| 154 | `Treeset.java` | `Treeset` | Same code (only the package line differs) |
-| 155 | `UsingHashMapStringCount.java` | `UsingHashMapStringCount` | Same code (only the package line differs) |
-| 156 | `VectoExample.java` | `VectoExample` | Same code (only the package line differs) |
-| 157 | `VerifyIfaStringHaveInteger.java` | `VerifyIfaStringHaveInteger` | Same code (only the package line differs) |
-| 158 | `VerifyIfaStringHaveIntegerUsingCharAt.java` | `VerifyIfaStringHaveIntegerUsingCharAt` | Same code (only the package line differs) |
-| 159 | `WriteFileDemo.java` | `WriteFileDemo` | Same code (only the package line differs) |
-| 160 | `iteratorfor.java` | `iteratorfor` | Same code (only the package line differs) |
-| 161 | `priorityQueue.java` | `priorityQueue` | Same code (only the package line differs) |
+| 1 | `AddAllArrayElements.java` | `arrays.AddAllArrayElementsExample` | Same code (only the package line differs) |
+| 2 | `AddDigitSum.java` | `numbers.AddDigitSumExample` | Same code (only the package line differs) |
+| 3 | `AddElementsInArray.java` | `arrays.AddElementsInArrayExample` | Same code (only the package line differs) |
+| 4 | `AddNNumbers.java` | `numbers.AddNNumbersExample` | Same code (only the package line differs) |
+| 5 | `AddingTwoBinaryNumbers.java` | `numbers.AddTwoBinaryNumbersExample` | Same code (only the package line differs) |
+| 6 | `AllCharactersToLowerCasr.java` | `strings.AllCharactersToLowerCaseExample` | Same code (only the package line differs) |
+| 7 | `ArrayElementPositionUsingBinarySearch.java` | `arrays.ArrayElementPositionUsingBinarySearchExample` | Same code (only the package line differs) |
+| 8 | `ArrayListExample.java` | `collections.ArrayListExample` | Same code (only the package line differs) |
+| 9 | `ArrayOperationsUsingBubbleSort.java` | `arrays.ArrayOperationsUsingBubbleSortExample` | Same code (only the package line differs) |
+| 10 | `ArraysExample.java` | `arrays.ArraysExample` | Same code (only the package line differs) |
+| 11 | `ArraysOfArrays.java` | `arrays.ArraysOfArraysExample` | Your laptop fix is shown in the file (see the table above) |
+| 12 | `BankWithDrawExample.java` | `threads.BankWithdrawExample` | Same code (only the package line differs) |
+| 13 | `ByteToString.java` | `strings.ByteToStringExample` | Same code (only the package line differs) |
+| 14 | `CalculateAverageAndPercentage.java` | `numbers.CalculateAverageAndPercentageExample` | Same code (only the package line differs) |
+| 15 | `CharacterClasses.java` | `regex.CharacterClassesExample` | Same code (only the package line differs) |
+| 16 | `CheckAlphabetOrNot.java` | `strings.CheckAlphabetOrNotExample` | Same code (only the package line differs) |
+| 17 | `CheckAnagaramsOrNot.java` | `strings.CheckAnagramsIgnoringCaseExample` | Same code (only the package line differs) |
+| 18 | `CheckAnagramOrNot.java` | `strings.CheckAnagramOrNotExample` | Same code (only the package line differs) |
+| 19 | `CheckEvenOrNot.java` | `numbers.CheckEvenOrNotExample` | Same code (only the package line differs) |
+| 20 | `CheckEvenOrOdd.java` | `numbers.CheckEvenOrOddExample` | Same code (only the package line differs) |
+| 21 | `CheckEvenOrOddNumber.java` | `numbers.CheckEvenOrOddNumberExample` | Same code (only the package line differs) |
+| 22 | `CheckIfaStringHasAllUniqueCharacters.java` | `strings.CheckStringHasAllUniqueCharactersExample` | Same code (only the package line differs) |
+| 23 | `CheckItIsPangramOrNot.java` | `strings.CheckPangramOrNotExample` | Same program, plus the 2026 fix that lets it finish |
+| 24 | `CheckLeapYearOrNot.java` | `numbers.CheckLeapYearOrNotExample` | Same code (only the package line differs) |
+| 25 | `CheckNumberPrimeOrNot.java` | `numbers.CheckPrimeWithFlagExample` | Same code (only the package line differs) |
+| 26 | `CheckPalindromeOrNot.java` | `numbers.CheckPalindromeOrNotExample` | Same code (only the package line differs) |
+| 27 | `CheckPimeOrNot.java` | `numbers.CheckPrimeWithCountExample` | Same code (only the package line differs) |
+| 28 | `CheckPrimeOrNot.java` | `numbers.CheckPrimeOrNotExample` | Same code (only the package line differs) |
+| 29 | `CheckReversalEqual.java` | `numbers.CheckReversalEqualExample` | Same code (only the package line differs) |
+| 30 | `CheckStringIsPalindromeOrNot.java` | `strings.CheckStringIsPalindromeOrNotExample` | Same code (only the package line differs) |
+| 31 | `CheckeWetheAmArrayContainsDuplicatsOrNot.java` | `arrays.CheckArrayContainsDuplicatesExample` | Same code (only the package line differs) |
+| 32 | `CommonElementsInArray.java` | `arrays.CommonElementsInArrayExample` | Same code (only the package line differs) |
+| 33 | `CommonStringsInArray.java` | `arrays.CommonStringsInArrayExample` | Same code (only the package line differs) |
+| 34 | `ComputingLengthOfString.java` | `strings.ComputeLengthOfStringExample` | Same code (only the package line differs) |
+| 35 | `ConvertDecimalToBInary.java` | `numbers.ConvertDecimalToBinaryExample` | Same code (only the package line differs) |
+| 36 | `ConvertEveryFirstLetterWordCaptial.java` | `strings.CapitalizeFirstLetterOfEachWordExample` | Same code (only the package line differs) |
+| 37 | `ConvertLowerCaseToUpperWithOutApi.java` | `strings.ConvertLowerCaseToUpperWithoutApiExample` | Same code (only the package line differs) |
+| 38 | `ConvertLowercaseToUpperWithoutMethods.java` | `strings.ConvertLowerCaseToUpperWithoutMethodsExample` | Same program, plus the 2026 fix that lets it finish |
+| 39 | `ConvertUpperCaseToLowerCaseWithOutApi.java` | `strings.ConvertUpperCaseToLowerCaseWithoutApiExample` | Same code (only the package line differs) |
+| 40 | `CopyOfArrays.java` | `arrays.CopyOfArraysExample` | Same code (only the package line differs) |
+| 41 | `CopyOneStringToAnother.java` | `strings.CopyOneStringToAnotherExample` | Same code (only the package line differs) |
+| 42 | `CountCharOfWordsIndividual.java` | `strings.CountCharactersOfEachWordExample` | Same program, plus the 2026 fix that lets it finish |
+| 43 | `CountNoOfVowelsAndConsonentsInString.java` | `strings.CountVowelsAndConsonantsInStringExample` | Same code (only the package line differs) |
+| 44 | `CountNoOfVowelsInString.java` | `strings.CountVowelsInStringExample` | Same program, plus the 2026 fix that lets it finish |
+| 45 | `CountNumberOfVowles.java` | `strings.CountNumberOfVowelsExample` | Same code (only the package line differs) |
+| 46 | `CountNumberOfWordsInString.java` | `strings.CountNumberOfWordsInStringExample` | Same code (only the package line differs) |
+| 47 | `CountVowConstSymbolsInString.java` | `strings.CountVowelsConsonantsSymbolsInStringExample` | Same code (only the package line differs) |
+| 48 | `CountWordsWithoutUsingMethods.java` | `strings.CountWordsWithoutMethodsExample` | Same code (only the package line differs) |
+| 49 | `CountWordsWithoutUsingMethods1.java` | `strings.CountWordsUsingSplitExample` | Same code (only the package line differs) |
+| 50 | `CreateFile.java` | `fileio.CreateFileExample` | Same code (only the package line differs) |
+| 51 | `CreateFileWriteContents.java` | `fileio.CreateFileWriteContentsExample` | Same code (only the package line differs) |
+| 52 | `DeleteAllOccurenceOfGivenCharacter.java` | `strings.DeleteAllOccurrencesOfCharacterExample` | Same code (only the package line differs) |
+| 53 | `Details.java` | `collections.HashMapOperationsExample` | Your laptop fix is shown in the file (see the table above) |
+| 54 | `DigitSum.java` | `numbers.DigitSumSecondWayExample` | Same code (only the package line differs) |
+| 55 | `Digit_sum.java` | `numbers.DigitSumExample` | Same code (only the package line differs) |
+| 56 | `DuplicateCharFinder.java` | `strings.DuplicateCharFinderExample` | Same code (only the package line differs) |
+| 57 | `Example.java` | `strings.ReverseEachWordOfSentenceExample` | Same code (only the package line differs) |
+| 58 | `ExceptionExample2.java` | `exceptions.ExceptionQuestion2Example` | Same code, plus a "what does this print?" note (ends with its ArithmeticException on purpose; the test checks that) |
+| 59 | `ExceptionExample3.java` | `exceptions.ExceptionQuestion3Example` | Same code, plus a "what does this print?" note (ends with its ArithmeticException on purpose; the test checks that) |
+| 60 | `ExceptionExample4.java` | `exceptions.ExceptionQuestion4Example` | Same code, plus a "what does this print?" note (ends with its ArithmeticException on purpose; the test checks that) |
+| 61 | `ExceptionExample5.java` | `exceptions.ExceptionQuestion5Example` | Same code, plus a "what does this print?" note (ends with its ArithmeticException on purpose; the test checks that) |
+| 62 | `ExceptionHanfling.java` | `exceptions.ExceptionHandlingQuestionExample` | Same code, plus a "what does this print?" note (ends with its ArithmeticException on purpose; the test checks that) |
+| 63 | `ExceptionsExample.java` | `exceptions.TryCatchFinallyExample` | Same code (only the package line differs) |
+| 64 | `ExceptionsExample1.java` | `exceptions.TryCatchFinallyWithExceptionExample` | Same code (only the package line differs) |
+| 65 | `Factorail.java` | `numbers.FactorialExample` | Same code (only the package line differs) |
+| 66 | `FibanocciSeries.java` | `numbers.FibonacciSeriesExample` | Same code (only the package line differs) |
+| 67 | `FibonaciiSeries.java` | `numbers.FibonacciSeriesWithArrayExample` | Same code (only the package line differs) |
+| 68 | `FibonaciiSeriesWithRecursion.java` | `numbers.FibonacciSeriesWithRecursionExample` | Same code (only the package line differs) |
+| 69 | `FindDuplicateWordsInString.java` | `strings.FindDuplicateWordsInStringExample` | Same code (only the package line differs) |
+| 70 | `FindDuplicatesCharInString.java` | `strings.FindDuplicateCharactersInStringExample` | Same code (only the package line differs) |
+| 71 | `FindDuplicatesElementsFromAnArray.java` | `arrays.FindDuplicateElementsInArrayExample` | Same code (only the package line differs) |
+| 72 | `FindDuplicatesInArray.java` | `arrays.FindDuplicatesInArrayExample` | Your laptop fix is shown in the file (see the table above) |
+| 73 | `FindFactorial.java` | `numbers.FindFactorialExample` | Same code (only the package line differs) |
+| 74 | `FindLargestAndSmallestNumberInArray.java` | `arrays.FindLargestAndSmallestNumberInArrayExample` | Same code (only the package line differs) |
+| 75 | `FindLargestNumberFormGivenArrray.java` | `arrays.FindLargestNumberFromGivenArrayExample` | Same program, plus the 2026 fix that lets it finish |
+| 76 | `FindLargestSmallestNumber.java` | `arrays.FindLargestSmallestNumberExample` | Same code (only the package line differs) |
+| 77 | `FindMaximumOccuringCharacter.java` | `strings.FindMaximumOccurringCharacterExample` | Same code (only the package line differs) |
+| 78 | `FindMissingNumberInArray.java` | `arrays.FindMissingNumberInArrayExample` | Same code (only the package line differs) |
+| 79 | `FindNonDuplicatesInString.java` | `strings.FindNonDuplicatesInStringExample` | Your laptop fix is shown in the file (see the table above) |
+| 80 | `FindSqaureCubeSqrt.java` | `numbers.FindSquareCubeSqrtExample` | Same code (only the package line differs) |
+| 81 | `FindSumAndInteger.java` | `numbers.FindSumAndAverageExample` | Same code (only the package line differs) |
+| 82 | `GenerateNumbersUpto100WithoutUsingLoop.java` | `numbers.GenerateNumbersUpTo100WithoutLoopExample` | Same code (only the package line differs) |
+| 83 | `GeneratePrimeNumbers.java` | `numbers.GeneratePrimeNumbersExample` | Same code (only the package line differs) |
+| 84 | `HashMapExample.java` | `collections.HashMapExample` | Same code (only the package line differs) |
+| 85 | `HashMapExampleNine.java` | `collections.HashMapValuesExample` | Same code (only the package line differs) |
+| 86 | `HashSetExample.java` | `collections.HashSetExample` | Same code (only the package line differs) |
+| 87 | `HelloWorld.java` | `basics.HelloWorldExample` | Same code (only the package line differs) |
+| 88 | `IncrementDecrementExample1.java` | `basics.PreAndPostIncrementExample` | Same code (only the package line differs) |
+| 89 | `IncrementDecrementExample2.java` | `basics.IncrementDecrementPuzzleExample` | Same code (only the package line differs) |
+| 90 | `KeysSetExample.java` | `collections.KeySetExample` | Same build fix as yours, with a 2026 note |
+| 91 | `LinkedHashSetExample.java` | `collections.LinkedHashSetExample` | Same build fix as yours, with a 2026 note |
+| 92 | `LinkedListExample.java` | `collections.LinkedListExample` | Same code (only the package line differs) |
+| 93 | `LowerToUpperWithoutLibrary.java` | `strings.LowerToUpperWithoutLibraryExample` | Same code (only the package line differs) |
+| 94 | `MapExample.java` | `collections.MapExample` | Same code (only the package line differs) |
+| 95 | `MultiThreadinAllMethods.java` | `threads.MultithreadingAllMethodsExample` | Same code (only the package line differs) |
+| 96 | `MultitThreadingSimpleExample.java` | `threads.MultithreadingSimpleExample` | Same code (only the package line differs) |
+| 97 | `NumberToWordConverter.java` | `numbers.NumberToWordConverterExample` | Same code (only the package line differs) |
+| 98 | `PerfectNumberOrNot.java` | `numbers.PerfectNumberOrNotExample` | Same code (only the package line differs) |
+| 99 | `PreDefinedCharacterClasses.java` | `regex.PredefinedCharacterClassesExample` | Same code (only the package line differs) |
+| 100 | `PrintAllNonRepeatedCharatersSting.java` | `strings.PrintAllNonRepeatedCharactersExample` | Same code (only the package line differs) |
+| 101 | `PrintAlphabets.java` | `patterns.PrintAlphabetsExample` | Same code (only the package line differs) |
+| 102 | `PrintArrays.java` | `arrays.PrintArraysExample` | Same code (only the package line differs) |
+| 103 | `PrintContentOfArray.java` | `arrays.PrintContentOfArrayExample` | Same code (only the package line differs) |
+| 104 | `PrintCountOfPositiveNegetiveZero.java` | `arrays.CountPositiveNegativeZeroExample` | Same code (only the package line differs) |
+| 105 | `PrintDiamondShapOfStars.java` | `patterns.DiamondOfStarsExample` | Same code (only the package line differs) |
+| 106 | `PrintDifferntTypesOfValues.java` | `basics.PrintDifferentTypesOfValuesExample` | Same code (only the package line differs) |
+| 107 | `PrintMultiplicationTable.java` | `patterns.MultiplicationTableExample` | Same code (only the package line differs) |
+| 108 | `PrintPatternAlphabet.java` | `patterns.AlphabetPatternExample` | Same code (only the package line differs) |
+| 109 | `PrintPrimeNumbers.java` | `numbers.PrintPrimeNumbersExample` | Same build fix as yours, with a 2026 note |
+| 110 | `Prrint2DArray.java` | `arrays.Print2DArrayExample` | Same code (only the package line differs) |
+| 111 | `ReadAndPrintIntegerString.java` | `basics.ReadAndPrintIntegerAndStringExample` | Same code (only the package line differs) |
+| 112 | `RegExDemo.java` | `regex.RegexExample` | Same code (only the package line differs) |
+| 113 | `RemoveDuplicateElementFromArray.java` | `arrays.RemoveDuplicateElementsFromArrayExample` | Same code (only the package line differs) |
+| 114 | `ReversEachWordInString.java` | `strings.ReverseEachWordInStringExample` | Same program, plus the 2026 fix that lets it finish |
+| 115 | `ReverseAnArray.java` | `arrays.ReverseAnArrayExample` | Same code (only the package line differs) |
+| 116 | `ReverseAnumber.java` | `numbers.ReverseANumberExample` | Same code (only the package line differs) |
+| 117 | `ReverseArray.java` | `arrays.ReverseArrayExample` | Same code (only the package line differs) |
+| 118 | `ReverseArrayElements.java` | `arrays.ReverseArrayElementsExample` | Same code (only the package line differs) |
+| 119 | `ReverseString.java` | `strings.ReverseStringExample` | Same code (only the package line differs) |
+| 120 | `ReverseStringUsingApi.java` | `strings.ReverseStringUsingApiExample` | Same code (only the package line differs) |
+| 121 | `ReverseStringUsingSet.java` | `strings.ReverseStringUsingSetExample` | Same code (only the package line differs) |
+| 122 | `ReverseStringWithOutApi.java` | `strings.ReverseStringWithoutApiExample` | Same code (only the package line differs) |
+| 123 | `SetEntryExample.java` | `collections.EntrySetExample` | Same code (only the package line differs) |
+| 124 | `SortArrayDesendingOrder.java` | `arrays.SortArrayDescendingOrderExample` | Same code (only the package line differs) |
+| 125 | `SortArrayInAscendingOrder.java` | `arrays.SortArrayAscendingOrderExample` | Same code (only the package line differs) |
+| 126 | `SortMapByValue.java` | `collections.SortMapByValueExample` | Same code (only the package line differs) |
+| 127 | `StarPattern.java` | `patterns.StarPatternExample` | Same code (only the package line differs) |
+| 128 | `StarPattern1.java` | `patterns.StarPattern1Example` | Same code (only the package line differs) |
+| 129 | `StarPattern2.java` | `patterns.StarPattern2Example` | Same code (only the package line differs) |
+| 130 | `StarPattern3.java` | `patterns.StarPattern3Example` | Same build fix as yours, with a 2026 note |
+| 131 | `StarPatternPyramid1.java` | `patterns.StarPyramid1Example` | Same code (only the package line differs) |
+| 132 | `StarPatternPyramid2.java` | `patterns.StarPyramid2Example` | Same code (only the package line differs) |
+| 133 | `StarPatternRambus.java` | `patterns.StarRhombusExample` | Same code (only the package line differs) |
+| 134 | `StingIntoStringArray.java` | `strings.StringIntoStringArrayExample` | Same code (only the package line differs) |
+| 135 | `StringArrayToString.java` | `strings.StringArrayToStringExample` | Same code (only the package line differs) |
+| 136 | `StringEachLetterCount.java` | `strings.StringEachLetterCountExample` | Same code (only the package line differs) |
+| 137 | `StringEachWordCount.java` | `strings.StringEachWordCountExample` | Same code (only the package line differs) |
+| 138 | `StringEachWordReverse.java` | `strings.StringEachWordReverseExample` | Same code (only the package line differs) |
+| 139 | `StringRemoveDuplicates.java` | `strings.StringRemoveDuplicatesExample` | Same code (only the package line differs) |
+| 140 | `StringToByte.java` | `strings.StringToByteExample` | Same code (only the package line differs) |
+| 141 | `SumOfAllDigits.java` | `numbers.SumOfAllDigitsExample` | Same code (only the package line differs) |
+| 142 | `SumOfEvenAndOddNUmbersInString.java` | `strings.SumOfEvenAndOddNumbersInStringExample` | Your laptop fix is shown in the file (see the table above) |
+| 143 | `SumOfFactorsGivenNumber.java` | `numbers.SumOfFactorsOfNumberExample` | Same code (only the package line differs) |
+| 144 | `SwapTwoNumber.java` | `numbers.SwapTwoNumbersWithTempExample` | Same code (only the package line differs) |
+| 145 | `SwapTwoNumberWithOutTemp.java` | `numbers.SwapTwoNumbersWithoutTempExample` | Same code (only the package line differs) |
+| 146 | `SwapTwoNumbers.java` | `numbers.SwapTwoNumbersExample` | Same code (only the package line differs) |
+| 147 | `SwapTwoNumbersWithOutAddSub.java` | `numbers.SwapTwoNumbersWithMultiplyDivideExample` | Same code (only the package line differs) |
+| 148 | `SwapTwoNumbersWithOutThirdVariable.java` | `numbers.SwapTwoNumbersWithoutThirdVariableExample` | Same code (only the package line differs) |
+| 149 | `SwapTwoStrings.java` | `strings.SwapTwoStringsExample` | Same code (only the package line differs) |
+| 150 | `Testing.java` | `basics.UnicodeEscapeInCommentExample` | Same code (only the package line differs) |
+| 151 | `Testing1.java` | `basics.LabelledBreakExample` | Same code (only the package line differs) |
+| 152 | `TraditionLoopInJava.java` | `basics.TraditionalLoopsExample` | Same code (only the package line differs) |
+| 153 | `TreeSetExample.java` | `collections.TreeSetExample` | Same code (only the package line differs) |
+| 154 | `Treeset.java` | `collections.TreeSetOfStringsExample` | Same code (only the package line differs) |
+| 155 | `UsingHashMapStringCount.java` | `strings.CharacterCountUsingHashMapExample` | Same code (only the package line differs) |
+| 156 | `VectoExample.java` | `collections.VectorExample` | Same code (only the package line differs) |
+| 157 | `VerifyIfaStringHaveInteger.java` | `strings.CheckStringHasDigitExample` | Same code (only the package line differs) |
+| 158 | `VerifyIfaStringHaveIntegerUsingCharAt.java` | `strings.CheckStringHasDigitUsingCharAtExample` | Same code (only the package line differs) |
+| 159 | `WriteFileDemo.java` | `fileio.WriteFileExample` | Same code (only the package line differs) |
+| 160 | `iteratorfor.java` | `collections.IteratorForLoopExample` | Same code (only the package line differs) |
+| 161 | `priorityQueue.java` | `collections.PriorityQueueExample` | Same code (only the package line differs) |
 
 ## More ways: one topic, several programs
 
@@ -215,47 +216,47 @@ Many of the 161 solve the same problem in a different way. Read them side by sid
 modern method in `lesson27_programs` (or the lesson named). The full file-by-file map is in
 [programs-index.md](programs-index.md).
 
-| Topic | Modern version | Your programs in `practiceprograms` |
+| Topic | Modern version | Your programs, now in `practice` (class names) |
 |---|---|---|
-| try/catch lessons | `lesson18_exceptions` | `ExceptionExample2.java`, `ExceptionExample3.java`, `ExceptionExample4.java`, `ExceptionExample5.java`, `ExceptionHanfling.java`, `ExceptionsExample.java`, `ExceptionsExample1.java` |
-| countCharacterKinds | `StringPrograms` | `CheckAlphabetOrNot.java`, `CountNoOfVowelsAndConsonentsInString.java`, `CountNoOfVowelsInString.java`, `CountNumberOfVowles.java`, `CountVowConstSymbolsInString.java` |
-| rightTriangle | `PatternPrograms` | `StarPattern.java`, `StarPattern1.java`, `StarPattern2.java`, `StarPattern3.java` |
-| sumOfDigits | `NumberPrograms` | `AddDigitSum.java`, `DigitSum.java`, `Digit_sum.java`, `SumOfAllDigits.java` |
-| characterFrequency | `StringPrograms` | `CountCharOfWordsIndividual.java`, `StringEachLetterCount.java`, `UsingHashMapStringCount.java` |
-| countWords | `StringPrograms` | `CountNumberOfWordsInString.java`, `CountWordsWithoutUsingMethods.java`, `CountWordsWithoutUsingMethods1.java` |
-| isEven | `NumberPrograms` | `CheckEvenOrNot.java`, `CheckEvenOrOdd.java`, `CheckEvenOrOddNumber.java` |
-| isPrime | `NumberPrograms` | `CheckNumberPrimeOrNot.java`, `CheckPimeOrNot.java`, `CheckPrimeOrNot.java` |
-| minAndMax | `ArrayPrograms` | `FindLargestAndSmallestNumberInArray.java`, `FindLargestNumberFormGivenArrray.java`, `FindLargestSmallestNumber.java` |
-| reverseEachWord | `StringPrograms` | `Example.java`, `ReversEachWordInString.java`, `StringEachWordReverse.java` |
-| reverseInPlace | `ArrayPrograms` | `ReverseAnArray.java`, `ReverseArray.java`, `ReverseArrayElements.java` |
-| toUpperCaseWithoutApi | `StringPrograms` | `ConvertLowerCaseToUpperWithOutApi.java`, `ConvertLowercaseToUpperWithoutMethods.java`, `LowerToUpperWithoutLibrary.java` |
-| alphabetTriangle | `PatternPrograms` | `PrintAlphabets.java`, `PrintPatternAlphabet.java` |
-| containsDigit | `StringPrograms` | `VerifyIfaStringHaveInteger.java`, `VerifyIfaStringHaveIntegerUsingCharAt.java` |
-| duplicateCharacters | `StringPrograms` | `DuplicateCharFinder.java`, `FindDuplicatesCharInString.java` |
-| duplicates | `ArrayPrograms` | `FindDuplicatesElementsFromAnArray.java`, `FindDuplicatesInArray.java` |
-| fibonacci | `NumberPrograms` | `FibanocciSeries.java`, `FibonaciiSeries.java` |
-| HashMap | `lesson21_collections.MapInterfaceDemo` | `HashMapExample.java`, `HashMapExampleNine.java` |
-| isAnagram | `StringPrograms` | `CheckAnagaramsOrNot.java`, `CheckAnagramOrNot.java` |
-| isPalindrome(int) | `NumberPrograms` | `CheckPalindromeOrNot.java`, `CheckReversalEqual.java` |
-| nonRepeatedCharacters | `StringPrograms` | `FindNonDuplicatesInString.java`, `PrintAllNonRepeatedCharatersSting.java` |
-| prefix and postfix ++ | `lesson01_basics.ArithmeticOperators` | `IncrementDecrementExample1.java`, `IncrementDecrementExample2.java` |
-| primesUpTo (sieve) | `NumberPrograms` | `GeneratePrimeNumbers.java`, `PrintPrimeNumbers.java` |
-| printing arrays | `lesson09_arrays.EnhancedForLoopDemo` | `PrintArrays.java`, `PrintContentOfArray.java` |
-| reverse | `StringPrograms` | `ReverseString.java`, `ReverseStringWithOutApi.java` |
-| sum | `ArrayPrograms` | `AddAllArrayElements.java`, `AddElementsInArray.java` |
-| swap without a temp | `lesson27_programs.Swap2Number` | `SwapTwoNumberWithOutTemp.java`, `SwapTwoNumbersWithOutThirdVariable.java` |
-| toLowerCaseWithoutApi | `StringPrograms` | `AllCharactersToLowerCasr.java`, `ConvertUpperCaseToLowerCaseWithOutApi.java` |
-| TreeSet | `lesson21_collections.TreeSetExample` | `TreeSetExample.java`, `Treeset.java` |
+| try/catch lessons | `lesson18_exceptions` | `ExceptionQuestion2Example`, `ExceptionQuestion3Example`, `ExceptionQuestion4Example`, `ExceptionQuestion5Example`, `ExceptionHandlingQuestionExample`, `TryCatchFinallyExample`, `TryCatchFinallyWithExceptionExample` |
+| countCharacterKinds | `StringPrograms` | `CheckAlphabetOrNotExample`, `CountVowelsAndConsonantsInStringExample`, `CountVowelsInStringExample`, `CountNumberOfVowelsExample`, `CountVowelsConsonantsSymbolsInStringExample` |
+| rightTriangle | `PatternPrograms` | `StarPatternExample`, `StarPattern1Example`, `StarPattern2Example`, `StarPattern3Example` |
+| sumOfDigits | `NumberPrograms` | `AddDigitSumExample`, `DigitSumSecondWayExample`, `DigitSumExample`, `SumOfAllDigitsExample` |
+| characterFrequency | `StringPrograms` | `CountCharactersOfEachWordExample`, `StringEachLetterCountExample`, `CharacterCountUsingHashMapExample` |
+| countWords | `StringPrograms` | `CountNumberOfWordsInStringExample`, `CountWordsWithoutMethodsExample`, `CountWordsUsingSplitExample` |
+| isEven | `NumberPrograms` | `CheckEvenOrNotExample`, `CheckEvenOrOddExample`, `CheckEvenOrOddNumberExample` |
+| isPrime | `NumberPrograms` | `CheckPrimeWithFlagExample`, `CheckPrimeWithCountExample`, `CheckPrimeOrNotExample` |
+| minAndMax | `ArrayPrograms` | `FindLargestAndSmallestNumberInArrayExample`, `FindLargestNumberFromGivenArrayExample`, `FindLargestSmallestNumberExample` |
+| reverseEachWord | `StringPrograms` | `ReverseEachWordOfSentenceExample`, `ReverseEachWordInStringExample`, `StringEachWordReverseExample` |
+| reverseInPlace | `ArrayPrograms` | `ReverseAnArrayExample`, `ReverseArrayExample`, `ReverseArrayElementsExample` |
+| toUpperCaseWithoutApi | `StringPrograms` | `ConvertLowerCaseToUpperWithoutApiExample`, `ConvertLowerCaseToUpperWithoutMethodsExample`, `LowerToUpperWithoutLibraryExample` |
+| alphabetTriangle | `PatternPrograms` | `PrintAlphabetsExample`, `AlphabetPatternExample` |
+| containsDigit | `StringPrograms` | `CheckStringHasDigitExample`, `CheckStringHasDigitUsingCharAtExample` |
+| duplicateCharacters | `StringPrograms` | `DuplicateCharFinderExample`, `FindDuplicateCharactersInStringExample` |
+| duplicates | `ArrayPrograms` | `FindDuplicateElementsInArrayExample`, `FindDuplicatesInArrayExample` |
+| fibonacci | `NumberPrograms` | `FibonacciSeriesExample`, `FibonacciSeriesWithArrayExample` |
+| HashMap | `lesson21_collections.MapInterfaceExample` | `HashMapExample`, `HashMapValuesExample` |
+| isAnagram | `StringPrograms` | `CheckAnagramsIgnoringCaseExample`, `CheckAnagramOrNotExample` |
+| isPalindrome(int) | `NumberPrograms` | `CheckPalindromeOrNotExample`, `CheckReversalEqualExample` |
+| nonRepeatedCharacters | `StringPrograms` | `FindNonDuplicatesInStringExample`, `PrintAllNonRepeatedCharactersExample` |
+| prefix and postfix ++ | `lesson01_basics.ArithmeticOperatorsExample` | `PreAndPostIncrementExample`, `IncrementDecrementPuzzleExample` |
+| primesUpTo (sieve) | `NumberPrograms` | `GeneratePrimeNumbersExample`, `PrintPrimeNumbersExample` |
+| printing arrays | `lesson09_arrays.EnhancedForLoopExample` | `PrintArraysExample`, `PrintContentOfArrayExample` |
+| reverse | `StringPrograms` | `ReverseStringExample`, `ReverseStringWithoutApiExample` |
+| sum | `ArrayPrograms` | `AddAllArrayElementsExample`, `AddElementsInArrayExample` |
+| swap without a temp | `lesson27_programs.SwapTwoNumbersExample` | `SwapTwoNumbersWithoutTempExample`, `SwapTwoNumbersWithoutThirdVariableExample` |
+| toLowerCaseWithoutApi | `StringPrograms` | `AllCharactersToLowerCaseExample`, `ConvertUpperCaseToLowerCaseWithoutApiExample` |
+| TreeSet | `lesson21_collections.TreeSetExample` | `TreeSetExample`, `TreeSetOfStringsExample` |
 
 ## Your two lesson edits
 
 | Topic | Modern lesson | Your way, kept next to it | What yours shows |
 |---|---|---|---|
-| Constructor overloading | `lesson04_constructors.ConstructorDemo` (chains with `this(...)`, checks input) | `lesson04_constructors.ConstructorDemoClassic` | each constructor sets its own fields; the `(double, int)` one casts 9.5 to 9; your added `new Calc()` call |
-| Abstract classes | `lesson14_abstraction.AbstractionExample` (one `toString()`, two decimals) | `lesson14_abstraction.AbstractionExampleClassic` | constructor messages show that `super(color)` runs first; abstract `toString()`; your space fix in "and area is" |
+| Constructor overloading | `lesson04_constructors.ConstructorExample` (chains with `this(...)`, checks input) | `lesson04_constructors.ConstructorClassicExample` | each constructor sets its own fields; the `(double, int)` one casts 9.5 to 9; your added `new Calc()` call |
+| Abstract classes | `lesson14_abstraction.AbstractionExample` (one `toString()`, two decimals) | `lesson14_abstraction.AbstractionClassicExample` | constructor messages show that `super(color)` runs first; abstract `toString()`; your space fix in "and area is" |
 
 Both run in CI, and `LessonOutputTest` checks what they print. Run one with
-`./mvnw -q compile exec:java -Dexec.mainClass=javatutorials.lesson14_abstraction.AbstractionExampleClassic`.
+`./mvnw -q compile exec:java -Dexec.mainClass=io.github.logeshlodi.javacore.lesson14_abstraction.AbstractionClassicExample`.
 
 ## Your laptop clone
 

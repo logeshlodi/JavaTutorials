@@ -3,7 +3,7 @@
 Thanks for helping make these lessons better.
 
 1. Fork the repository and create a branch.
-2. Keep one concept per lesson file, in the package for its topic (`src/main/java/javatutorials/lessonNN_topic`).
+2. Keep one concept per lesson file, in the package for its topic (`src/main/java/io/github/logeshlodi/javacore/lessonNN_topic`).
 3. Explain the concept and the common mistakes in the class's Javadoc, in plain words.
 4. Give the lesson a `main` method. `AllLessonsRunTest` runs it automatically; if it reads the keyboard, add its
    input to `KEYBOARD_INPUT` there.
