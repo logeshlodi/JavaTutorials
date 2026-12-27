@@ -1,5 +1,8 @@
 # Validation report
 
+> Class and file names below are the ones from the December 2026 modernization. They have since been renamed to the
+> shared naming convention; `docs/programs-index.md` and the CHANGELOG map old names to new ones.
+
 Modernization of JavaTutorials, December 2026, in four pull requests (#1 foundation, #2 crash course topics and
 modern Java, #3 interview programs, #4 documentation). Baseline: `main` at commit `4954b72` (April 2024).
 

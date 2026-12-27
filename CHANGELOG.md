@@ -2,13 +2,27 @@
 
 ## Unreleased
 
+- **Shared naming convention** (same rules as the other learning repositories; the repository itself will be
+  renamed to `learn-java-core` on GitHub later):
+  - Base package `javatutorials` is now `io.github.logeshlodi.javacore`; lessons stay `lessonNN_topic`.
+    Maven `artifactId` is `learn-java-core`.
+  - `practiceprograms` is now `practice`, split by topic: `arrays`, `basics`, `collections`, `exceptions`,
+    `fileio`, `numbers`, `patterns`, `regex`, `strings`, `threads`.
+  - Classes you run with `main` end in `Example` (`SwitchDemo` -> `SwitchExample`, `Digit_sum` ->
+    `DigitSumExample`, `priorityQueue` -> `PriorityQueueExample`, `iteratorfor` -> `IteratorForLoopExample`),
+    spelling fixed in names (`Factorail` -> `FactorialExample`), helpers end in `Utils` (`LessonFileUtils`,
+    `PauseUtils`). Test classes keep their names and the same tests run.
+  - Unclear variable names (`sc`, `s`, `str`, `a`, `b`, `num1`, ...) replaced by descriptive ones; output is unchanged.
+  - Docs and resources in kebab-case: `docs/interview-prep.md`, `docs/enterprise-notes.md`,
+    `data/test-data.xlsx`, `laptop-all-complete-programs.txt`, issue templates `bug-report.md`, `lesson-request.md`.
+  - `docs/programs-index.md` and `docs/laptop-files.md` list every 2019 file name next to its class now.
 - **Laptop files:** the `laptop-files` branch (old Eclipse clone) mapped into the Maven layout. Its 161
   `allCompletePrograms` files were already in `practiceprograms`; where a laptop fix differed, the file now shows
   it too (`ArraysOfArrays`, `FindNonDuplicatesInString`, `SumOfEvenAndOddNUmbersInString`,
   `FindDuplicatesInArray`, `Details`). New second-way lessons `ConstructorDemoClassic` and
   `AbstractionExampleClassic`, checked by `LessonOutputTest`. See `docs/laptop-files.md`.
 - `PracticeProgramsRunTest` prints `Practice program OK: <name>` for each program it runs, and the new
-  `everyLaptopProgramRunsHere` checks that all 161 laptop file names (`laptop-allCompletePrograms.txt`) are run.
+  `everyLaptopProgramRunsHere` checks that all 161 laptop file names (now `laptop-all-complete-programs.txt`) are run.
 
 ## 2.0.0 (December 2026)
 
