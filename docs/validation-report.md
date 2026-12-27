@@ -34,7 +34,7 @@ Grouped by kind of change; every file in the old tree is accounted for.
 | Files | Purpose | Problems found | Changes | Impact |
 |---|---|---|---|---|
 | `bin/**` (217 `.class` files), `.classpath`, `.project`, `logfile.log`, `Using*.txt` | build output and IDE files | committed generated files; `.classpath` pointed at jars on a `D:` drive | removed; `.gitignore` added | **Breaking for Eclipse users:** re-import as a Maven project |
-| `src/<topic>Concepts/*.java` (123 files) | lessons | no package structure, non-standard class names (`arrayOperations`, `Thread_Demo`) | moved to `src/main/java/javatutorials/lessonNN_topic`, renamed to Java conventions | **Breaking:** class names and packages changed; see the README table |
+| `src/<topic>Concepts/*.java` (123 files) | lessons | no package structure, non-standard class names (`arrayOperations`, `Thread_Demo`) | moved to `src/main/java/io/github/logeshlodi/javacore/lessonNN_topic`, renamed to Java conventions | **Breaking:** class names and packages changed; see the README table |
 | `locators.properties` | properties lesson | another person's email and password committed | removed; `config/app.properties` with harmless settings; password from `APP_PASSWORD` | the old values remain in git history |
 | `log4j.properties`, `log4j.xml`, `log4jExamples/*` | logging lesson | Log4j 1.x API (end of life, vulnerable); log path `D:\log` | Log4j 2.26.1 configured in code, XML and properties; logs in `target/logs` | safe, cross-platform |
 | `dbconnector/dbConnection.java` | JDBC lesson | needed MySQL running in XAMPP and a pre-made table | H2 in memory, PreparedStatement, try-with-resources, env-var credentials | runs anywhere |
@@ -52,7 +52,7 @@ Grouped by kind of change; every file in the old tree is accounted for.
 | `tasks/loan/*` | mini project | exit printed "Invalid Loan Type", crash at end of input, static Scanner, Malay method names | injected Scanner, `calculate`/`display`, fixed flow | testable |
 | `interviewQuestions/Gainsight_InterviewQuestion.java` | interview question | company name in the file name, hand-parsed times | `TimeAgoFormatter` with `LocalTime.parse` | |
 | ~40 lessons copied from the Telusko crash course, GeeksforGeeks, Studytonight and JournalDev | various | third-party text without a licence | rewritten with this repository's own examples; sources credited in the README | clear licensing under MIT |
-| `All Programs.zip` (161 programs) | coding practice | never built or run; ~90 needed typing; many duplicates; some copied | kept as written in the `practiceprograms` package, 16 fixed so they build and run, all run by CI; tested modern versions in `lesson27_programs`; mapping in `docs/programs-index.md` | the zip file is replaced by real source files |
+| `All Programs.zip` (161 programs) | coding practice | never built or run; ~90 needed typing; many duplicates; some copied | kept as written in the `practice` package, 16 fixed so they build and run, all run by CI; tested modern versions in `lesson27_programs`; mapping in `docs/programs-index.md` | the zip file is replaced by real source files |
 
 New in this modernization: lessons 01 (basics), 02 (control flow), 08 (access modifiers), 19 (Scanner input),
 23 (modern Java), generics, Map, immutable collections, PriorityQueue, wait/notify, trick questions, and the
