@@ -14,11 +14,11 @@ public class RemoveDuplicateElementsFromArrayExample{
 		int i;
 		
 		/*Create Scanner Object */
-		Scanner sc = new Scanner(System.in);
+		Scanner scanner = new Scanner(System.in);
 		
 		/*Display array size for user*/
 		System.out.print("Enter array size: ");
-		int arr_size = sc.nextInt();
+		int arr_size = scanner.nextInt();
 		
 		/*Display message for array element*/
 		System.out.println("Read Array Elements From User :");
@@ -27,7 +27,7 @@ public class RemoveDuplicateElementsFromArrayExample{
 		for(i=0;i<arr_size;++i)
 		{
 			System.out.print("Enter array elements of index " +i +": ");
-			arr_elements[i] = sc.nextInt();
+			arr_elements[i] = scanner.nextInt();
 		}
 
 		/* Display array before removing duplicate element */

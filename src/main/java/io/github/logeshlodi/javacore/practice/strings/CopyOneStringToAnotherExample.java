@@ -7,21 +7,21 @@ public class CopyOneStringToAnotherExample
 
 	public static void main(String[] args) 
 	{
-	Scanner s=new Scanner(System.in);
+	Scanner scanner=new Scanner(System.in);
 	System.out.println("Entr Any String");
-	String x=s.nextLine();
-		char [] x1=x.toCharArray();
-		int size=x.length();
+	String text=scanner.nextLine();
+		char [] letters=text.toCharArray();
+		int size=text.length();
 		char [] y=new char[size];
 		int i=0;
 		while(i!=size)
 		{
-			y[i]=x1[i];
+			y[i]=letters[i];
 			++i;
 		}
 		
 		System.out.println(y);
-        System.out.println(x);
+        System.out.println(text);
 	}
 
 }

@@ -13,11 +13,11 @@ public class TernaryOperatorExample {
         String parity = number % 2 == 0 ? "even" : "odd";
         System.out.println(number + " is " + parity);
 
-        int a = 12;
-        int b = 30;
-        int larger = a > b ? a : b;
-        System.out.println("Larger of " + a + " and " + b + " is " + larger + " (same as Math.max: "
-                + Math.max(a, b) + ")");
+        int first = 12;
+        int second = 30;
+        int larger = first > second ? first : second;
+        System.out.println("Larger of " + first + " and " + second + " is " + larger + " (same as Math.max: "
+                + Math.max(first, second) + ")");
 
         int items = 1;
         System.out.println("You have " + items + (items == 1 ? " item" : " items"));

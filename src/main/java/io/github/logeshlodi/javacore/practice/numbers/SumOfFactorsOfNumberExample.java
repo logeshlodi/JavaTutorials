@@ -7,19 +7,19 @@ public class SumOfFactorsOfNumberExample
 
 	public static void main(String[] args) 
 	{
-		Scanner sc = new Scanner(System.in);
+		Scanner scanner = new Scanner(System.in);
 		System.out.println("Enter Any NUmber");
-		int num=sc.nextInt();
-		System.out.println(SumOfNUmber(num));
+		int number=scanner.nextInt();
+		System.out.println(SumOfNUmber(number));
 	}
 
-	private static int SumOfNUmber(int num) {
+	private static int SumOfNUmber(int number) {
 	int f_sum=0;
-	for(int i=1;i<num;i++)
+	for(int i=1;i<number;i++)
 	{
-		if(num%i==0)
+		if(number%i==0)
 		{
-			f_sum=f_sum+num;
+			f_sum=f_sum+number;
 		}
 	}
 	return f_sum;	

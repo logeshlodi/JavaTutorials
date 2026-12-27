@@ -16,10 +16,10 @@ public class TryWithResourcesExample {
 
     public static void main(String[] args) throws IOException {
         String input = args.length > 0 ? args[0] : "45";
-        int n;
-        try (BufferedReader br = new BufferedReader(new StringReader(input))) {
-            n = Integer.parseInt(br.readLine());
+        int number;
+        try (BufferedReader reader = new BufferedReader(new StringReader(input))) {
+            number = Integer.parseInt(reader.readLine());
         }
-        System.out.println(n);
+        System.out.println(number);
     }
 }

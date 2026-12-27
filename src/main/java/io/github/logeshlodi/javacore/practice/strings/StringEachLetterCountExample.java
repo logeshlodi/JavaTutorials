@@ -7,11 +7,11 @@ public class StringEachLetterCountExample
 
 	public static void main(String[] args)
 	{
-		Scanner sc = new Scanner(System.in);
+		Scanner scanner = new Scanner(System.in);
 		System.out.println("Enter any sentance");
-		String s = sc.nextLine();
-		System.out.println("Number of letter in given string  is "+l_Count(s));
-		System.out.println("Number of letter in given string  is "+letterCount(s));
+		String text = scanner.nextLine();
+		System.out.println("Number of letter in given string  is "+l_Count(text));
+		System.out.println("Number of letter in given string  is "+letterCount(text));
 
 	}
 	public static int letterCount(String str)

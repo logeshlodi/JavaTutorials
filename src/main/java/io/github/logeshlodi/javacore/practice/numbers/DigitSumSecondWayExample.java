@@ -5,15 +5,15 @@ import java.util.Scanner;
 public class DigitSumSecondWayExample {
 
 	public static void main(String[] args) {
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any Number...");
-		int num=sc.nextInt();
-		int rem,sum=0;
-        while(num>0)
+		int number=scanner.nextInt();
+		int remainder,sum=0;
+        while(number>0)
         {
-        	rem=num%10;
-        	sum=sum+rem;
-        	num=num/10;
+        	remainder=number%10;
+        	sum=sum+remainder;
+        	number=number/10;
         }
         System.out.println("Digital Suml is  "+sum);
 

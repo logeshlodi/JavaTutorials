@@ -8,9 +8,9 @@ public class StringToByteExample
 
 	public static void main(String[] args)
 	{
-		String s="coding is my habit";
-		byte [] b=s.getBytes();
-		String str1 = new String(b);
+		String text="coding is my habit";
+		byte [] b=text.getBytes();
+		String firstText = new String(b);
 		System.out.println(Arrays.toString(b));
 		
 		

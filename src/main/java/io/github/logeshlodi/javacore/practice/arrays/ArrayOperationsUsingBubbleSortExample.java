@@ -3,10 +3,10 @@ package io.github.logeshlodi.javacore.practice.arrays;
 import java.util.Scanner;
 
 public class ArrayOperationsUsingBubbleSortExample {
-	public static void bubSort(int a[], int n) {
+	public static void bubSort(int a[], int number) {
 
-		for (int i = 0; i < n - 2; i++) {
-			for (int j = 0; j <= n-2-i; j++) {
+		for (int i = 0; i < number - 2; i++) {
+			for (int j = 0; j <= number-2-i; j++) {
 				if (a[j] > a[j + 1]) {
 					int temp = a[j];
 					a[j] = a[j + 1];
@@ -23,20 +23,20 @@ public class ArrayOperationsUsingBubbleSortExample {
 	}
 
 	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
+		Scanner scanner = new Scanner(System.in);
 		System.out.println("Enter size of an array");
-		int len = sc.nextInt();
+		int len = scanner.nextInt();
 		int arry[] = new int[len];
 		System.out.println("Enter array elements ");
 		for (int i = 0; i < len; i++) {
-			arry[i] = sc.nextInt();
+			arry[i] = scanner.nextInt();
 		}
 
 		bubSort(arry, len);
 		System.out.println("smallest elemet is :"+arry[0]);
 		System.out.println("largest element is :"+arry[len-1]);
 		System.out.println("Enter which element you want");
-		int k=sc.nextInt();
+		int k=scanner.nextInt();
 		for(int i=0;i<len;i++)
 		{
 			if(k==arry[i])

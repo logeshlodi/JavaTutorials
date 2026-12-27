@@ -7,13 +7,13 @@ public class CheckPangramOrNotExample
 
 	public static void main(String[] args)
 	{
-		Scanner s=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("enter any pangram");
-		String x=s.nextLine();
+		String text=scanner.nextLine();
 		// Fixed in 2026: the loop below never moved to the next character (endless loop), and "- 65" only works
 		// for capital letters. Lower-casing first and skipping anything that is not a letter fixes both.
-		x=x.replaceAll(" ", "").toLowerCase();
-		char [] y=x.toCharArray();
+		text=text.replaceAll(" ", "").toLowerCase();
+		char [] y=text.toCharArray();
 		int size=y.length;
 		char [] a= {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
 		int i=0;

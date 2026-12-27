@@ -6,16 +6,16 @@ public class SwapTwoNumbersWithoutTempExample {
 
 	public static void main(String[] args) 
 	{
-	  Scanner s=new Scanner(System.in);
+	  Scanner scanner=new Scanner(System.in);
 	  System.out.println("Enter a value here ");
-	  int a=s.nextInt();
+	  int first=scanner.nextInt();
 	  System.out.println("Enter b value here ");
-	  int b=s.nextInt();
-	  System.out.println("Before Swapping are :"+a+":"+b);
-	  a=a+b;
-	  b=a-b;
-	  a=a-b;  
-	  System.out.println("After Swapping are :"+a+":"+b);
+	  int second=scanner.nextInt();
+	  System.out.println("Before Swapping are :"+first+":"+second);
+	  first=first+second;
+	  second=first-second;
+	  first=first-second;  
+	  System.out.println("After Swapping are :"+first+":"+second);
 	  
 	}
 

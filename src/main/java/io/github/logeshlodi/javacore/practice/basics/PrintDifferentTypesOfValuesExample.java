@@ -6,23 +6,23 @@ public class PrintDifferentTypesOfValuesExample
 
 	public static void main(String[] args) 
 	{
-		int num;
+		int number;
 		float numf;
 		double numd;
 		char chars;
-		String s;
+		String text;
 		
-		num=12;
+		number=12;
 		numf=12.34f;
 		numd=45.023;
 		chars='s';
-		s="Java Coding";
+		text="Java Coding";
 		
-		System.out.println("Integer is "+num);
+		System.out.println("Integer is "+number);
 		System.out.println("float is "+numf);
 		System.out.println("Double is "+numd);
 		System.out.println("Character is "+chars);
-		System.out.println("String is "+s);
+		System.out.println("String is "+text);
 		
 
 	}

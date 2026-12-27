@@ -7,10 +7,10 @@ public class StringEachWordReverseExample
 
 	public static void main(String[] args) 
 	{
-     Scanner sc=new Scanner(System.in);
+     Scanner scanner=new Scanner(System.in);
      System.out.println("Enter any String");
-     String s=sc.next();
-     String word[]=s.split(" ");
+     String text=scanner.next();
+     String word[]=text.split(" ");
      String reverse="";
      for(String sw : word)
      {

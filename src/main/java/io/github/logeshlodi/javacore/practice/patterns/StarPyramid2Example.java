@@ -6,17 +6,17 @@ public class StarPyramid2Example {
 
 	public static void main(String[] args)
 	{
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter a Number ....");
-		int n=sc.nextInt();
+		int number=scanner.nextInt();
 		int i,j,k;
-		for(i=0;i<n;i++)
+		for(i=0;i<number;i++)
 		{
 			for(j=0;j<i+1;j++)
 			{
 				System.out.print(" ");
 			}
-			for(k=0;k<n-1-i;k++)
+			for(k=0;k<number-1-i;k++)
 			{
 				System.out.print("* ");
 			}

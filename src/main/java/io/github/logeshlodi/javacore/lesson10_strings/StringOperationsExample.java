@@ -7,18 +7,18 @@ public class StringOperationsExample {
 	public static void main(String[] args) {
 
 		//String Objects with Variables
-		String s1 = "Letcode";
-		String s2 = new String("letcode");
-		System.out.println(System.identityHashCode(s1));
-		System.out.println(System.identityHashCode(s2));
+		String firstText = "Letcode";
+		String secondText = new String("letcode");
+		System.out.println(System.identityHashCode(firstText));
+		System.out.println(System.identityHashCode(secondText));
 
-		System.out.println(s1 == s2);
-		System.out.println(s1.equals(s2));
+		System.out.println(firstText == secondText);
+		System.out.println(firstText.equals(secondText));
 
-		s1 = s2;
-		System.out.println(System.identityHashCode(s1));
-		System.out.println(s1 == s2);
-		System.out.println(s1.equals(s2));
+		firstText = secondText;
+		System.out.println(System.identityHashCode(firstText));
+		System.out.println(firstText == secondText);
+		System.out.println(firstText.equals(secondText));
 		
 		//byte array containing ascii values
 		byte b[] = {104, 101, 108, 108, 111};

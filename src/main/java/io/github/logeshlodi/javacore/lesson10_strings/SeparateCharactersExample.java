@@ -9,8 +9,8 @@ public class SeparateCharactersExample {
 
 		//Separate character and integer from string in java
 		//Method 1 using Split method
-		String s3 = "abcd1234";
-		String[] part = s3.split("(?<=\\D)(?=\\d)");
+		String thirdText = "abcd1234";
+		String[] part = thirdText.split("(?<=\\D)(?=\\d)");
 		System.out.println(part[0]);
 		System.out.println(part[1]);
 
@@ -42,8 +42,8 @@ public class SeparateCharactersExample {
 		System.out.println("number_output = " + number_output);
 
 		//Method 5 using Matcher class
-		String str = "aoeu01234stnh0987";
-		Matcher matcher = Pattern.compile("\\p{L}+|[0-9]+").matcher(str);
+		String text = "aoeu01234stnh0987";
+		Matcher matcher = Pattern.compile("\\p{L}+|[0-9]+").matcher(text);
 		while (matcher.find()) 
 		{
 			String substring = matcher.group();

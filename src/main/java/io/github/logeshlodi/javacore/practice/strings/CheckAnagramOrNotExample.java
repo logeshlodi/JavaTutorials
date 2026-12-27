@@ -8,18 +8,18 @@ public class CheckAnagramOrNotExample
 
 	public static void main(String[] args)
 	{
-		Scanner s=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 	    System.out.println("Enter any String");
-		String x=s.nextLine();
+		String firstText=scanner.nextLine();
 		
 		System.out.println("Enter any String");
-		String y=s.nextLine();
+		String secondText=scanner.nextLine();
 		
-		char [] x1=x.toCharArray();
-		char [] y1=y.toCharArray();
-		Arrays.sort(x1);
-		Arrays.sort(y1);
-		Boolean result=Arrays.equals(x1,y1);
+		char [] firstLetters=firstText.toCharArray();
+		char [] secondLetters=secondText.toCharArray();
+		Arrays.sort(firstLetters);
+		Arrays.sort(secondLetters);
+		Boolean result=Arrays.equals(firstLetters,secondLetters);
 		if(result==true)
 		{
 			System.out.println("It is a Anagram");

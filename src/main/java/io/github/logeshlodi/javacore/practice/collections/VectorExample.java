@@ -7,11 +7,11 @@ public class VectorExample
 
 	public static void main(String[] args)
 	{
-	   Vector<Integer> v=new Vector<>();
-	   v.addElement(89);
-	   v.addElement(89);
-	   v.addElement(89);
-	   System.out.println(v);
+	   Vector<Integer> vector=new Vector<>();
+	   vector.addElement(89);
+	   vector.addElement(89);
+	   vector.addElement(89);
+	   System.out.println(vector);
 	   
 	}
 

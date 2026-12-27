@@ -6,12 +6,12 @@ public class GeneratePrimeNumbersExample {
 
 	public static void main(String[] args) {
 	int start,end,i,j,count=0;
-	Scanner scan=new Scanner(System.in);
+	Scanner scanner=new Scanner(System.in);
 	System.out.println("Enter a range");
 	System.out.println("Enter starting Number");
-	start=scan.nextInt();
+	start=scanner.nextInt();
 	System.out.println("Enter ending Number");
-	end=scan.nextInt();
+	end=scanner.nextInt();
 	for(i=start;i<end;i++)
 	{
 		count=0;

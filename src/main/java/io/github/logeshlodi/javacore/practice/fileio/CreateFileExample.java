@@ -8,8 +8,8 @@ public class CreateFileExample {
 	{
 		final String fileName="file.txt";
 		try {
-			File f=new File(fileName);
-			if(f.createNewFile())
+			File file=new File(fileName);
+			if(file.createNewFile())
 			{
 				System.out.println("Created File");
 			}else

@@ -4,8 +4,8 @@ package io.github.logeshlodi.javacore.practice.strings;
 // so "java CountCharactersOfEachWordExample" could not find the class. It now prints the length of each word.
 class CountCharacters
 {
-	static void count(String str) {
-		for (String word : str.trim().split("\\s+")) {
+	static void count(String text) {
+		for (String word : text.trim().split("\\s+")) {
 			System.out.println(word + " has " + word.length() + " characters");
 		}
 	}
@@ -14,7 +14,7 @@ class CountCharacters
 public class CountCharactersOfEachWordExample {
 
 	public static void main(String[] args) {
-		String str="hello world";
-		CountCharacters.count(str);
+		String text="hello world";
+		CountCharacters.count(text);
 	}
 }

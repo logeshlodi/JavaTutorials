@@ -6,19 +6,19 @@ public class SumOfAllDigitsExample
 {
     public static void main(String args[])
     {
-        int i, n, sum=0, num;
-        Scanner scan = new Scanner(System.in);
+        int i, number, sum=0, num;
+        Scanner scanner = new Scanner(System.in);
 		
         System.out.print("How many Number You want to Enter to Add them ? ");
-        n = scan.nextInt();
+        number = scanner.nextInt();
 		
-        System.out.print("Enter " +n+ " numbers : ");
-        for(i=0; i<n; i++)
+        System.out.print("Enter " +number+ " numbers : ");
+        for(i=0; i<number; i++)
         {
-            num = scan.nextInt();
+            num = scanner.nextInt();
             sum = sum + num;
         }
 		
-        System.out.print("Sum of all " +n+ " numbers is " +sum);
+        System.out.print("Sum of all " +number+ " numbers is " +sum);
     }
 }

@@ -51,9 +51,9 @@ class Employee{
  */
 class EmployeeAgeComparator implements Comparator<Employee>{
     
-    public int compare(Employee e1, Employee e2) {
+    public int compare(Employee employee, Employee e2) {
         // Integer.compare instead of e1 - e2: subtraction can overflow for large or negative values.
-        return Integer.compare(e1.getAge(), e2.getAge());
+        return Integer.compare(employee.getAge(), e2.getAge());
     }    
 }
  
@@ -63,8 +63,8 @@ class EmployeeAgeComparator implements Comparator<Employee>{
  */
 class EmployeeSalaryComparator implements Comparator<Employee>{
     
-    public int compare(Employee e1, Employee e2) {
-        return Integer.compare(e1.getSalary(), e2.getSalary());
+    public int compare(Employee employee, Employee e2) {
+        return Integer.compare(employee.getSalary(), e2.getSalary());
     }    
 }
  

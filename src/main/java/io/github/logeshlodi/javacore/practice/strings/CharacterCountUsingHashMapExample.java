@@ -8,9 +8,9 @@ public class CharacterCountUsingHashMapExample
 
 	public static void main(String[] args) 
 	{
-		String s ="naveen";
+		String text ="naveen";
 		HashMap<Character,Integer> map=new HashMap<>();
-	    char c[]=s.toCharArray();
+	    char c[]=text.toCharArray();
 	    int size=c.length;
 	    int i=0;
 	    while(i!=size)

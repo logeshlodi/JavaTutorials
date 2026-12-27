@@ -20,9 +20,9 @@ public class MultithreadingSimpleExample {
 
 	public static void main(String[] args)
     {
-		Runnable d=new CountingTask();
-		Thread t=new Thread(d);
-		t.start();
+		Runnable task=new CountingTask();
+		Thread thread=new Thread(task);
+		thread.start();
 	}
 
 }

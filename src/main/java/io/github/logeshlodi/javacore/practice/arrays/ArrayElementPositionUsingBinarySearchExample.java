@@ -26,13 +26,13 @@ public class ArrayElementPositionUsingBinarySearchExample {
 
 	
 	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
+		Scanner scanner = new Scanner(System.in);
 		System.out.println("Enter size of an array");
-		int len = sc.nextInt();
+		int len = scanner.nextInt();
 		int arry[] = new int[len];
 		System.out.println("Enter array elements ");
 		for (int i = 0; i < len; i++) {
-			arry[i] = sc.nextInt();
+			arry[i] = scanner.nextInt();
 		}
 		Arrays.sort(arry);
 		System.out.println("After sorting elements are :");
@@ -41,7 +41,7 @@ public class ArrayElementPositionUsingBinarySearchExample {
 			System.out.println(a);
 		}
 		System.out.println("Enter key value");
-		int k = sc.nextInt();
+		int k = scanner.nextInt();
 		System.out.println("element position is on index number is "+binarySearch(arry, k));
 
 	}

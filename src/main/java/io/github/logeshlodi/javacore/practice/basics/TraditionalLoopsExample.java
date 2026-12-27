@@ -18,14 +18,14 @@ public class TraditionalLoopsExample
 		//While loop
 		int b[]= {10,20,30,40,50};
 		int size1=a.length;
-		int sum1=0;
+		int total=0;
 		int i=0;
 		while(i!=size1)
 		{
-			sum1=sum1+a[i];
+			total=total+a[i];
 			i++;
 		}
-		System.out.println(sum1);
+		System.out.println(total);
 		//do While loop
 		int c[]= {10,20,30,40,50};
 		int size2=a.length;

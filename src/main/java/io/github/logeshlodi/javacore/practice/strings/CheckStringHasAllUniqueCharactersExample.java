@@ -9,10 +9,10 @@ public class CheckStringHasAllUniqueCharactersExample
 {
   public static void main(String[] args)
   {
-	  Scanner s=new Scanner(System.in);
+	  Scanner scanner=new Scanner(System.in);
 	  System.out.println("Enter any word");
-	  String x=s.nextLine();
-	  char y[]=x.toCharArray();
+	  String text=scanner.nextLine();
+	  char y[]=text.toCharArray();
 	  int size=y.length;
 	  Map<Character,Integer> map=new HashMap<>();
 	  int i=0;

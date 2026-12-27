@@ -15,21 +15,21 @@ import java.io.InputStreamReader;
 public class CheckedExceptionExample {
 
     public static void main(String[] args) {
-        int n = 0;
+        int number = 0;
         System.out.println("Enter a number");
-        BufferedReader br = null;
+        BufferedReader reader = null;
         try {
-            br = new BufferedReader(new InputStreamReader(System.in));
-            n = Integer.parseInt(br.readLine().trim()); // for example 45
+            reader = new BufferedReader(new InputStreamReader(System.in));
+            number = Integer.parseInt(reader.readLine().trim()); // for example 45
         } catch (IOException | NumberFormatException | NullPointerException e) {
             System.out.println("Could not read a number: " + e);
         } finally {
             System.out.println("finally always runs");
             // Not closing br here: closing it would also close System.in. With a file you would close it.
-            if (br == null) {
+            if (reader == null) {
                 System.out.println("reader was never created");
             }
         }
-        System.out.println(n);
+        System.out.println(number);
     }
 }

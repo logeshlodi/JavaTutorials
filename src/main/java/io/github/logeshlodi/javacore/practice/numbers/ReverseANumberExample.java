@@ -5,17 +5,17 @@ import java.util.Scanner;
 public class ReverseANumberExample {
 
 	public static void main(String[] args) {
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any Number...");
-		int num=sc.nextInt();
-		int rem,rev=0;
-        while(num>0)
+		int number=scanner.nextInt();
+		int remainder,reversed=0;
+        while(number>0)
         {
-        	rem=num%10;
-        	rev=rev*10+rem;
-        	num=num/10;
+        	remainder=number%10;
+        	reversed=reversed*10+remainder;
+        	number=number/10;
         }
-        System.out.println("Reverse a number is "+rev);
+        System.out.println("Reverse a number is "+reversed);
 
 	}
 

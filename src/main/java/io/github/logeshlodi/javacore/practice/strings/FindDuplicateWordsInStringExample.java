@@ -36,9 +36,9 @@ public class FindDuplicateWordsInStringExample
 	public static void main(String[] args)
 	{
 		DuplicateWords dw=new DuplicateWords();
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any String Here...");
-		String str=sc.nextLine();
+		String str=scanner.nextLine();
 		dw.duplicateWord(str);
 	}
 

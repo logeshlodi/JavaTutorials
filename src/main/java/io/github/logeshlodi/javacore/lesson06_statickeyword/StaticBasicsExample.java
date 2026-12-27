@@ -2,13 +2,13 @@ package io.github.logeshlodi.javacore.lesson06_statickeyword;
 
 public class StaticBasicsExample {
 	
-	int x = 0;
-	static int y =0;
+	int instanceCount = 0;
+	static int staticCount =0;
 	
 	void counter() {
-		x++;
-		y++;
-		System.out.println("non-static => "+x+ " static => "+y);
+		instanceCount++;
+		staticCount++;
+		System.out.println("non-static => "+instanceCount+ " static => "+staticCount);
 	}
 	
 	public static void main(String[] args) {

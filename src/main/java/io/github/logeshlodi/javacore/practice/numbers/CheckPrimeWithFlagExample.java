@@ -7,13 +7,13 @@ public class CheckPrimeWithFlagExample
 
 	public static void main(String[] args) 
 	{
-		Scanner s=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any number");
-		int x=s.nextInt();
+		int number=scanner.nextInt();
 		boolean prime=true;
-		for(int i=2;i<x;i++)
+		for(int i=2;i<number;i++)
 		{
-			if(x%i==0)
+			if(number%i==0)
 			{
 				prime=false;
 				break;

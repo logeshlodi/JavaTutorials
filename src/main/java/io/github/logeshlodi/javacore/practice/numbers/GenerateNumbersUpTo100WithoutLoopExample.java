@@ -5,9 +5,9 @@ public class GenerateNumbersUpTo100WithoutLoopExample {
 
 	public static void main(String[] args) 
 	{
-		String n="AeiW";
+		String text="AeiW";
 		String a=new String("Aeiw");
-		if(a.equalsIgnoreCase(n))
+		if(a.equalsIgnoreCase(text))
 		{
 			System.out.println("true");	
 		}else

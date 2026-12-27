@@ -8,17 +8,17 @@ public class PreAndPostIncrementExample
 	{
 		//Pre Increment
 		//pre(++a) means increment first use later
-		int a,b;
-	    a=5;
-	    b=++a;
-       System.out.println(b);
+		int first,second;
+	    first=5;
+	    second=++first;
+       System.out.println(second);
        //Post Increment
        //post(c++) means use first increment later
-       int c,d;
-	    c=5;
-	    c++;
-	    d=c++;
-      System.out.println(d);
+       int third,fourth;
+	    third=5;
+	    third++;
+	    fourth=third++;
+      System.out.println(fourth);
 	}
 
 }

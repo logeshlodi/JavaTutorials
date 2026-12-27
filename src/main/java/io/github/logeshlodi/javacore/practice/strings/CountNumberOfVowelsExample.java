@@ -5,14 +5,14 @@ import java.util.Scanner;
 public class CountNumberOfVowelsExample {
 
 	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
+		Scanner scanner = new Scanner(System.in);
 		System.out.println("Enter any sentance");
-		String s = sc.nextLine();
-		System.out.println("Number of Vowles in sentance is "+vowelCount(s));
+		String text = scanner.nextLine();
+		System.out.println("Number of Vowles in sentance is "+vowelCount(text));
 	}
 
-	private static int vowelCount(String s) {
-		char[] str=s.toCharArray();
+	private static int vowelCount(String text) {
+		char[] str=text.toCharArray();
 		int size=str.length;
 		int v_count=0;
 		for(int i=0;i<size;i++)

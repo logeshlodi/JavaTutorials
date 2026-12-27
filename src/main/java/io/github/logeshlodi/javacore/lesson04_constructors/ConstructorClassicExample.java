@@ -25,24 +25,24 @@ public class ConstructorClassicExample {
             System.out.println("in constructor");
         }
 
-        Calc(int n) {
-            num1 = n;
-            num2 = n;
+        Calc(int number) {
+            num1 = number;
+            num2 = number;
         }
 
-        Calc(double d, int n) {
+        Calc(double d, int number) {
             num1 = (int) d; // narrowing cast: 9.5 becomes 9
-            num2 = n;
+            num2 = number;
             result = num1 + num2;
         }
     }
 
     public static void main(String[] args) {
-        Calc obj = new Calc(9.5, 8); // the (double, int) constructor
-        Calc obj1 = new Calc(); // the no-argument constructor, added on your laptop
-        Calc obj2 = new Calc(3); // the (int) constructor
-        System.out.println(obj.result);
-        System.out.println(obj1.num1 + " " + obj1.num2 + " " + obj1.result);
-        System.out.println(obj2.num1 + " " + obj2.num2 + " " + obj2.result);
+        Calc calc = new Calc(9.5, 8); // the (double, int) constructor
+        Calc secondCalc = new Calc(); // the no-argument constructor, added on your laptop
+        Calc thirdCalc = new Calc(3); // the (int) constructor
+        System.out.println(calc.result);
+        System.out.println(secondCalc.num1 + " " + secondCalc.num2 + " " + secondCalc.result);
+        System.out.println(thirdCalc.num1 + " " + thirdCalc.num2 + " " + thirdCalc.result);
     }
 }

@@ -6,19 +6,19 @@ public class FactorialExample
 {
 	public int factorail(int number)
 	{
-		int res=1;
+		int result=1;
 		for(int n=1;n<=number;n++)
 		{
-			res=res*n;
+			result=result*n;
 		}
-		return res;
+		return result;
 	}
 
 	public static void main(String[] args)
 	{
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter number ");
-		int num=sc.nextInt();
+		int num=scanner.nextInt();
 		FactorialExample f=new FactorialExample();
 		int fact=f.factorail(num);
 		System.out.println("Factorail is "+fact);

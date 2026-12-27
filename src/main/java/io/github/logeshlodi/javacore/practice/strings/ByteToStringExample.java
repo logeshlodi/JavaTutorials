@@ -7,8 +7,8 @@ public class ByteToStringExample
 	public static void main(String[] args) 
 	{
 		byte [] b="hello om Prakash".getBytes();
-		String s=new String(b);
-		System.out.println(s);
+		String text=new String(b);
+		System.out.println(text);
 		
 	}
 

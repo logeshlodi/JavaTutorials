@@ -6,14 +6,14 @@ import java.io.IOException;
 
 public class WriteFileExample {
    public static void main(String[] args) {
-      FileOutputStream fos = null;
+      FileOutputStream outputStream = null;
       File file;
       String mycontent = "This is my Data which needs" +
 	     " to be written into the file";
       try {
           //Specify the file path here
 	  file = new File("C:/myfile.txt");
-	  fos = new FileOutputStream(file);
+	  outputStream = new FileOutputStream(file);
 
           /* This logic will check whether the file
 	   * exists or not. If the file is not found
@@ -28,8 +28,8 @@ public class WriteFileExample {
 	   */
 	  byte[] bytesArray = mycontent.getBytes();
 
-	  fos.write(bytesArray);
-	  fos.flush();
+	  outputStream.write(bytesArray);
+	  outputStream.flush();
 	  System.out.println("File Written Successfully");
        } 
        catch (IOException ioe) {
@@ -37,9 +37,9 @@ public class WriteFileExample {
        } 
        finally {
 	  try {
-	     if (fos != null) 
+	     if (outputStream != null) 
 	     {
-		 fos.close();
+		 outputStream.close();
 	     }
           } 
 	  catch (IOException ioe) {

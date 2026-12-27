@@ -8,8 +8,8 @@ import java.util.Set;
 public class ReverseStringUsingSetExample {
 
 	public static void main(String[] args) {
-		String s="Omprakasaaah";
-		char[] ch=s.toCharArray();
+		String text="Omprakasaaah";
+		char[] ch=text.toCharArray();
 		List<char[]> list=Arrays.asList(ch);
 		Set<char[]> set=new LinkedHashSet<>(list);
 		for(char[] o:set)

@@ -7,14 +7,14 @@ import java.util.regex.Pattern;
 public class CharacterClassesExample
 {
    public static void main(String[] args) {
-	   Scanner sc=new Scanner(System.in);
+	   Scanner scanner=new Scanner(System.in);
 	   System.out.println("Enter a string ");
-	   String x=sc.nextLine();
-	Pattern p=Pattern.compile(x);
-	Matcher m=p.matcher("a7b@z#9");
-	while(m.find())
+	   String text=scanner.nextLine();
+	Pattern pattern=Pattern.compile(text);
+	Matcher matcher=pattern.matcher("a7b@z#9");
+	while(matcher.find())
 	{
-		System.out.print(m.group());
+		System.out.print(matcher.group());
 	}
 	
 }

@@ -7,14 +7,14 @@ public class CheckStringHasDigitUsingCharAtExample
 
 	public static void main(String[] args)
 	{
-		Scanner s=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 	    System.out.println("Enter any String");
-		String x=s.nextLine();
-		int size=x.length();
+		String text=scanner.nextLine();
+		int size=text.length();
 		int i=0;
 		while(i!=size)
 		{
-			if(x.charAt(i)>='0' && x.charAt(i)<='9')
+			if(text.charAt(i)>='0' && text.charAt(i)<='9')
 			{
 				++i;
 			}else

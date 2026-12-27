@@ -5,13 +5,13 @@ import java.util.Scanner;
 public class SumOfEvenAndOddNumbersInStringExample {
 
 	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
+		Scanner scanner = new Scanner(System.in);
 		System.out.println("Enter size of an array");
-		int len = sc.nextInt();
+		int len = scanner.nextInt();
 		int arry[] = new int[len];
 		System.out.println("Enter array elements ");
 		for (int i = 0; i < len; i++) {
-			arry[i] = sc.nextInt();
+			arry[i] = scanner.nextInt();
 		}
 		System.out.println("Sum of All numbers are " + SumOfAllNumber(arry, len));
 		System.out.println("Sum of even numbers are " + SumOfEvenNumber(arry, len));

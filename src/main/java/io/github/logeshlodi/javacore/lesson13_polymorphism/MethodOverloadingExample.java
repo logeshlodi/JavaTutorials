@@ -6,12 +6,12 @@ class DisplayOverloading {
 		System.out.println(c);
 	}
 
-	public void disp(char c, int num) {
-		System.out.println(c + " " + num);
+	public void disp(char c, int number) {
+		System.out.println(c + " " + number);
 	}
 
-	public void disp(int num, char c) {
-		System.out.println(num + " " + c);
+	public void disp(int number, char c) {
+		System.out.println(number + " " + c);
 	}
 
 	public void disp(int c) {

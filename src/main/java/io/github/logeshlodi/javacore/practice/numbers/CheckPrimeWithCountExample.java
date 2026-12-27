@@ -7,13 +7,13 @@ public class CheckPrimeWithCountExample
 
 	public static void main(String[] args)
 	{
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any Number...");
-		int num=sc.nextInt();
+		int number=scanner.nextInt();
 		int i,count=0;
-		for(i=2;i<num;i++)
+		for(i=2;i<number;i++)
 		{
-			if(num%i==0)
+			if(number%i==0)
 			{
 				count++;
 				break;

@@ -7,8 +7,8 @@ public class ReverseEachWordInStringExample
 
 	public static void main(String[] args)
 	{
-		String s="Lern Java Coding";
-		String[] ch=s.split(" ");
+		String text="Lern Java Coding";
+		String[] ch=text.split(" ");
 		int size=ch.length;
 		String[] c=new String[size];
 		int i=0;

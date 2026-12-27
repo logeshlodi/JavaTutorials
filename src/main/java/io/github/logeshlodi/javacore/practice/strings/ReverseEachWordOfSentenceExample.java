@@ -5,8 +5,8 @@ public class ReverseEachWordOfSentenceExample
   
    public static void main(String[] args) 
    {
-	String  s="Om praksh om";
-	String []word=s.split(" ");
+	String  text="Om praksh om";
+	String []word=text.split(" ");
 	String reverse="";
 	for(int i=0;i<word.length;i++)
 	{

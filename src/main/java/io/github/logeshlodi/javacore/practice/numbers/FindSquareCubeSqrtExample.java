@@ -7,12 +7,12 @@ public class FindSquareCubeSqrtExample
 
 	static public  void main(String[] args)
 	{
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any Integer Number ");
-        int num=sc.nextInt();
-        System.out.println("Square of "+num+" is "+Math.pow(num, 2));
-        System.out.println("cube of "+num+" is "+Math.pow(num, 3));
-        System.out.println("Square Root of "+num+" is "+Math.sqrt(num));
+        int number=scanner.nextInt();
+        System.out.println("Square of "+number+" is "+Math.pow(number, 2));
+        System.out.println("cube of "+number+" is "+Math.pow(number, 3));
+        System.out.println("Square Root of "+number+" is "+Math.sqrt(number));
 	}
 
 }

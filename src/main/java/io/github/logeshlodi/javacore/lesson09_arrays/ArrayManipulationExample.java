@@ -5,9 +5,9 @@ import java.util.Scanner;
 
 public class ArrayManipulationExample {
 	public static void main(String[] args) {
-		Scanner scan = new Scanner(System.in);
+		Scanner scanner = new Scanner(System.in);
 		
-		String numbers = scan.nextLine();
+		String numbers = scanner.nextLine();
 		int arrSize = Integer.parseInt(numbers.split(" ")[0]);
 		int queriesCount = Integer.parseInt(numbers.split(" ")[1]);
 		
@@ -17,13 +17,13 @@ public class ArrayManipulationExample {
 		int[][] queries = new int[queriesCount][3];
 		
 		for (int i = 0; i < queriesCount; i++) {
-			String query = scan.nextLine();
+			String query = scanner.nextLine();
 			String[] queryArr = query.split(" ");
 			for (int j = 0; j < queryArr.length; j++) {
 				queries[i][j] = Integer.parseInt( queryArr[j] );
 			}
 		}
-		scan.close();
+		scanner.close();
 		
 		int[] resultArr = calculate(finalArray, queries);
 		

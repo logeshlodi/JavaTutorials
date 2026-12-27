@@ -9,23 +9,23 @@ public class CreateFileWriteContentsExample {
 	public static void main(String[] args) {
 		final String fileName="file";
 		try {
-			File f=new File(fileName);
-			if(f.exists()==false)
+			File file=new File(fileName);
+			if(file.exists()==false)
 			{
-				if(f.createNewFile())
+				if(file.createNewFile())
 				{
 					System.out.println("Created File Succesfully");
 				}else
 					System.out.println("file Creation failed");
 			}
 			String text;
-			Scanner sc=new Scanner(System.in);
+			Scanner scanner=new Scanner(System.in);
 			System.out.println("Writing a content to file!!!!");
-			text=sc.nextLine();
-			FileOutputStream fis=new FileOutputStream(f);
-			fis.write(text.getBytes());
-			fis.flush();
-			fis.close();
+			text=scanner.nextLine();
+			FileOutputStream outputStream=new FileOutputStream(file);
+			outputStream.write(text.getBytes());
+			outputStream.flush();
+			outputStream.close();
 			System.out.println("file saved");
 			
 		} catch (Exception e) {

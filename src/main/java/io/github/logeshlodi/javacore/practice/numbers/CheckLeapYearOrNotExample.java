@@ -5,9 +5,9 @@ import java.util.Scanner;
 public class CheckLeapYearOrNotExample {
 
 	public static void main(String[] args) {
-		Scanner scan=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any Number");
-		int yr=scan.nextInt();
+		int yr=scanner.nextInt();
 		if(yr%4==0 && yr%100!=0)
 		{
 			System.out.println("It is a leap year");

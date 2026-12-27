@@ -28,11 +28,11 @@ class MobilePhone implements Comparable<MobilePhone> {
 		this.price = price;
 	}
 
-	public int compareTo(MobilePhone m) {
+	public int compareTo(MobilePhone phone) {
 
-		if (this.price < m.price)
+		if (this.price < phone.price)
 			return -1;
-		else if (this.price > m.price)
+		else if (this.price > phone.price)
 			return 1;
 		else
 			return 0;
@@ -47,14 +47,14 @@ class MobilePhone implements Comparable<MobilePhone> {
 public class ComparableExample {
 
 	public static void main(String[] args) {
-		MobilePhone m1 = new MobilePhone("Apple iPhone XS", 1000);
+		MobilePhone otherPhone = new MobilePhone("Apple iPhone XS", 1000);
 		MobilePhone m2 = new MobilePhone("Apple iPhone XR", 799);
 		MobilePhone m3 = new MobilePhone("Apple iPhone X", 899);
 		MobilePhone m4 = new MobilePhone("Samsung Galaxy s10", 699);
 		MobilePhone m5 = new MobilePhone("Samsung Galaxy Note 10", 799);
 
 		TreeSet<MobilePhone> setMobiles = new TreeSet<MobilePhone>();
-		setMobiles.add(m1);
+		setMobiles.add(otherPhone);
 		setMobiles.add(m2);
 		setMobiles.add(m3);
 		setMobiles.add(m4);

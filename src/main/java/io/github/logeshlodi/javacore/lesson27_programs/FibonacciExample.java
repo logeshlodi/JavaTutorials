@@ -6,9 +6,9 @@ public class FibonacciExample {
 		int f1 = 0; // for 1st number
 		int f2 = 1; // for 2nd number
 		int f3;
-		int n = 10;
+		int number = 10;
 		System.out.print("Fibnocci series " + f1 + " , " + f2);
-		for (int i = 2; i < n; i++) {
+		for (int i = 2; i < number; i++) {
 			f3 = f1 + f2;
 			System.out.print(" , " + f3);
 			f1 = f2;

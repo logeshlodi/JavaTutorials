@@ -7,12 +7,12 @@ public class FindFactorialExample
 
 	public static void main(String[] args) 
 	{
-		Scanner s=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter a number");
-		int x=s.nextInt();
+		int number=scanner.nextInt();
 		int fact=1;
 		int i;
-		for(i=1;i<=x;i++)
+		for(i=1;i<=number;i++)
 		{
 			fact=fact*i;
 		}

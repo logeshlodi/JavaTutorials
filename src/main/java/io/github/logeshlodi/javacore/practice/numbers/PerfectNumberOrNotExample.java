@@ -6,18 +6,18 @@ public class PerfectNumberOrNotExample
 {
     public static void main(String[] args) 
     {
-        int n, sum = 0;
-        Scanner s = new Scanner(System.in);
+        int number, sum = 0;
+        Scanner scanner = new Scanner(System.in);
         System.out.print("Enter any integer you want to check:");
-        n = s.nextInt();
-        for(int i = 1; i < n; i++)
+        number = scanner.nextInt();
+        for(int i = 1; i < number; i++)
         {
-            if(n % i == 0)
+            if(number % i == 0)
             {
                 sum = sum + i;
             }
         }
-        if(sum == n)
+        if(sum == number)
         {
             System.out.println("Given number is Perfect");
         }

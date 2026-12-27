@@ -6,13 +6,13 @@ public class CalculateAverageAndPercentageExample {
 
 	public static void main(String[] args) {
 	
-      Scanner scan=new Scanner(System.in);
+      Scanner scanner=new Scanner(System.in);
       System.out.println("Enter marks obtained in  subjects");
       int sum=0;
       int marks[]=new int[5];
       for(int i=0;i<5;i++)
       {
-    	marks[i]=scan.nextInt();
+    	marks[i]=scanner.nextInt();
     	sum =sum+marks[i];
       }
       int avg =sum/5;

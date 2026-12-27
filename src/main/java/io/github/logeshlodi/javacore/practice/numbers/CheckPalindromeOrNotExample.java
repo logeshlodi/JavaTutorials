@@ -5,10 +5,10 @@ import java.util.Scanner;
 public class CheckPalindromeOrNotExample {
 
 	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
+		Scanner scanner = new Scanner(System.in);
 		System.out.println("Enter String");
-		String str = sc.nextLine();
-		if (isPalindrome(str)) {
+		String text = scanner.nextLine();
+		if (isPalindrome(text)) {
 			System.out.println("It is a palindrome");
 		} else {
 			System.out.println("It is not palindrome");
@@ -16,8 +16,8 @@ public class CheckPalindromeOrNotExample {
 		}
 		System.out.println("=============================");
 		System.out.println("Enter a number");
-		int num = sc.nextInt();
-		if (palindrome(num) == num) {
+		int number = scanner.nextInt();
+		if (palindrome(number) == number) {
 			System.out.println("It is a palindrome");
 		} else {
 			System.out.println("it is not pakindrome");
@@ -25,20 +25,20 @@ public class CheckPalindromeOrNotExample {
 	}
 
 	// in number Palindrome and Reverse a number
-	private static int palindrome(int num) {
-		int rev = 0;
+	private static int palindrome(int number) {
+		int reversed = 0;
 
-		while (num > 0) {
-			int r = num % 10;
-			rev = rev * 10 + r;
-			num = num / 10;
+		while (number > 0) {
+			int r = number % 10;
+			reversed = reversed * 10 + r;
+			number = number / 10;
 		}
-		return rev;
+		return reversed;
 	}
 
 	// in String Palindrome
-	private static boolean isPalindrome(String str) {
-		char str1[] = str.toCharArray();
+	private static boolean isPalindrome(String text) {
+		char str1[] = text.toCharArray();
 		int size = str1.length-1;
 		System.out.println(size);
 

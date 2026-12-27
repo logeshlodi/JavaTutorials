@@ -9,17 +9,17 @@ public class LowerToUpperWithoutLibraryExample
 	{
 		Scanner input=new Scanner(System.in);
 		System.out.println("Enter a string");
-		String x=input.nextLine();
-		int size=x.length();
-		char [] x1=x.toCharArray();
+		String text=input.nextLine();
+		int size=text.length();
+		char [] letters=text.toCharArray();
 		int i=0;
 		while(i!=size)
 		{
-			x1[i]=(char)(x1[i]+32);
+			letters[i]=(char)(letters[i]+32);
 			i++;
 		}
-       System.out.println(x);
-       System.out.println(x1);
+       System.out.println(text);
+       System.out.println(letters);
 	}
 
 }

@@ -15,11 +15,11 @@ public class ExceptionHandlingBasicsExample {
     public static void main(String[] args) {
         System.out.println("Enter some input");
         // Scanner on System.in is not closed: that would close System.in for the rest of the program.
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
         try {
-            int num = sc.nextInt();
+            int number = scanner.nextInt();
             int divisor = 0;
-            int a = num % divisor;
+            int a = number % divisor;
             System.out.println(a);
         } catch (ArithmeticException e) {
             System.out.println("Divisible by 0 not possible");

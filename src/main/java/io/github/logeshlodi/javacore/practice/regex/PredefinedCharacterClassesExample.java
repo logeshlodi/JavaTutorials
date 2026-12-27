@@ -8,11 +8,11 @@ public class PredefinedCharacterClassesExample {
 
 	public static void main(String[] args) {
 		
-		   Pattern p=Pattern.compile("\\S");
-		   Matcher m=p.matcher("a7b K@9");
-		   while(m.find())
+		   Pattern pattern=Pattern.compile("\\S");
+		   Matcher matcher=pattern.matcher("a7b K@9");
+		   while(matcher.find())
 		   {
-			   System.out.println(m.start()+"....."+m.group());
+			   System.out.println(matcher.start()+"....."+matcher.group());
 		   }
 
 	}

@@ -11,9 +11,9 @@ public class LinkedHashSetExample
 
 	public static void main(String[] args)
 	{
-		List<String> ll=new ArrayList<>(Arrays.asList("papa","dada","kaka"));
+		List<String> list=new ArrayList<>(Arrays.asList("papa","dada","kaka"));
 		
-		LinkedHashSet<String> lh=new LinkedHashSet<>(ll);
+		LinkedHashSet<String> lh=new LinkedHashSet<>(list);
 		lh.add("poka");
 		System.out.println(lh);
 		Iterator<String> itr=lh.iterator(); // Fixed in 2026: was iterator<>(), which does not compile

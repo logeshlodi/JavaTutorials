@@ -10,10 +10,10 @@ import java.util.Set;
 // NonDuplicateCharacterFinder.
 class NonDuplicateCharacterFinder
 {
-	public static void dupChar(String s)
+	public static void dupChar(String text)
 	{
 		Map<Character,Integer> map=new HashMap<>();
-		char[] ch=s.toCharArray();
+		char[] ch=text.toCharArray();
 		for(char c:ch)
 		{
 			if(map.containsKey(c))
@@ -40,9 +40,9 @@ public class FindNonDuplicatesInStringExample
 
 	public static void main(String[] args)
 	{
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any String Here ");
-		String str=sc.nextLine();
+		String str=scanner.nextLine();
 		NonDuplicateCharacterFinder fd=new NonDuplicateCharacterFinder();
 		fd.dupChar(str);
 

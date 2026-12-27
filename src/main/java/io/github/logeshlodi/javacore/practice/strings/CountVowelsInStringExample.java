@@ -5,9 +5,9 @@ import java.util.Scanner;
 public class CountVowelsInStringExample {
 
 	public static void main(String[] args) {
-		Scanner s=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any String");
-		String ss=s.next();
+		String ss=scanner.next();
 		char []ch=ss.toCharArray();
 		int size=ch.length;
 		int count=0;

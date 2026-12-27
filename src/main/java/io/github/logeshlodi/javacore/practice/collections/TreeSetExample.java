@@ -7,11 +7,11 @@ public class TreeSetExample
 
 	public static void main(String[] args) 
 	{
-      TreeSet<Object> tr=new TreeSet<>();
-      tr.add("om");
-      tr.add("6");
-      tr.add("skladhdk");
-      System.out.println(tr);
+      TreeSet<Object> treeSet=new TreeSet<>();
+      treeSet.add("om");
+      treeSet.add("6");
+      treeSet.add("skladhdk");
+      System.out.println(treeSet);
 
 	}
 

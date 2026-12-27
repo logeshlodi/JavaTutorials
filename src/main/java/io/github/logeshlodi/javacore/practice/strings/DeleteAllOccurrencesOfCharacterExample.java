@@ -7,25 +7,25 @@ public class DeleteAllOccurrencesOfCharacterExample
 
 	public static void main(String[] args) 
 	{
-		Scanner s=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any String");
-		String x=s.nextLine();
-		char y[]=x.toCharArray();
+		String text=scanner.nextLine();
+		char y[]=text.toCharArray();
 		int size=y.length;
 		System.out.println("Enter key String");
-	    char key=s.next().charAt(0);
+	    char key=scanner.next().charAt(0);
 		int i=0;
-		String res="";
+		String result="";
 		while(i!=size)
 		{
 		   if(y[i]!=key) 
 		   {
-			res=res+y[i] ;
+			result=result+y[i] ;
 		   }
 		   ++i;
 		}
 		
-   System.out.println(res);
+   System.out.println(result);
 	}
 
 }

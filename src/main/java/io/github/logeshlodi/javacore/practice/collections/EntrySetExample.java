@@ -12,8 +12,8 @@ public class EntrySetExample
 
 	public static void main(String[] args) 
 	{
-		String[] s= {"Apple","Banana","Guvav","Apple","Orange"};
-		List<String> list=Arrays.asList(s);
+		String[] words= {"Apple","Banana","Guvav","Apple","Orange"};
+		List<String> list=Arrays.asList(words);
 		Map<String,Integer> map=new HashMap<>();
 		for(String so:list)
 		{

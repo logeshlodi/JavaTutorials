@@ -7,14 +7,14 @@ public class FindSumAndAverageExample
 
 	public static void main(String[] args)
 	{
-		int a,b,sum;
+		int first,second,sum;
 		float avg;
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter First Number");
-	    a=sc.nextInt();
+	    first=scanner.nextInt();
 		System.out.println("Enter Second Number");
-		b=sc.nextInt();
-		sum=a+b;
+		second=scanner.nextInt();
+		sum=first+second;
 		System.out.println("Sum is "+sum);
 		avg=(float)sum/2;
 		System.out.println("Average is "+avg);

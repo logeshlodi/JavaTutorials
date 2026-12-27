@@ -5,19 +5,19 @@ import java.util.Scanner;
 public class CheckReversalEqualExample {
 
 	public static void main(String[] args) {
-		Scanner scan=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any Number");
-		int n=scan.nextInt();
-		int Orginal=n;
-		int rem,rev=0;
-		while(n>0)
+		int number=scanner.nextInt();
+		int Orginal=number;
+		int remainder,reversed=0;
+		while(number>0)
 		{
-			rem=n%10;
-			rev=rev*10+rem;
-			n=n/10;
+			remainder=number%10;
+			reversed=reversed*10+remainder;
+			number=number/10;
 		}
-		System.out.println("Reverse Number is "+rev);
-		if(Orginal==rev)
+		System.out.println("Reverse Number is "+reversed);
+		if(Orginal==reversed)
 		{
 			System.out.println("It is Reverse is Equal");
 		}else

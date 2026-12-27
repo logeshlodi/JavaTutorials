@@ -1,7 +1,7 @@
 package io.github.logeshlodi.javacore.lesson06_statickeyword;
 
 class Student{
-    int a;
+    int number;
     static int id = 35;
 
     void change(){

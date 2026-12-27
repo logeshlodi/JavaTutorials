@@ -6,10 +6,10 @@ import java.util.Set;
    
 public class DuplicateCharFinderExample
 {  
-    public void findIt(String str)
+    public void findIt(String text)
     {  
         Map<Character, Integer> baseMap = new HashMap<Character, Integer>();  
-        char[] charArray = str.toCharArray();  
+        char[] charArray = text.toCharArray();  
         for (Character ch : charArray)
         {  
             if (baseMap.containsKey(ch)) 

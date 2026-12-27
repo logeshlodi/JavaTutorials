@@ -6,13 +6,13 @@ public class StarPyramid1Example {
 
 	public static void main(String[] args)
 	{
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter a Number ....");
-		int n=sc.nextInt();
+		int number=scanner.nextInt();
 		int i,j,k;
-		for( i=0;i<n;i++)
+		for( i=0;i<number;i++)
 		{
-			for(j=0;j<n-1-i;j++)
+			for(j=0;j<number-1-i;j++)
 			{
 				System.out.print(" ");
 			}

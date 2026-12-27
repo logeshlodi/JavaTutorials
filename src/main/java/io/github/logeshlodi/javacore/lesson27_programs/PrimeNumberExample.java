@@ -7,15 +7,15 @@ public class PrimeNumberExample {
     public static void main(String[] args) {
         
         //create a scanner
-        Scanner s = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
         
         System.out.println("Input a number");
         
         //get the int value from the console
-        int n = s.nextInt();
+        int number = scanner.nextInt();
         
         //loop up to user input value
-        for( int i = 2; i <= n ; i++){
+        for( int i = 2; i <= number ; i++){
             
             boolean isPrime = true;
             for( int j = 2; j <= i/2; j++){
@@ -32,6 +32,6 @@ public class PrimeNumberExample {
         }
         
         //close the scanner
-        s.close();
+        scanner.close();
     }
 }

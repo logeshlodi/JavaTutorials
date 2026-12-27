@@ -7,14 +7,14 @@ public class FindDuplicatesInArrayExample
 
 	public static void main(String[] args) 
 	{
-	 Scanner sc=new Scanner(System.in);
+	 Scanner scanner=new Scanner(System.in);
 	 int arr[]=new int[50];
 	 System.out.println("Enter array size");
-	 int size=sc.nextInt();
+	 int size=scanner.nextInt();
 	 System.out.println("Enter array elements");
 	 for(int i=0;i<size;i++)
 	 {
-		 arr[i]=sc.nextInt();
+		 arr[i]=scanner.nextInt();
 	 }
       duplicates(arr,size);
 	}

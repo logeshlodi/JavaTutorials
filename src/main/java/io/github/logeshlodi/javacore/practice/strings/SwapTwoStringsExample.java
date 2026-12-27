@@ -6,15 +6,15 @@ public class SwapTwoStringsExample
 
 	public static void main(String[] args)
 	{
-		String x="om prakash";
-		String y="Suresh kumar";
+		String firstText="om prakash";
+		String secondText="Suresh kumar";
 		String temp="";
       //using temp variables
-	  System.out.println("Before Swapping "+x+","+y);
-	  temp=x;
-	  x=y;
-	  y=temp;;
-	  System.out.println("Before Swapping "+x+","+y);
+	  System.out.println("Before Swapping "+firstText+","+secondText);
+	  temp=firstText;
+	  firstText=secondText;
+	  secondText=temp;;
+	  System.out.println("Before Swapping "+firstText+","+secondText);
 	  
 	}
 

@@ -4,12 +4,12 @@ import java.util.Scanner;
 
 public class SortArrayAscendingOrderExample
 {
-	public static void arrayAscending(int[]arr,int n)
+	public static void arrayAscending(int[]arr,int number)
 	{
 	int	temp=0;
-	     	for(int i=0;i<n;i++)
+	     	for(int i=0;i<number;i++)
 	     	{
-	     		for(int j=i+1;j<n;j++)
+	     		for(int j=i+1;j<number;j++)
 	     		{
 	     			if(arr[i]>arr[j])
 	     			{
@@ -21,7 +21,7 @@ public class SortArrayAscendingOrderExample
 	     		}
 	     	}
 	     	System.out.println("Ascending Order:");
-			for (int i = 0; i < n; i++) 
+			for (int i = 0; i < number; i++) 
 			{
 				System.out.println(arr[i]);
 			}
@@ -29,16 +29,16 @@ public class SortArrayAscendingOrderExample
 	
 	public static void main(String[] args) 
 	{
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter size of an array");
-		int n=sc.nextInt();
+		int number=scanner.nextInt();
 		System.out.println("enter array elemnts");
-		int[] arr=new int[n];
-		for(int i=0;i<n;i++)
+		int[] arr=new int[number];
+		for(int i=0;i<number;i++)
 		{
-			arr[i]=sc.nextInt();
+			arr[i]=scanner.nextInt();
 		}
-		arrayAscending(arr,n);
+		arrayAscending(arr,number);
 	}
 
 }

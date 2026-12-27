@@ -4,11 +4,11 @@ import java.util.Scanner;
 
 public class CountWordsUsingSplitExample
 {
-   public static int countWords(String str)
+   public static int countWords(String text)
    {   
 	   String SPACE=" ";
 	   int countWords=0;
-	   String words[]=str.split(SPACE);
+	   String words[]=text.split(SPACE);
 	   
 	   for(String word:words)
 	   {
@@ -23,10 +23,10 @@ public class CountWordsUsingSplitExample
    }
 	public static void main(String[] args)
 	{
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter sentance");
-		String str=sc.nextLine();
-		System.out.println(countWords(str));
+		String text=scanner.nextLine();
+		System.out.println(countWords(text));
 
 	}
 

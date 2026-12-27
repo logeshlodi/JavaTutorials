@@ -9,9 +9,9 @@ public class CountVowelsConsonantsSymbolsInStringExample
 	{
 		Scanner input=new Scanner(System.in);
 		System.out.println("Enter any String");
-		String x=input.nextLine();
-		x=x.toUpperCase();
-		char [] y=x.toCharArray();
+		String text=input.nextLine();
+		text=text.toUpperCase();
+		char [] y=text.toCharArray();
 		int size=y.length;
 		int vowcont=0;
 		int constcont=0;
@@ -36,7 +36,7 @@ public class CountVowelsConsonantsSymbolsInStringExample
 			++i;
 			
 		}
-		System.out.println(x);
+		System.out.println(text);
 		System.out.println("Vowles are :"+vowcont);
 		System.out.println("Constants are :"+constcont );
 		System.out.println("Special characters are :"+splcont);

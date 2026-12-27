@@ -9,9 +9,9 @@ public class CapitalizeFirstLetterOfEachWordExample
 	{
 		Scanner input=new Scanner(System.in);
 		System.out.println("Enter any String");
-		String x=input.nextLine();
-		char []y=x.toCharArray();
-		int size=x.length();
+		String text=input.nextLine();
+		char []y=text.toCharArray();
+		int size=text.length();
 		
 		y[0]=(char) (y[0]-32);
 		int i=1;
@@ -23,7 +23,7 @@ public class CapitalizeFirstLetterOfEachWordExample
 			}
 			i++;
 		}
-		System.out.println("Given String is "+x);
+		System.out.println("Given String is "+text);
 		System.out.println("Converted String is " +new String(y));
 	}
 

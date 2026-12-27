@@ -5,8 +5,8 @@ public class IteratorForLoopExample
 {
   public static void main(String[] s)
   {
-	  int n=10;
-	  System.out.println(n);
+	  int number=10;
+	  System.out.println(number);
 	  
   }
   static 

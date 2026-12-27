@@ -9,10 +9,10 @@ public class CheckAnagramsIgnoringCaseExample
 	public static void main(String[] args)
 	{
 		
-		String str1 = "dealer";
-        String str2="leader";
-        boolean b=areAnagrams(str1,str2);
-        if(b==true)
+		String firstText = "dealer";
+        String secondText="leader";
+        boolean result=areAnagrams(firstText,secondText);
+        if(result==true)
         {
         	System.out.println("it is a Anagran");
         }else
@@ -21,19 +21,19 @@ public class CheckAnagramsIgnoringCaseExample
         }
 	}
 
-	private static boolean areAnagrams(String str1, String str2) {
-		  if(str1.length()!=str2.length())
+	private static boolean areAnagrams(String firstText, String secondText) {
+		  if(firstText.length()!=secondText.length())
 		  {
 			  return false;
 		  }
-		  str1=str1.toUpperCase();
-		  str2=str2.toUpperCase();
+		  firstText=firstText.toUpperCase();
+		  secondText=secondText.toUpperCase();
 		  
-		  char[] str11=str1.toCharArray();
-		  Arrays.sort(str11);
-		  char[] str22=str2.toCharArray();
-		  Arrays.sort(str22);
-		  return Arrays.equals(str11, str22);
+		  char[] firstLetters=firstText.toCharArray();
+		  Arrays.sort(firstLetters);
+		  char[] secondLetters=secondText.toCharArray();
+		  Arrays.sort(secondLetters);
+		  return Arrays.equals(firstLetters, secondLetters);
 		  }
 
 }

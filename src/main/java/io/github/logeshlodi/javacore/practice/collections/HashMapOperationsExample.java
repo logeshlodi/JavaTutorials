@@ -29,8 +29,8 @@ public class HashMapOperationsExample
       }
 
       /* Get values based on key*/
-      String var= hmap.get(2);
-      System.out.println("Value at index 2 is: "+var);
+      String text= hmap.get(2);
+      System.out.println("Value at index 2 is: "+text);
 
       /* Remove values based on key*/
       hmap.remove(3);

@@ -9,9 +9,9 @@ public class MapExample
 
 	public static void main(String[] args)
 	{
-		String s="Aradhaya";
-		int size=s.length();
-		char x[]=s.toCharArray();
+		String text="Aradhaya";
+		int size=text.length();
+		char x[]=text.toCharArray();
 		Map<Character,Integer> map=new TreeMap<>();
 		int i=0;
 		while(i!=size)

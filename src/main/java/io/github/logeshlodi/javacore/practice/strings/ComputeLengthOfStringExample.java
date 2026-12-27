@@ -7,11 +7,11 @@ public class ComputeLengthOfStringExample
 
 	public static void main(String[] args) 
 	{
-		Scanner s=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter any String");
-		String x=s.nextLine();
-		x=x.concat("\0");
-		char [] y=x.toCharArray();
+		String text=scanner.nextLine();
+		text=text.concat("\0");
+		char [] y=text.toCharArray();
 		int count=0;
 		int i=0;
 		while(y[i]!='\0')

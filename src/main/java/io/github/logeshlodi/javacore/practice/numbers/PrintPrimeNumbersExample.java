@@ -5,12 +5,12 @@ import java.util.Scanner;
 public class PrintPrimeNumbersExample {
 
 	public static void main(String[] args) {
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		int count;
 		System.out.println("Enter Starting Number");
-		int start=sc.nextInt();
+		int start=scanner.nextInt();
 		System.out.println("Enter Ending Number");
-		int end=sc.nextInt();
+		int end=scanner.nextInt();
 		System.out.println("Prime Number given range is "+start+" and "+end);
 		for(int i=start;i<end;i++)
 		{

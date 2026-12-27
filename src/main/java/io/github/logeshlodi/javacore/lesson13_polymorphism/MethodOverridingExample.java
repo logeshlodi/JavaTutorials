@@ -16,11 +16,11 @@ class Dog extends Animal {
 class MethodOverridingExample {
 	
 	public static void main(String[] args) {
-		Dog d1 = new Dog();
+		Dog dog = new Dog();
 		Animal d2 = new Animal();
 		Animal d3 = new Dog();
 		
-		d1.displayInfo();
+		dog.displayInfo();
 		d2.displayInfo();
 		d3.displayInfo();
 	}

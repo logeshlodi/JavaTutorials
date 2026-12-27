@@ -8,9 +8,9 @@ public class AlphabetPatternExample
 	public static void main(String[] args)
 	{
 		int alphabet=65;
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter Number of Rows");
-        int row=sc.nextInt();
+        int row=scanner.nextInt();
         System.out.println("Here your Pattern");
         for(int i=0;i<row;i++)
         {

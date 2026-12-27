@@ -29,37 +29,37 @@ class Bank
 }
 class FirstCustomer extends Thread
 {
-	Bank b;
-	FirstCustomer(Bank b)
+	Bank bank;
+	FirstCustomer(Bank bank)
 	{
-		this.b=b;
+		this.bank=bank;
 	}
 	public void run()
 	{
-		b.withdraw(5000.0f);
+		bank.withdraw(5000.0f);
 	}
 }
 class SecondCustomer extends Thread
 {
-	Bank b;
-	SecondCustomer(Bank b)
+	Bank bank;
+	SecondCustomer(Bank bank)
 	{
-		this.b=b;
+		this.bank=bank;
 	}
 	public void run()
 	{
-		b.deposite(5000.00f);
+		bank.deposite(5000.00f);
 	}
 }
 
 public class BankWithdrawExample {
 
 	public static void main(String[] args) {
-		Bank b=new Bank();
-		FirstCustomer c1=new FirstCustomer(b);
-		c1.start();
-		SecondCustomer c2=new SecondCustomer(b);
-		c2.start();
+		Bank bank=new Bank();
+		FirstCustomer firstCustomer=new FirstCustomer(bank);
+		firstCustomer.start();
+		SecondCustomer secondCustomer=new SecondCustomer(bank);
+		secondCustomer.start();
 		
 	}
 

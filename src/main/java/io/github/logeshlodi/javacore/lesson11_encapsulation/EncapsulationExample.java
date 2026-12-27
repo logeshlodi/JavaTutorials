@@ -36,13 +36,13 @@ public class EncapsulationExample {
 
 	public static void main(String[] args) {
 
-		Student obj = new Student();
-		obj.setEmpName("Mario");
-		obj.setEmpAge(32);
-		obj.setEmpSSN(112233);
-		System.out.println("Employee Name: " + obj.getEmpName());
-		System.out.println("Employee SSN: " + obj.getEmpSSN());
-		System.out.println("Employee Age: " + obj.getEmpAge());
+		Student student = new Student();
+		student.setEmpName("Mario");
+		student.setEmpAge(32);
+		student.setEmpSSN(112233);
+		System.out.println("Employee Name: " + student.getEmpName());
+		System.out.println("Employee SSN: " + student.getEmpSSN());
+		System.out.println("Employee Age: " + student.getEmpAge());
 
 	}
 

@@ -6,8 +6,8 @@ public class ConvertUpperCaseToLowerCaseWithoutApiExample
 
 	public static void main(String[] args)
 	{
-		String s="LEARN JAVA CODING";
-		char[] ch=s.toCharArray();
+		String text="LEARN JAVA CODING";
+		char[] ch=text.toCharArray();
 		int size=ch.length;
 		int i=0;
 		while(i!=size)

@@ -4,9 +4,9 @@ package io.github.logeshlodi.javacore.practice.strings;
 public class CheckStringIsPalindromeOrNotExample {
 
  	public static void main(String[] args) {
-    String s1="saippuaki ikauppias";
-    String s=s1.replace(" ", "");
-    char[] c=s.toCharArray();
+    String firstText="saippuaki ikauppias";
+    String text=firstText.replace(" ", "");
+    char[] c=text.toCharArray();
     int size=c.length;
     char[]rev=new char[size];
     for(int i=0;i<size;i++)

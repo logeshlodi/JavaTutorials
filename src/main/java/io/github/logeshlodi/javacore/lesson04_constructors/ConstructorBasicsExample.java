@@ -7,19 +7,19 @@ public class ConstructorBasicsExample {
 	 */
 	
 	
-	protected ConstructorBasicsExample(int x) {
-		this.x = x;
+	protected ConstructorBasicsExample(int number) {
+		this.number = number;
 	}
-	public ConstructorBasicsExample(int x, String s) {
-		this.x = x;
-		this.name = s;
+	public ConstructorBasicsExample(int number, String text) {
+		this.number = number;
+		this.name = text;
 	}
 	
-	int x;
+	int number;
 	String name;
 	
 	void display() {
-		System.out.println(x+ "--> "+ name);
+		System.out.println(number+ "--> "+ name);
 	}
 	public static void main(String[] args) {
 		ConstructorBasicsExample ls = new ConstructorBasicsExample(1000);

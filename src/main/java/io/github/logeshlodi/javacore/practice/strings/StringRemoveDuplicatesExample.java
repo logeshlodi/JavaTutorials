@@ -8,15 +8,15 @@ import java.util.Set;
 public class StringRemoveDuplicatesExample {
 
 	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
+		Scanner scanner = new Scanner(System.in);
 		System.out.println("Enter String");
-		String str = sc.nextLine();
-		removeDuplicates(str);
+		String text = scanner.nextLine();
+		removeDuplicates(text);
 
 	}
 
-	private static void removeDuplicates(String str) {
-		 String[] words=str.split(" ");
+	private static void removeDuplicates(String text) {
+		 String[] words=text.split(" ");
 		 
 		 Set<String> setOfWords=new LinkedHashSet<>(Arrays.asList(words));
 		 StringBuffer sb=new StringBuffer();
@@ -31,8 +31,8 @@ public class StringRemoveDuplicatesExample {
 			 }
 				  index++;
 		 }
-		  str=sb.toString(); 
-		  System.out.println("After Removing Elements are :"+str);
+		  text=sb.toString(); 
+		  System.out.println("After Removing Elements are :"+text);
 	}
 
 }

@@ -5,18 +5,18 @@ import java.util.Scanner;
 public class SwapTwoNumbersWithMultiplyDivideExample {
 
 	public static void main(String[] args) {
-		Scanner sc=new Scanner(System.in);
+		Scanner scanner=new Scanner(System.in);
 		System.out.println("Enter First Number ");
-        int a=sc.nextInt();
+        int first=scanner.nextInt();
         System.out.println("Enter Second Number ");
-        int b=sc.nextInt();
+        int second=scanner.nextInt();
         System.out.print("Before Swapping is ");
-        System.out.println(a+ " " +b);
-        a=a^b;
-        b=a^b;
-        a=a^b;
+        System.out.println(first+ " " +second);
+        first=first^second;
+        second=first^second;
+        first=first^second;
         System.out.print("After Swapping is ");
-        System.out.println(a+ " " +b);
+        System.out.println(first+ " " +second);
 
 	}
 

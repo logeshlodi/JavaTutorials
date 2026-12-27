@@ -30,12 +30,12 @@ public class SynchronizedExample {
                 counter.incrementSafe();
             }
         };
-        Thread a = new Thread(task);
-        Thread b = new Thread(task);
-        a.start();
-        b.start();
-        a.join();
-        b.join();
+        Thread firstThread = new Thread(task);
+        Thread secondThread = new Thread(task);
+        firstThread.start();
+        secondThread.start();
+        firstThread.join();
+        secondThread.join();
         System.out.println("safe count " + counter.safe);
         System.out.println("unsafe count " + counter.unsafe + (counter.unsafe < 20_000 ? " (updates were lost)" : ""));
     }

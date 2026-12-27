@@ -33,11 +33,11 @@ public class TrickQuestionsExample {
 
         System.out.println("2. equalsIgnoreCase(\"JAVA\"): " + literal.equalsIgnoreCase("JAVA"));
 
-        Integer a = 127;
-        Integer b = 127;
-        Integer c = 128;
-        Integer d = 128;
-        System.out.println("3. Integer 127 == 127: " + (a == b) + ", 128 == 128: " + (c == d)
+        Integer cachedFirst = 127;
+        Integer cachedSecond = 127;
+        Integer uncachedFirst = 128;
+        Integer uncachedSecond = 128;
+        System.out.println("3. Integer 127 == 127: " + (cachedFirst == cachedSecond) + ", 128 == 128: " + (uncachedFirst == uncachedSecond)
                 + " (only -128..127 are cached)");
 
         System.out.println("4. 0.1 + 0.2 == 0.3: " + (0.1 + 0.2 == 0.3) + " (binary floating point)");
