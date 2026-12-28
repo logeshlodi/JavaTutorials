@@ -328,3 +328,11 @@ the code.
 - **A: Are the brackets balanced?** Push openers on a stack; each closer must match the top; the stack must end empty. [`DataStructuresExample`]
 - **A: Shortest path in a page flow, and cycles in service dependencies.** Breadth-first search for the fewest hops; depth-first search with an "on the current path" set for cycles. [`GraphExample`]
 - **A: Which edge cases do you test for an algorithm?** Empty input, one element, the first and last element, duplicates, negatives, a missing value below, above and between, and a big input for speed. [`AlgorithmsTest`]
+
+## 15. HTTP and JSON (lesson 37)
+
+- **B: What does an `ObjectMapper` do?** It turns JSON text into Java objects and back. Create one and share it. [`JsonExample`]
+- **I: Does `HttpClient` throw an exception for a 404 or 500?** No. Those are answers, so check `statusCode()`. It throws when no answer comes: no connection, or a timeout. [`HttpClientExample`]
+- **I: Connect timeout or request timeout?** The first limits the time to connect, the second the time until the answer. Set both: without them a test can hang. [`HttpClientExample`]
+- **I: Why a `TypeReference` for a list?** At run time Java has forgotten the `<Product>` in `List<Product>`, so Jackson would build maps instead of products. [`JsonExample`]
+- **A: Should a test accept unknown JSON fields?** In a contract check, no: a new field is a change you want to see. In a client that must keep working when the API grows, yes. [`HttpJsonTest`]

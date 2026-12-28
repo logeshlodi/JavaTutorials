@@ -119,7 +119,6 @@ docs and GitHub files listed below.
 ## Future improvements
 
 - **High:** JaCoCo coverage report in CI; a short exercise with a test to fill in at the end of each lesson.
-- **Medium:** JShell snippets for the basics; a `java.net.http.HttpClient` lesson against a public mock API; a
-  JSON lesson with Jackson; a Gradle build alongside Maven.
+- **Medium:** JShell snippets for the basics; a Gradle build alongside Maven.
 - **Nice to have:** a small Spring Boot follow-up module; GitHub Pages site generated from the docs; Checkstyle or
   Spotless formatting rules.
