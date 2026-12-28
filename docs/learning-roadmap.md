@@ -82,6 +82,14 @@ before reading the answer.
 |---|---|
 | 33 algorithms | say the Big-O of your answer, write binary search and merge sort from memory, reach for two pointers, a sliding window or a map before a nested loop, memoise a recursion, and list the edge cases to test |
 
+## Stage 8: deeper Java
+
+| Lessons | You can... |
+|---|---|
+| 34 concurrency | explain a deadlock and prevent it, replace wait/notify with a queue, find a failure hidden in a future |
+| 35 functional | join small predicates and functions, group results with a stream |
+| 36 files | clean a folder tree safely, and say why JSON is safer than Java serialization |
+
 Then read [system-design-notes.md](system-design-notes.md) for the big picture: load balancers, caches, queues
 and how a tester checks each one.
 
