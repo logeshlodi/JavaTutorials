@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **New lesson 37, HTTP and JSON**: Jackson, the JDK's `HttpClient` and a small local API, with 6 tests. Adds
+  `jackson-databind`.
 - **New lessons 34 to 36**: java.util.concurrent, functional Java, and files beyond text, with 17 tests. Topics from the
   Udemy "Java Masterclass", written fresh.
 - **New lesson 33, algorithms and data structures** (topics from the bookmarked TheAlgorithms/Java and

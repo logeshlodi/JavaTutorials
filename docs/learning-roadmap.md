@@ -89,6 +89,7 @@ before reading the answer.
 | 34 concurrency | explain a deadlock and prevent it, replace wait/notify with a queue, find a failure hidden in a future |
 | 35 functional | join small predicates and functions, group results with a stream |
 | 36 files | clean a folder tree safely, and say why JSON is safer than Java serialization |
+| 37 HTTP and JSON | call an API with only the JDK and Jackson, and say why a 404 is not an exception. Exercise: add `DELETE /products/{id}` to `PracticeApi` (204, then 404 the second time) and a test for it |
 
 Then read [system-design-notes.md](system-design-notes.md) for the big picture: load balancers, caches, queues
 and how a tester checks each one.

@@ -86,6 +86,7 @@ Lessons live in `src/main/java/io/github/logeshlodi/javacore/lessonNN_topic`. Th
 | 34 | `lesson34_concurrency` | `ReentrantLock`, deadlock and lock ordering, `BlockingQueue`, thread pools, `CompletableFuture` |
 | 35 | `lesson35_functional` | Ready-made functional interfaces, joining them, `flatMap`, grouping, lazy streams |
 | 36 | `lesson36_nio` | Walk, copy and delete folders, serialization and its risk, random access files |
+| 37 | `lesson37_httpjson` | JSON to objects and back with Jackson, the JDK's `HttpClient`: GET, POST, 404, timeouts, requests at the same time |
 | - | `practice` | The 161 original practice programs from 2019, grouped by topic and run by CI ([index](docs/programs-index.md)) |
 
 
@@ -120,7 +121,7 @@ with `main`, `...Test` for a test, `...Utils` for a helper), and variables named
 
 ## Tech stack
 
-Java 25 · Maven 3.10 (wrapper) · JUnit 6 · AssertJ · Log4j 2 · Apache POI · H2 · GitHub Actions · Dependabot
+Java 25 · Maven 3.10 (wrapper) · JUnit 6 · AssertJ · Log4j 2 · Apache POI · H2 · Jackson · GitHub Actions · Dependabot
 
 ## Configuration and secrets
 
@@ -166,7 +167,7 @@ PreparedStatement for SQL, secrets from the environment, and a test for every ex
 
 ## Future enhancements
 
-Coverage reports, an exercise per lesson, an HTTP client and JSON lesson, and a Gradle build. The full list is in
+Coverage reports, an exercise per lesson, and a Gradle build. The full list is in
 the [validation report](docs/validation-report.md#future-improvements).
 
 ## Credits and licence
