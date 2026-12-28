@@ -68,6 +68,17 @@ topics as `ConstructorExample` and `AbstractionExample` another way; compare the
 Then read [interview-prep.md](interview-prep.md) topic by topic and answer each question out loud
 before reading the answer.
 
+## Stage 6: design
+
+| Lessons | You can... |
+|---|---|
+| 30 SOLID | name each principle, show the code that breaks it and fix it |
+| 31 design patterns | say which pattern a test framework uses where: factory for browsers, builder for test data, strategy for logins, observer for listeners, decorator for logging and retries, template method for a base test, adapter for an old report |
+| 32 low-level design | design a parking lot, a vending machine, an LRU cache and a rate limiter in 30 minutes, and list the use cases to test |
+
+Then read [system-design-notes.md](system-design-notes.md) for the big picture: load balancers, caches, queues
+and how a tester checks each one.
+
 ## After this repository
 
 - **Testing:** JUnit 6 and AssertJ (used in `src/test/java` here), then TestNG.

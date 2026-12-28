@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **New lessons 30 to 32, design** (topics from the bookmarked awesome-low-level-design and
+  awesome-system-design-resources lists, written fresh):
+  - `lesson30_solid`: one program per SOLID principle, each showing the broken and the fixed version;
+  - `lesson31_designpatterns`: Factory, Builder, Strategy, Observer, Decorator, Template Method and Adapter in a
+    test-framework setting (Singleton stays in lesson 16);
+  - `lesson32_lowleveldesign`: parking lot, vending machine (State), LRU cache and token-bucket rate limiter with a
+    fake clock; `LowLevelDesignTest` holds their use cases as tests, `DesignLessonsTest` checks what each program prints;
+  - `docs/system-design-notes.md`: system design for testers, every building block with how to test it.
 - **Restored from the old version** (a check of the pre-2026 `src/` tree, `laptop-files` and
   `uncommited-changes` against `main`; everything else was already here, see `docs/laptop-files.md`):
   - `lesson16_oopdesign.SingletonClassicExample`: the classic lazy singleton (`private static` instance,

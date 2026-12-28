@@ -79,6 +79,9 @@ Lessons live in `src/main/java/io/github/logeshlodi/javacore/lessonNN_topic`. Th
 | 27 | `lesson27_programs` | Interview programs: numbers, strings, arrays, patterns, regex ([index of the old zip](docs/programs-index.md)) |
 | 28 | `lesson28_interview` | Interview questions and trick questions, solved and explained |
 | 29 | `lesson29_miniproject` | A console loan calculator that uses everything above |
+| 30 | `lesson30_solid` | The five SOLID principles, each with the version that breaks it and the version that keeps it |
+| 31 | `lesson31_designpatterns` | Factory, Builder, Strategy, Observer, Decorator, Template Method and Adapter, set in a test framework |
+| 32 | `lesson32_lowleveldesign` | Low-level design case studies: parking lot, vending machine (State), LRU cache, rate limiter, with their use cases as tests |
 | - | `practice` | The 161 original practice programs from 2019, grouped by topic and run by CI ([index](docs/programs-index.md)) |
 
 
@@ -153,6 +156,7 @@ PreparedStatement for SQL, secrets from the environment, and a test for every ex
 - [Enterprise notes](docs/enterprise-notes.md)
 - [Validation report](docs/validation-report.md)
 - [Index of the old All Programs.zip](docs/programs-index.md)
+- [System design for testers](docs/system-design-notes.md): the building blocks, what each promises, and how to test it
 - [Your laptop files](docs/laptop-files.md): where the `laptop-files` branch went, and more ways to solve each topic
 - [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
 
@@ -166,6 +170,9 @@ the [validation report](docs/validation-report.md#future-improvements).
 The topics and their order follow the free
 [Java Tutorial for Beginners crash course](https://github.com/navinreddy20/Java-Tutorial-for-Beginners-Crash-Course)
 by Navin Reddy (Telusko). Some exercises started from [LetCode](https://letcode.in) and HackerRank practice. The
-examples in this repository are written in its own words.
+examples in this repository are written in its own words. Lessons 30 to 32 and the system design notes take their
+list of topics from Ashish Pratap Singh's [awesome-low-level-design](https://github.com/ashishps1/awesome-low-level-design)
+and [awesome-system-design-resources](https://github.com/ashishps1/awesome-system-design-resources) (both GPL-3.0);
+the code and text are this repository's own.
 
 Released under the [MIT Licence](LICENSE).

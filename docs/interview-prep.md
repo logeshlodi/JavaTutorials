@@ -300,3 +300,16 @@ or keep one source of truth with version control.
 
 Practise explaining time and space complexity for every answer: interviewers care about the reasoning as much as
 the code.
+
+## 13. Design: SOLID, patterns and low-level design (lessons 30 to 32)
+
+- **B: What does SOLID stand for?** Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion. [`lesson30_solid`]
+- **I: Why is a Square that extends Rectangle a problem?** It breaks a promise of the parent: setting the width then the height no longer gives width times height. [`LiskovSubstitutionExample`]
+- **I: Where does dependency injection help tests?** A class that receives its collaborators (a `WebDriver`, a `Notifier`) can get a fake in a unit test. [`DependencyInversionExample`]
+- **I: Which patterns does a Selenium framework use?** Factory (browser), Page Object, Builder (test data), Strategy (login, data source), Observer (listeners), Decorator (event-firing driver), Template Method (base test). [`lesson31_designpatterns`]
+- **I: Builder or a constructor with ten arguments?** Builder: readable, defaults for what the test does not care about, one check in `build()`. [`BuilderPatternExample`]
+- **A: Design a parking lot.** Requirements first, then entities (`VehicleType`, `Spot`, `Ticket`, `ParkingLot`), a fee strategy, then the use cases to test: smallest spot first, bigger spot when full, full lot, fee rounding, ticket reuse. [`ParkingLotExample`, `LowLevelDesignTest`]
+- **A: When do you use the State pattern?** When behaviour depends on a mode and the `if (state == ...)` checks spread through every method, as in a vending machine. [`VendingMachineExample`]
+- **A: Design an LRU cache with O(1) operations.** A hash map plus a doubly linked list; in Java, `LinkedHashMap` in access order with `removeEldestEntry`. [`LruCacheExample`]
+- **A: Design a rate limiter, and make it testable.** A token bucket with an injected clock, so tests move time instead of sleeping. [`RateLimiterExample`]
+- **A: How do you test a system you are asked to design?** See [system-design-notes.md](system-design-notes.md): every block has a promise and a test for it.
