@@ -264,3 +264,29 @@ Your old clone still uses the Eclipse layout (`src/<package>`), so Git there wil
 To carry on with the Maven layout, clone again (or `git fetch` and `git switch main` in a clean copy) and open the
 folder as a Maven project; your IDE then makes its own `.classpath`, `.project` and `.settings/`, which
 `.gitignore` already leaves out.
+
+## Restored from the old version (28 December 2026)
+
+A second check compared every old file (the last Eclipse-layout commit before the 2026 work, `laptop-files` and
+`uncommited-changes`) with `main`, example by example:
+
+- The 161 `allCompletePrograms` files: all 161 are in `practice` (same code apart from the package line, the
+  2026 fixes and the naming convention; every string and method call of each file is still there).
+- The 123 old `src/` files: every topic is on `main`. About 40 that were copied from course or article text were
+  rewritten in 2026 with this repo's own examples; they still teach the same thing.
+- `uncommited-changes`: the Telusko crash course notes are all covered by lessons 01 to 23, and its
+  `javatutorials` lessons and practice programs are the ones on `main` before the renaming.
+
+Three simple, classic ways of doing a job had been replaced by a different way and are back, next to the
+modern one:
+
+| Old file | Restored as (runs in CI) | Modern lesson next to it |
+|---|---|---|
+| `oopsConcepts/SingletonExample.java` (lazy `getInstance()`) | `lesson16_oopdesign.SingletonClassicExample` | `lesson16_oopdesign.SingletonExample` (enum, holder idiom) |
+| `propertiesOperations/ReadProperties.java` (`FileInputStream` on a path) | `lesson20_fileio.ReadPropertiesFromFileExample` | `lesson20_fileio.ReadPropertiesExample` (classpath) |
+| `excelDataReader/excelDataReader_UsingApachePOI.java` (`XSSFWorkbook` on a path) | `lesson25_exceldata.ExcelReaderFromFileExample` | `lesson25_exceldata.ExcelReaderExample` (`Workbook`, classpath) |
+
+Not restored on purpose: `locators.properties` (it held an e-mail address and a password), `log4j.properties`
+and `log4j.xml` (Log4j 1 is end-of-life; lesson 24 shows the same three set-ups with Log4j 2), the `Using*.txt`
+files (output that the file lessons write under `target/lesson-output/`), `All Programs.zip` (its 161 programs
+are real source files now) and the Telusko course files.

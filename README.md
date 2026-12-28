@@ -65,16 +65,16 @@ Lessons live in `src/main/java/io/github/logeshlodi/javacore/lessonNN_topic`. Th
 | 13 | `lesson13_polymorphism` | Overloading, overriding, dynamic method dispatch |
 | 14 | `lesson14_abstraction` | Abstract classes |
 | 15 | `lesson15_interfaces` | Interfaces, default and static methods, lambdas |
-| 16 | `lesson16_oopdesign` | Association, aggregation, composition, singleton, recursion, garbage collection |
+| 16 | `lesson16_oopdesign` | Association, aggregation, composition, singleton (classic `getInstance()` and thread-safe), recursion, garbage collection |
 | 17 | `lesson17_wrappers` | Wrapper classes and autoboxing |
 | 18 | `lesson18_exceptions` | try/catch/finally, multi-catch, checked, try-with-resources, custom exceptions |
 | 19 | `lesson19_userinput` | Reading the keyboard with Scanner |
-| 20 | `lesson20_fileio` | Console input, reading and writing files, properties |
+| 20 | `lesson20_fileio` | Console input, reading and writing files, properties (from the classpath and from a file path) |
 | 21 | `lesson21_collections` | Generics, List, Set, Map, Iterator, Comparable, Comparator, immutable and legacy collections |
 | 22 | `lesson22_threads` | Thread, Runnable, join, priority, synchronized, atomic |
 | 23 | `lesson23_modernjava` | Records, sealed types, pattern matching, text blocks, streams, Optional, java.time, virtual threads, sequenced collections |
 | 24 | `lesson24_logging` | Log4j 2 configured in code, XML and properties |
-| 25 | `lesson25_exceldata` | Reading Excel test data with Apache POI |
+| 25 | `lesson25_exceldata` | Reading Excel test data with Apache POI (`Workbook` from the classpath, `XSSFWorkbook` from a file path) |
 | 26 | `lesson26_jdbc` | JDBC with an in-memory H2 database |
 | 27 | `lesson27_programs` | Interview programs: numbers, strings, arrays, patterns, regex ([index of the old zip](docs/programs-index.md)) |
 | 28 | `lesson28_interview` | Interview questions and trick questions, solved and explained |
