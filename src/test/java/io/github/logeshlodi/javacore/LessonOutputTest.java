@@ -9,9 +9,11 @@ import io.github.logeshlodi.javacore.lesson04_constructors.ConstructorClassicExa
 import io.github.logeshlodi.javacore.lesson09_arrays.ArrayManipulationExample;
 import io.github.logeshlodi.javacore.lesson10_strings.DuplicateElementsExample;
 import io.github.logeshlodi.javacore.lesson14_abstraction.AbstractionClassicExample;
+import io.github.logeshlodi.javacore.lesson16_oopdesign.SingletonClassicExample;
 import io.github.logeshlodi.javacore.lesson18_exceptions.UserDefinedExceptionExample;
 import io.github.logeshlodi.javacore.lesson20_fileio.ReadFileWithBufferedReaderExample;
 import io.github.logeshlodi.javacore.lesson20_fileio.ReadPropertiesExample;
+import io.github.logeshlodi.javacore.lesson20_fileio.ReadPropertiesFromFileExample;
 import io.github.logeshlodi.javacore.lesson20_fileio.WriteFileWithFilesApiExample;
 import io.github.logeshlodi.javacore.lesson21_collections.ComparableInterfaceExample;
 import io.github.logeshlodi.javacore.lesson21_collections.ComparatorInterfaceExample;
@@ -19,6 +21,8 @@ import io.github.logeshlodi.javacore.lesson21_collections.TextFileToHashMapExamp
 import io.github.logeshlodi.javacore.lesson22_threads.SynchronizedExample;
 import io.github.logeshlodi.javacore.lesson22_threads.ThreadSafetyExample;
 import io.github.logeshlodi.javacore.lesson24_logging.XmlConfigExample;
+import io.github.logeshlodi.javacore.lesson25_exceldata.ExcelReaderExample;
+import io.github.logeshlodi.javacore.lesson25_exceldata.ExcelReaderFromFileExample;
 import io.github.logeshlodi.javacore.lesson25_exceldata.ExcelReaderWithFormatterExample;
 import io.github.logeshlodi.javacore.lesson26_jdbc.JdbcExample;
 import io.github.logeshlodi.javacore.lesson27_programs.TrianglePatternExample;
@@ -61,6 +65,26 @@ class LessonOutputTest {
         assertThat(ReadPropertiesExample.class.getClassLoader().getResource("config/app.properties")).isNotNull();
         String output = LessonRunner.run(ReadPropertiesExample.class);
         assertThat(output).contains("Base URL: https://www.saucedemo.com").doesNotContain("@gmail.com");
+    }
+
+    @Test
+    void classicSingletonHandsOutOneObject() {
+        String output = LessonRunner.run(SingletonClassicExample.class);
+        assertThat(output).contains("all three variables point to the same object");
+        assertThat(output.lines().filter(line -> line.startsWith("hash code of")).map(line -> line.replaceAll(".*:\\s+", ""))
+                .distinct()).hasSize(1);
+    }
+
+    @Test
+    void propertiesCanBeReadFromAFilePath() {
+        assertThat(LessonRunner.run(ReadPropertiesFromFileExample.class).lines())
+                .containsExactly("https://www.saucedemo.com", "chrome", "missing key with a default: not set");
+    }
+
+    @Test
+    void excelFromAFilePathPrintsTheSameAsFromTheClasspath() {
+        assertThat(LessonRunner.run(ExcelReaderFromFileExample.class))
+                .isEqualTo(LessonRunner.run(ExcelReaderExample.class));
     }
 
     @Test

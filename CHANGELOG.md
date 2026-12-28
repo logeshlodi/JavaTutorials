@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Restored from the old version** (a check of the pre-2026 `src/` tree, `laptop-files` and
+  `uncommited-changes` against `main`; everything else was already here, see `docs/laptop-files.md`):
+  - `lesson16_oopdesign.SingletonClassicExample`: the classic lazy singleton (`private static` instance,
+    `private` constructor, `getInstance()`, three references with one hash code). The 2026 rewrite kept only the
+    enum and holder versions.
+  - `lesson20_fileio.ReadPropertiesFromFileExample`: reading a `.properties` file from a file path with
+    `FileInputStream`, the way the old `ReadProperties` did (the old file's e-mail and password are not restored).
+  - `lesson25_exceldata.ExcelReaderFromFileExample`: reading `.xlsx` from a file path with `XSSFWorkbook`,
+    `XSSFSheet`, `XSSFRow`, `XSSFCell`, the way the old `excelDataReader_UsingApachePOI` did.
+  - All three run in `AllLessonsRunTest`, and `LessonOutputTest` checks what they print.
+
 - **Shared naming convention** (same rules as the other learning repositories; the repository itself will be
   renamed to `learn-java-core` on GitHub later):
   - Base package `javatutorials` is now `io.github.logeshlodi.javacore`; lessons stay `lessonNN_topic`.
