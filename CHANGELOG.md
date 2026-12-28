@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **New lesson 33, algorithms and data structures** (topics from the bookmarked TheAlgorithms/Java and
+  kdn251/interviews, both MIT, written fresh): Big-O, searching, sorting, two pointers, sliding window, prefix sums,
+  recursion with memoisation and backtracking, a hand-written linked list, stack and queue, and graph search;
+  `AlgorithmsTest` holds the edge cases (66 tests).
 - **New lessons 30 to 32, design** (topics from the bookmarked awesome-low-level-design and
   awesome-system-design-resources lists, written fresh):
   - `lesson30_solid`: one program per SOLID principle, each showing the broken and the fixed version;

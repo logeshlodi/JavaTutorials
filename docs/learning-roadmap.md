@@ -76,6 +76,12 @@ before reading the answer.
 | 31 design patterns | say which pattern a test framework uses where: factory for browsers, builder for test data, strategy for logins, observer for listeners, decorator for logging and retries, template method for a base test, adapter for an old report |
 | 32 low-level design | design a parking lot, a vending machine, an LRU cache and a rate limiter in 30 minutes, and list the use cases to test |
 
+## Stage 7: algorithms for the coding round
+
+| Lessons | You can... |
+|---|---|
+| 33 algorithms | say the Big-O of your answer, write binary search and merge sort from memory, reach for two pointers, a sliding window or a map before a nested loop, memoise a recursion, and list the edge cases to test |
+
 Then read [system-design-notes.md](system-design-notes.md) for the big picture: load balancers, caches, queues
 and how a tester checks each one.
 

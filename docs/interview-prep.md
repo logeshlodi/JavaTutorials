@@ -313,3 +313,18 @@ the code.
 - **A: Design an LRU cache with O(1) operations.** A hash map plus a doubly linked list; in Java, `LinkedHashMap` in access order with `removeEldestEntry`. [`LruCacheExample`]
 - **A: Design a rate limiter, and make it testable.** A token bucket with an injected clock, so tests move time instead of sleeping. [`RateLimiterExample`]
 - **A: How do you test a system you are asked to design?** See [system-design-notes.md](system-design-notes.md): every block has a promise and a test for it.
+
+## 14. Algorithms and data structures (lesson 33)
+
+- **B: What does O(n log n) mean?** The work grows a little faster than the input: ten times more data takes about 13 times the steps. Merge sort and Java's object sort are O(n log n). [`BigONotesExample`]
+- **B: When can you use binary search?** Only on sorted data; it halves the range each step, O(log n). Compute the middle as `low + (high - low) / 2`. [`SearchingExample`]
+- **I: Find two numbers that add up to a target.** Sorted: two pointers, O(n). Unsorted: one pass with a map of values seen, O(n). Not a nested loop, O(n^2). [`ArrayTechniquesExample`]
+- **I: Best total of k consecutive days?** A sliding window: add the new day, drop the oldest, O(n). [`ArrayTechniquesExample`]
+- **I: First non-repeating character?** Count with a `LinkedHashMap` in one pass, then take the first count of 1. [`ArrayTechniquesExample`]
+- **I: Merge sort or quick sort?** Merge sort: always O(n log n), stable, extra memory. Quick sort: in place, O(n log n) on average, O(n^2) with a bad pivot. [`SortingExample`]
+- **I: Why is plain recursive Fibonacci slow?** It recomputes the same values: O(2^n). Memoisation stores each answer once: O(n). [`RecursionExample`]
+- **A: Reverse a linked list; find its middle.** Three pointers (previous, current, next); a slow and a fast pointer for the middle. [`DataStructuresExample`]
+- **A: Build a queue from two stacks.** Push into one; pop from the other, refilling it only when empty: O(1) on average. [`DataStructuresExample`]
+- **A: Are the brackets balanced?** Push openers on a stack; each closer must match the top; the stack must end empty. [`DataStructuresExample`]
+- **A: Shortest path in a page flow, and cycles in service dependencies.** Breadth-first search for the fewest hops; depth-first search with an "on the current path" set for cycles. [`GraphExample`]
+- **A: Which edge cases do you test for an algorithm?** Empty input, one element, the first and last element, duplicates, negatives, a missing value below, above and between, and a big input for speed. [`AlgorithmsTest`]
