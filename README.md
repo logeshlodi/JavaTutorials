@@ -82,6 +82,7 @@ Lessons live in `src/main/java/io/github/logeshlodi/javacore/lessonNN_topic`. Th
 | 30 | `lesson30_solid` | The five SOLID principles, each with the version that breaks it and the version that keeps it |
 | 31 | `lesson31_designpatterns` | Factory, Builder, Strategy, Observer, Decorator, Template Method and Adapter, set in a test framework |
 | 32 | `lesson32_lowleveldesign` | Low-level design case studies: parking lot, vending machine (State), LRU cache, rate limiter, with their use cases as tests |
+| 33 | `lesson33_algorithms` | Algorithms and data structures for the coding round: Big-O, binary search, insertion/merge/quick sort, two pointers, sliding window, prefix sums, recursion with memoisation and backtracking, a hand-written linked list, stack and queue, BFS/DFS on a graph, with the edge cases as tests |
 | - | `practice` | The 161 original practice programs from 2019, grouped by topic and run by CI ([index](docs/programs-index.md)) |
 
 
