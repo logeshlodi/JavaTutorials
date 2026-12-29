@@ -158,6 +158,7 @@ PreparedStatement for SQL, secrets from the environment, and a test for every ex
 
 - [Learning roadmap](docs/learning-roadmap.md)
 - [Interview prep: questions by topic](docs/interview-prep.md)
+- [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview): a two-minute answer, design choices, one problem solved, follow-up questions and what to improve
 - [Enterprise notes](docs/enterprise-notes.md)
 - [Validation report](docs/validation-report.md)
 - [Index of the old All Programs.zip](docs/programs-index.md)

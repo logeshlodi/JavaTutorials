@@ -9,6 +9,65 @@ Official references used throughout: [Java 25 API](https://docs.oracle.com/en/ja
 
 ---
 
+## How to explain this repo in an interview
+
+**Two-minute answer**
+
+"This is my core Java learning repository. It began as my 2019 practice: lessons in loose folders and a zip of 161
+programs that were never built or run. I modernized it in December 2026. It now builds with Java 25 and the Maven
+3.10.3 wrapper, and tests with JUnit 6.1.3 and AssertJ 3.27.7. The later lessons use Log4j 2.26.1, Apache POI
+6.0.1, H2 2.6.260 and Jackson 2.23.1. There are 37 numbered lessons, from variables to OOP, collections, threads,
+modern Java (records, sealed types, virtual threads), logging, Excel, JDBC, SOLID, design patterns, low-level
+design, algorithms and HTTP with JSON. Each lesson is a small program with a `main` method, one concept per class.
+The 2019 programs live on in the `practice` package. `./mvnw verify` compiles everything and runs every lesson, and
+GitHub Actions does the same on Ubuntu and Windows for every push and pull request. It shows that I write Java I
+can defend: tested, warning-free and with no secrets in it."
+
+**Design choices and why**
+
+- **`AllLessonsRunTest` finds every class with a `main` and runs it.** It fails on an exception or empty output, and
+  a new lesson is picked up with no test change. Trade-off: it proves a lesson runs, not that its answer is right,
+  so `LessonOutputTest`, `CrashCourseTopicsTest` and `InterviewProgramsTest` check the answers.
+- **`PracticeProgramsRunTest` runs each 2019 program in its own JVM.** Some of them call `System.exit`, which would
+  stop the test run. Trade-off: slower than calling `main` in the same JVM.
+- **Secrets from the environment.** `lesson26_jdbc/JdbcExample` reads `DB_URL`, `DB_USER` and `DB_PASSWORD`, and falls
+  back to an in-memory H2 database, so the lesson runs anywhere with no setup.
+- **One package per topic, `lessonNN_topic`, and names that end in their role** (`...Example`, `...Test`). The
+  number gives a learning order. Trade-off: renaming broke old class names, so `docs/programs-index.md` maps them.
+- **The 2019 programs kept as written in `practice`, with modern tested versions in `lesson27_programs`.** The
+  history stays visible. Trade-off: the kept programs still give 18 lint warnings.
+- **Output under `target/`.** File and logging lessons write to `target/lesson-output` and `target/logs`, so a run
+  leaves nothing in the project folder.
+
+**One problem I solved**
+
+- **Situation:** the old comparator lessons never returned 0, and some compared by subtraction.
+- **Task:** fix the contract violation and teach why it matters.
+- **Action:** rewrote them with `Integer.compare` and `Comparator.comparing...`, with the rule in the Javadoc
+  (`lesson21_collections/ComparableInterfaceExample`).
+- **Result:** no "violates its general contract" crashes, and the sorting lessons run in CI
+  (`docs/validation-report.md`).
+
+**Follow-up questions to expect**
+
+- *Why is `a - b` a bad comparator?* It can overflow for large values and give the wrong sign. `Integer.compare`
+  cannot. [ComparableInterfaceExample]
+- *Why `PreparedStatement`?* It separates SQL from data, which stops SQL injection. [JdbcExample]
+- *When would you use virtual threads?* For work that mostly waits, such as I/O; the JVM can run thousands.
+  [VirtualThreadsExample]
+- *How do you test a program that reads the keyboard?* `AllLessonsRunTest` supplies the keyboard input and captures
+  the output.
+- *Why did you replace Log4j 1.x?* It is end of life and vulnerable. Lesson 24 configures Log4j 2 in code, XML and
+  properties.
+
+**If they ask what you would improve**
+
+- A JaCoCo coverage report in CI; branch coverage is not measured yet.
+- A short exercise with a test to fill in at the end of each lesson.
+- A Gradle build alongside Maven.
+
+---
+
 ## 1. Basics and control flow (lessons 01, 02)
 
 **Beginner**
