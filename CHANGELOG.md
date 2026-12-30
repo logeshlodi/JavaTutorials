@@ -51,6 +51,10 @@
 - `PracticeProgramsRunTest` prints `Practice program OK: <name>` for each program it runs, and the new
   `everyLaptopProgramRunsHere` checks that all 161 laptop file names (now `laptop-all-complete-programs.txt`) are run.
 
+### Interview notes (December 29, 2026)
+
+- Added "How to explain this repo in an interview" to `docs/interview-prep.md`: a two-minute answer, design choices and their trade-offs, one problem solved (comparators that broke the `compareTo` contract), follow-up questions and what to improve next. The README links it.
+
 ## 2.0.0 (December 2026)
 
 Modernization in four pull requests.
