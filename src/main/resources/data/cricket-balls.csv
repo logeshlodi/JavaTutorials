@@ -1,0 +1,24 @@
+over,bowler,batter,runs,extra,wicket
+# Chennai Chargers chasing 251 against Mumbai Mavericks, the first three overs. Teams and players are made up.
+# Over 1, Imran Khan. Arjun Mehta on strike, Dev Sharma at the other end.
+1,Imran Khan,Arjun Mehta,0,,
+1,Imran Khan,Arjun Mehta,4,,
+1,Imran Khan,Arjun Mehta,1,,
+1,Imran Khan,Dev Sharma,0,wide,
+1,Imran Khan,Dev Sharma,0,,
+1,Imran Khan,Dev Sharma,2,,
+1,Imran Khan,Dev Sharma,1,,
+# Over 2, Suresh Desai. The last single and the end of the over both swapped ends, so Dev Sharma is on strike.
+2,Suresh Desai,Dev Sharma,6,,
+2,Suresh Desai,Dev Sharma,0,,
+2,Suresh Desai,Dev Sharma,0,,caught
+2,Suresh Desai,Nikhil Joshi,1,,
+2,Suresh Desai,Arjun Mehta,4,,
+2,Suresh Desai,Arjun Mehta,0,,
+# Over 3, Imran Khan again (a bowler may not bowl two overs in a row, but may bowl every other over).
+3,Imran Khan,Nikhil Joshi,2,,
+3,Imran Khan,Nikhil Joshi,1,,
+3,Imran Khan,Arjun Mehta,6,,
+3,Imran Khan,Arjun Mehta,0,,run out
+3,Imran Khan,Rohan Iyer,4,,
+3,Imran Khan,Rohan Iyer,1,,
