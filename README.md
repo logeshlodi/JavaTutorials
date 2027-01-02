@@ -8,6 +8,23 @@ Core Java from the first variable to threads, collections, modern Java 25, loggi
 interview programs. Every lesson is a small program with a `main` method, and the test suite runs every one of
 them on Linux and Windows, so the examples stay correct.
 
+## New here? Start with the beginner kit
+
+Never written a program, or never tested one? Go to **[Start here](docs/learning/start-here.md)**. It
+picks a path for you (school student, fresher, manual tester, automation engineer) and tells you what
+to skip for now.
+
+| You want | Read |
+| --- | --- |
+| The order to learn in, step by step | [Learning order](docs/learning/README.md): Read, Run, Try and Check for each step |
+| Java from nothing, in plain English | [Chapter 0: start from zero](docs/learning/00-start-from-zero.md) |
+| Your first real program and test, explained slowly | [Worked example: a cricket scorecard](docs/learning/worked-example-cricket.md) |
+| Plain-English chapters with cricket comparisons | [Chapter 1](docs/learning/01-language-basics.md) to [Chapter 6](docs/learning/06-design.md) |
+| Commands and code on one page | [Cheat sheet](docs/cheat-sheet.md) |
+| Any word you do not know | [Glossary](docs/learning/glossary.md) |
+| How the parts fit together | [Architecture](docs/architecture.md): three diagrams |
+| What to improve next | [Enhancement plan](docs/enhancement-plan.md) |
+
 ## Learning objectives
 
 - Write and explain idiomatic Java 25: types, control flow, OOP, exceptions, collections, generics, streams.
@@ -50,6 +67,7 @@ Lessons live in `src/main/java/io/github/logeshlodi/javacore/lessonNN_topic`. Th
 
 | # | Package | Topic |
 |---|---------|-------|
+| 00 | `lesson00_cricket` | Worked example: a cricket scorecard from a CSV file, with records, an enum, streams and tests ([guide](docs/learning/worked-example-cricket.md)) |
 | 01 | `lesson01_basics` | Variables, primitive types, operators |
 | 02 | `lesson02_controlflow` | if/else, switch, loops, break and continue |
 | 03 | `lesson03_classes` | Class and object, inner and anonymous classes |
@@ -117,7 +135,12 @@ with `main`, `...Test` for a test, `...Utils` for a helper), and variables named
   on an exception or empty output. A new lesson is picked up without changing the test.
 - `LessonOutputTest`, `CrashCourseTopicsTest` and `InterviewProgramsTest` check the actual answers, including edge
   cases such as overflow and empty input.
-- GitHub Actions runs `./mvnw verify` on Ubuntu and Windows with Java 25 for every push and pull request.
+- GitHub Actions runs `./mvnw verify` on Ubuntu and Windows with Java 25 for every push and pull request, and
+  writes a short test summary (passed, failed, skipped) on the run's page.
+- [`docs.yml`](.github/workflows/docs.yml) checks the documentation: relative links and anchors, Markdown rules,
+  every Mermaid diagram and the workflow files. [`security.yml`](.github/workflows/security.yml) runs CodeQL on the
+  Java code and the workflows, scans the commits of each change for secrets, and reviews new dependencies on pull
+  requests.
 
 ## Tech stack
 
@@ -156,6 +179,7 @@ PreparedStatement for SQL, secrets from the environment, and a test for every ex
 
 ## Documentation
 
+- [Start here: the beginner kit](docs/learning/start-here.md), [cheat sheet](docs/cheat-sheet.md), [architecture](docs/architecture.md), [enhancement plan](docs/enhancement-plan.md)
 - [Learning roadmap](docs/learning-roadmap.md)
 - [Interview prep: questions by topic](docs/interview-prep.md)
 - [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview): a two-minute answer, design choices, one problem solved, follow-up questions and what to improve

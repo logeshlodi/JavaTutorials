@@ -68,6 +68,24 @@ can defend: tested, warning-free and with no secrets in it."
 
 ---
 
+## 0. The worked example: a cricket scorecard (lesson 00)
+
+- **B: Walk me through one program you wrote.** "It reads the balls of three overs from a CSV file, turns each
+  line into a `Ball` record, and feeds them to an `Innings` object. `Innings` checks every ball against the rules
+  (six balls an over, the right batter on strike, no bowler twice in a row) and works out the scorecard with
+  streams." (`lesson00_cricket/ScorecardExample`)
+- **B: Why is `Ball` a record and `Innings` a class?** A ball never changes once it is bowled, so it is plain data:
+  a record gives the constructor, accessors, `equals` and `hashCode`. An innings changes with every ball and must
+  protect its rules, so it is a class with private fields and one method, `bowl`, that changes them.
+- **I: Why `BigDecimal` for the strike rate and not `double`?** `BigDecimal` rounds a decimal exactly the way a
+  scorer does (110.3 for 64 off 58). A `double` stores binary fractions, so some halves round the wrong way.
+  (`StrikeRate`, `ScorecardTest.strikeRate`)
+- **I: What did you test at the edges?** 0 runs off 0 balls (no division by zero), 7 runs off one ball, a seventh
+  ball in an over, a wide that does not count as a ball, a ball to the wrong batter and a bad CSV line, which is
+  reported with its line number. (`BallRulesTest`)
+
+---
+
 ## 1. Basics and control flow (lessons 01, 02)
 
 **Beginner**

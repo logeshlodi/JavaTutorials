@@ -31,6 +31,10 @@ jobs:
       - name: Build and test
         run: ./mvnw -B -ntp verify
         shell: bash
+      - name: Test summary on the run's page
+        if: always()
+        shell: bash
+        run: python3 .github/scripts/test-summary.py "Tests on ${{ matrix.os }}" target/surefire-reports
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7

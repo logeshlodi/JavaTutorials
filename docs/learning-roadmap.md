@@ -4,6 +4,10 @@ Work through the lessons in number order. Each stage ends with a checkpoint: if 
 move on. Run any lesson from your IDE or with
 `./mvnw -q compile exec:java -Dexec.mainClass=io.github.logeshlodi.javacore.<package>.<Class>`.
 
+Brand new to Java? Do the [beginner kit](learning/start-here.md) first: [chapter 0](learning/00-start-from-zero.md)
+and the [cricket scorecard worked example](learning/worked-example-cricket.md) (`lesson00_cricket`).
+Each stage below has a plain-English chapter in [docs/learning](learning/README.md).
+
 ## Stage 1: the language basics
 
 | Lessons | You can... |

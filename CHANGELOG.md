@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Beginner kit, the same layout as in the other learning repositories (January 2027):
+  - `docs/learning/`: [start here](docs/learning/start-here.md), a [learning order](docs/learning/README.md)
+    with Read, Run, Try and Check for each step, chapters 0 to 6 in plain English with a cricket comparison for
+    every idea (chapter 0 teaches Java from zero), a [chapter template](docs/learning/chapter-template.md) and a
+    [glossary](docs/learning/glossary.md);
+  - a worked example, a cricket scorecard: the test data `data/cricket-balls.csv` (three overs, ball by ball) and
+    `lesson00_cricket` (`HelloCricketExample`, then records `Ball` and `Player`, the enum `Dismissal`, the class
+    `Innings` that keeps the rules, streams for the scorecard and a custom exception), with `ScorecardTest` and
+    `BallRulesTest` (20 test methods). Teams and players are made up;
+  - [cheat sheet](docs/cheat-sheet.md), [architecture](docs/architecture.md) with three Mermaid diagrams, and an
+    [enhancement plan](docs/enhancement-plan.md).
+- CI: new `docs.yml` (links and anchors, Markdown rules, Mermaid diagrams, actionlint) and `security.yml` (CodeQL for
+  Java and the workflows, gitleaks on each change's commits, dependency review), and a test summary on every run's page.
+
 - **New lesson 37, HTTP and JSON**: Jackson, the JDK's `HttpClient` and a small local API, with 6 tests. Adds
   `jackson-databind`.
 - **New lessons 34 to 36**: java.util.concurrent, functional Java, and files beyond text, with 17 tests. Topics from the
